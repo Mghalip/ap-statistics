@@ -840,7 +840,7 @@ main {
   background: #F4F5F7;
 }
 
-.hw-file-group.is-ak:last-child:nth-child(odd) {
+.hw-file-group.is-ak:nth-child(odd) {
   grid-column: 2;
 }
 
@@ -901,7 +901,15 @@ main {
 
 .hw-file-group.is-mb {
   background: var(--navy-soft);
-  border-color: var(--line);
+  border-color: var(--navy-border);
+}
+
+.hw-file-group:not(.is-mb) + .hw-file-group.is-mb:last-child:nth-child(n+3) {
+  grid-column: 1 / -1;
+}
+
+.hw-file-group.is-mb .hw-file-label {
+  color: var(--navy);
 }
 
 .btn-mb {
@@ -1460,7 +1468,7 @@ body:not(.theme-regular) .table-card td:first-child {
     padding: 5px 6px 5px 11px;
   }
 
-  .hw-file-group.is-ak:last-child:nth-child(odd) {
+  .hw-file-group.is-ak:nth-child(odd) {
     grid-column: auto;
   }
 
