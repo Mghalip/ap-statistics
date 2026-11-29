@@ -1769,6 +1769,66 @@ body:not(.theme-regular) .table-card td:first-child {
   border-color: var(--sage-2);
 }
 
+.theme-regular .hw-file-group.is-hw {
+  background: var(--gold-soft);
+  border-color: #DCD0FF;
+}
+
+.theme-regular .hw-file-group.is-hw.is-ak {
+  background: #F8F6FF;
+}
+
+.theme-regular .hw-file-group.is-hw .hw-file-label {
+  color: var(--gold-ink);
+}
+
+.theme-regular .hw-file-group.is-hw .btn-preview:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+.theme-regular .hw-file-group.is-hw .btn-download {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.theme-regular .hw-file-group.is-hw .btn-download:hover {
+  background: var(--gold-ink);
+  border-color: var(--gold-ink);
+}
+
+.hw-file-group.is-pending {
+  min-height: 40px;
+  background: #FAFBFD;
+  border-style: dashed;
+  border-color: var(--line);
+}
+
+.theme-regular .hw-file-group.is-hw.is-pending {
+  background: #FAF9FF;
+  border-color: #DDD4FA;
+}
+
+.hw-file-group.is-pending .hw-file-label {
+  color: var(--ink-3);
+}
+
+.hw-pending-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
 .badge-classwork {
   background: var(--sage-soft);
   color: var(--sage);
