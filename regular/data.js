@@ -255,9 +255,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-1-5.pdf', download: 'Classnote 1.5 Comparing Quantitative Data.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-1-5-ak.pdf', download: 'Classnote 1.5 Comparing Quantitative Data AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 1.5 Comparing Quantitative Data.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 1.5 Comparing Quantitative Data AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-1-5-ak.pdf', download: 'Classnote 1.5 Comparing Quantitative Data AK.pdf', isAk: true }
       ]
     },
     {
@@ -271,9 +269,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-1-4.pdf', download: 'Classnote 1.4 Measuring Variability.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-1-4-ak.pdf', download: 'Classnote 1.4 Measuring Variability AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 1.4 Measuring Variability.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 1.4 Measuring Variability AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-1-4-ak.pdf', download: 'Classnote 1.4 Measuring Variability AK.pdf', isAk: true }
       ]
     },
     {
@@ -287,9 +283,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-1-3.pdf', download: 'Classnote 1.3 Describing Quantitative Data.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-1-3-ak.pdf', download: 'Classnote 1.3 Describing Quantitative Data AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 1.3 Describing Quantitative Data.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 1.3 Describing Quantitative Data AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-1-3-ak.pdf', download: 'Classnote 1.3 Describing Quantitative Data AK.pdf', isAk: true }
       ]
     },
     {
@@ -303,9 +297,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-1-2.pdf', download: 'Classnote 1.2 Representing Categorical Data.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-1-2-ak.pdf', download: 'Classnote 1.2 Representing Categorical Data AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 1.2 Representing Categorical Data.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 1.2 Representing Categorical Data AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-1-2-ak.pdf', download: 'Classnote 1.2 Representing Categorical Data AK.pdf', isAk: true }
       ]
     },
     {
@@ -319,9 +311,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与补充练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-1-1.pdf', download: 'Classnote 1.1 Analyzing Categorical Data Extra 2.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-1-1-ak.pdf', download: 'Classnote 1.1 Analyzing Categorical Data AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 1.1 Analyzing Categorical Data.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 1.1 Analyzing Categorical Data AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-1-1-ak.pdf', download: 'Classnote 1.1 Analyzing Categorical Data AK.pdf', isAk: true }
       ]
     },
 
@@ -337,9 +327,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-9.pdf', download: 'Classnote 4.9 Scope of Inference.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-9-ak.pdf', download: 'Classnote 4.9 Scope of Inference AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.9 Scope of Inference.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.9 Scope of Inference AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-9-ak.pdf', download: 'Classnote 4.9 Scope of Inference AK.pdf', isAk: true }
       ]
     },
     {
@@ -353,9 +341,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-8.pdf', download: 'Classnote 4.8 Inference and Experiments.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-8-ak.pdf', download: 'Classnote 4.8 Inference and Experiments AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.8 Inference and Experiments.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.8 Inference and Experiments AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-8-ak.pdf', download: 'Classnote 4.8 Inference and Experiments AK.pdf', isAk: true }
       ]
     },
     {
@@ -369,9 +355,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-7.pdf', download: 'Classnote 4.7 Selecting an Experimental Design.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-7-ak.pdf', download: 'Classnote 4.7 Selecting an Experimental Design AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.7 Selecting an Experimental Design.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.7 Selecting an Experimental Design AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-7-ak.pdf', download: 'Classnote 4.7 Selecting an Experimental Design AK.pdf', isAk: true }
       ]
     },
     {
@@ -385,9 +369,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-6.pdf', download: 'Classnote 4.6 Designing Experiments.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-6-ak.pdf', download: 'Classnote 4.6 Designing Experiments AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.6 Designing Experiments.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.6 Designing Experiments AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-6-ak.pdf', download: 'Classnote 4.6 Designing Experiments AK.pdf', isAk: true }
       ]
     },
     {
@@ -401,9 +383,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-5.pdf', download: 'Classnote 4.5 Observational Studies and Experiments.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-5-ak.pdf', download: 'Classnote 4.5 Observational Studies and Experiments AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.5 Observational Studies and Experiments.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.5 Observational Studies and Experiments AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-5-ak.pdf', download: 'Classnote 4.5 Observational Studies and Experiments AK.pdf', isAk: true }
       ]
     },
     {
@@ -417,9 +397,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-4.pdf', download: 'Classnote 4.4 Potential Problems with Sampling.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-4-ak.pdf', download: 'Classnote 4.4 Potential Problems with Sampling AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.4 Potential Problems with Sampling.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.4 Potential Problems with Sampling AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-4-ak.pdf', download: 'Classnote 4.4 Potential Problems with Sampling AK.pdf', isAk: true }
       ]
     },
     {
@@ -433,9 +411,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-3.pdf', download: 'Classnote 4.3 Cluster and Systematic Samples.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-3-ak.pdf', download: 'Classnote 4.3 Cluster and Systematic Samples AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.3 Cluster and Systematic Samples.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.3 Cluster and Systematic Samples AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-3-ak.pdf', download: 'Classnote 4.3 Cluster and Systematic Samples AK.pdf', isAk: true }
       ]
     },
     {
@@ -449,9 +425,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-2.pdf', download: 'Classnote 4.2 Stratified Random Samples.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-2-ak.pdf', download: 'Classnote 4.2 Stratified Random Samples AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.2 Stratified Random Samples.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.2 Stratified Random Samples AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-2-ak.pdf', download: 'Classnote 4.2 Stratified Random Samples AK.pdf', isAk: true }
       ]
     },
     {
@@ -465,9 +439,7 @@ window.MG_REGULAR_STATS = {
       desc: '课堂笔记与练习 · 含完整答案（AK）',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-4-1.pdf', download: 'Classnote 4.1 Simple Random Sample.pdf', isAk: false },
-        { label: '课堂答案', href: 'materials/classnote-4-1-ak.pdf', download: 'Classnote 4.1 Simple Random Sample AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 4.1 Simple Random Sample.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 4.1 Simple Random Sample AK.pdf', isHw: true, isAk: true }
+        { label: '课堂答案', href: 'materials/classnote-4-1-ak.pdf', download: 'Classnote 4.1 Simple Random Sample AK.pdf', isAk: true }
       ]
     }
   ],
