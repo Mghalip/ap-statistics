@@ -174,8 +174,8 @@ window.MG_REGULAR_STATS = {
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-5.pdf', download: 'Classnote 2.5 Normal Distribution Calculations.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-5-ak.pdf', download: 'Classnote 2.5 Normal Distribution Calculations AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 2.5 Normal Distribution Calculations.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 2.5 Normal Distribution Calculations AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-5.pdf', download: 'Homework 2.5 Normal Distribution Calculations.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-5-ak.pdf', download: 'Homework 2.5 Normal Distribution Calculations AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -190,8 +190,8 @@ window.MG_REGULAR_STATS = {
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-4.pdf', download: 'Classnote 2.4 Normal Distributions and the Empirical Rule.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-4-ak.pdf', download: 'Classnote 2.4 Normal Distributions and the Empirical Rule AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 2.4 Normal Distributions and the Empirical Rule.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 2.4 Normal Distributions and the Empirical Rule AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-4.pdf', download: 'Homework 2.4 Normal Distributions and the Empirical Rule.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-4-ak.pdf', download: 'Homework 2.4 Normal Distributions and the Empirical Rule AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -206,8 +206,8 @@ window.MG_REGULAR_STATS = {
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-3.pdf', download: 'Classnote 2.3 Linear Transformations of Quantitative Data.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-3-ak.pdf', download: 'Classnote 2.3 Linear Transformations of Quantitative Data AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 2.3 Linear Transformations of Quantitative Data.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 2.3 Linear Transformations of Quantitative Data AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-3.pdf', download: 'Homework 2.3 Linear Transformations of Quantitative Data.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-3-ak.pdf', download: 'Homework 2.3 Linear Transformations of Quantitative Data AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -222,8 +222,8 @@ window.MG_REGULAR_STATS = {
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-2.pdf', download: 'Classnote 2.2 Location in a Distribution.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-2-ak.pdf', download: 'Classnote 2.2 Location in a Distribution AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 2.2 Location in a Distribution.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 2.2 Location in a Distribution AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-2.pdf', download: 'Homework 2.2 Location in a Distribution.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-2-ak.pdf', download: 'Homework 2.2 Location in a Distribution AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -238,8 +238,8 @@ window.MG_REGULAR_STATS = {
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-1.pdf', download: 'Classnote 2.1 Percentile.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-1-ak.pdf', download: 'Classnote 2.1 Percentile AK.pdf', isAk: true },
-        { label: 'Homework', href: '', download: 'Homework 2.1 Percentile.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: '', download: 'Homework 2.1 Percentile AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-1.pdf', download: 'Homework 2.1 Percentile.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-1-ak.pdf', download: 'Homework 2.1 Percentile AK.pdf', isHw: true, isAk: true }
       ]
     },
 
