@@ -21,9 +21,16 @@
 3. [样本均值的抽样分布](https://mghalip.github.io/ap-statistics/sampling.html#mean)
 4. [样本均值的差值的抽样分布](https://mghalip.github.io/ap-statistics/sampling.html#mean-difference)
 
+## 更新 AP 作业与小测（`homework.html`）
+
+作业页面已改为数据驱动，**无需修改 `homework.html` 或 `styles.css`**：
+
+1. 将 PDF 上传到 `materials/homework/`（建议小写连字符命名，如 `1201-u3-ci-mean.pdf`、`1201-u3-ci-mean_AK.pdf`）。
+2. 打开 `homework-data.js`，在 `items` 数组顶部（或对应单元位置）新增或修改一条对象（顶部总数、单元计数、筛选、搜索及 ManageBac 对齐排版均自动生成；详见 `homework-data.js` 文件头注释）。
+
 ## 普通统计（Regular Statistics）分区
 
 独立入口：`regular/index.html`（线上访问 `https://stats.mgpreplab.com/regular/`），包含「练习与答案」「互动模拟器」「课程大纲（13 个单元）」三个标签页，视觉与资源完全独立于 AP Statistics。
 
-- **更新课堂练习与作业本答案**：将 PDF 放到 `regular/materials/`，并在 `regular/data.js` 的 `materials` 数组中按示例格式添加条目即可（支持课堂练习 `classwork` 与作业本答案 `workbook`）。
+- **更新 Classnotes / Homework 与答案（2×2 网格）**：无需修改 `regular/index.html` 或 `styles.css`。将 PDF 放到 `regular/materials/`（如 `homework-3-1.pdf`、`homework-3-1-ak.pdf`），并在 `regular/data.js` 的 `materials` 数组中找到对应课时，把 `Homework` / `作业答案` 两项的 `href: ''` 填上路径即可（留空自动显示「待上传」占位）。
 - **新增普通统计互动模拟器**：将 HTML 放到 `regular/simulators/`，并在 `regular/data.js` 的 `simulators` 数组中登记一条记录；若对应大纲中的某一节课，可在 `syllabus` 对应 lesson 上加上 `simulatorId` 自动关联。
