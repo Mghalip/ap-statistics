@@ -1847,6 +1847,34 @@ body:not(.theme-regular) .table-card td:first-child {
   background: var(--gold);
 }
 
+.theme-regular .hw-legend .k-sim {
+  background: var(--accent);
+}
+
+.theme-regular .hw-card .badge-sim {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.theme-regular .hw-file-group.is-sim {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.theme-regular .hw-file-group.is-sim .hw-file-label {
+  color: var(--accent);
+}
+
+.theme-regular .btn-sim-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.theme-regular .btn-sim-primary:hover {
+  background: #A64100;
+  border-color: #A64100;
+}
+
 /* Regular Statistics: Tab Panels, Spotlight & Simulators Grid */
 .regular-panel[hidden] {
   display: none !important;
