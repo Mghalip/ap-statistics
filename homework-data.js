@@ -104,8 +104,7 @@ window.MG_AP_HOMEWORK = {
       ],
       sim: {
         label: "在线工具",
-        primary: { text: "打开模拟器", href: "sampling/proportion.html?v=20261127-ka3" },
-        secondary: { text: "下载离线版", href: "sampling/offline.html?v=20261127-ka3", download: "抽样分布模拟器.html" }
+        primary: { text: "打开模拟器", href: "sampling/proportion.html?v=20261127-ka3" }
       },
       managebac: [
         { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27896759" }
