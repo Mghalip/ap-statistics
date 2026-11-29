@@ -157,7 +157,7 @@ window.MG_REGULAR_STATS = {
         { label: 'Classnotes', href: 'materials/classnote-3-1.pdf', download: 'Classnote 3.1 Scatterplots.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-3-1-ak.pdf', download: 'Classnote 3.1 Scatterplots AK.pdf', isAk: true },
         { label: 'Homework', href: 'materials/homework-3-1.pdf', download: 'Homework 3.1 Scatterplots.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: 'materials/homework-3-1-ak.pdf', download: 'Homework 3.1 Scatterplots AK.pdf', isHw: true, isAk: true }
+        { label: '作业答案', href: '', download: 'Homework 3.1 Scatterplots AK.pdf', isHw: true, isAk: true }
       ]
     },
 
