@@ -899,6 +899,23 @@ main {
   border-color: var(--navy-2);
 }
 
+.hw-file-group.is-mb {
+  background: var(--navy-soft);
+  border-color: var(--line);
+}
+
+.btn-mb {
+  background: #fff;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+}
+
+.btn-mb:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
 .btn-sim-primary {
   background: var(--sage);
   border: 1px solid var(--sage);
