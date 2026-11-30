@@ -18,8 +18,7 @@ window.MG_REGULAR_STATS = {
       desc: '给芭比绑上不同数量的橡皮筋从高台跳下，亲手收集下落距离数据并实时绘制散点图，用方向、形式、强度与异常点描述双变量关系。',
       tags: ['Unit 3 双变量数据', '散点图 Scatterplot', 'Classnote 3.1', '含 Star Wars 练习'],
       path: 'simulators/barbie-bungee.html?v=20261127-ka3',
-      isNew: true,
-      updatedLabel: '新上线 · 11/27',
+      isNew: false,
       symbol: 'r',
       svg: `<svg viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="28" y1="94" x2="232" y2="94" stroke="#21242C" stroke-width="1.4" stroke-opacity="0.28"/>
@@ -203,11 +202,13 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Linear Transformations of Quantitative Data',
       titleZh: '定量数据的线性变换',
       desc: '课堂笔记与练习 · 含完整答案（AK）',
+      updated: true,
+      updatedLabel: '作业更新 · 11/30',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-3.pdf', download: 'Classnote 2.3 Linear Transformations of Quantitative Data.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-3-ak.pdf', download: 'Classnote 2.3 Linear Transformations of Quantitative Data AK.pdf', isAk: true },
-        { label: 'Homework', href: 'materials/homework-2-3.pdf', download: 'Homework 2.3 Linear Transformations of Quantitative Data.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: 'materials/homework-2-3-ak.pdf', download: 'Homework 2.3 Linear Transformations of Quantitative Data AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-3.pdf?v=20261130', download: 'Homework 2.3 Linear Transformations of Quantitative Data.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-3-ak.pdf?v=20261130', download: 'Homework 2.3 Linear Transformations of Quantitative Data AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -219,11 +220,13 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Location in a Distribution',
       titleZh: '分布中的相对位置与 z 分数',
       desc: '课堂笔记与练习 · 含完整答案（AK）',
+      updated: true,
+      updatedLabel: '作业更新 · 11/30',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-2.pdf', download: 'Classnote 2.2 Location in a Distribution.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-2-ak.pdf', download: 'Classnote 2.2 Location in a Distribution AK.pdf', isAk: true },
-        { label: 'Homework', href: 'materials/homework-2-2.pdf', download: 'Homework 2.2 Location in a Distribution.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: 'materials/homework-2-2-ak.pdf', download: 'Homework 2.2 Location in a Distribution AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-2.pdf?v=20261130', download: 'Homework 2.2 Location in a Distribution.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-2-ak.pdf?v=20261130', download: 'Homework 2.2 Location in a Distribution AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -235,11 +238,13 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Percentile',
       titleZh: '百分位数',
       desc: '课堂笔记与练习 · 含完整答案（AK）',
+      updated: true,
+      updatedLabel: '作业更新 · 11/30',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-1.pdf', download: 'Classnote 2.1 Percentile.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-1-ak.pdf', download: 'Classnote 2.1 Percentile AK.pdf', isAk: true },
-        { label: 'Homework', href: 'materials/homework-2-1.pdf', download: 'Homework 2.1 Percentile.pdf', isHw: true, isAk: false },
-        { label: '作业答案', href: 'materials/homework-2-1-ak.pdf', download: 'Homework 2.1 Percentile AK.pdf', isHw: true, isAk: true }
+        { label: 'Homework', href: 'materials/homework-2-1.pdf?v=20261130', download: 'Homework 2.1 Percentile.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-2-1-ak.pdf?v=20261130', download: 'Homework 2.1 Percentile AK.pdf', isHw: true, isAk: true }
       ]
     },
 
