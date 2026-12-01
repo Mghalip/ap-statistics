@@ -2,12 +2,39 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-01',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
    */
   simulators: [
+    {
+      id: 'barbie-bungee-challenge',
+      unit: 'unit-3',
+      unitNum: 3,
+      unitLabel: 'Unit 3 · Lesson 3.3',
+      titleZh: '芭比蹦极挑战',
+      titleEn: 'Barbie Bungee Challenge — Making Predictions',
+      desc: 'Lesson 3.3 互动课件：用回归直线预测下落距离，计算并解释残差，并判断内插与外推——直线拟合得很好时，还能信任多远。',
+      tags: ['Unit 3 双变量数据', '预测 Predictions', '残差 Residuals', '外推 Extrapolation', 'Lesson 3.3'],
+      path: 'simulators/barbie-bungee-challenge.html?v=20261201',
+      isNew: true,
+      updatedLabel: '新上线 · 12/01',
+      symbol: 'ŷ',
+      svg: `<svg viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="28" y1="94" x2="232" y2="94" stroke="#21242C" stroke-width="1.4" stroke-opacity="0.28"/>
+        <line x1="28" y1="16" x2="28" y2="94" stroke="#21242C" stroke-width="1.4" stroke-opacity="0.28"/>
+        <line x1="40" y1="80" x2="168" y2="36" stroke="#1865F2" stroke-width="2.2"/>
+        <line x1="168" y1="36" x2="216" y2="20" stroke="#C5221F" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="104" y1="58" x2="104" y2="72" stroke="#C75000" stroke-width="1.6"/>
+        <circle cx="52" cy="76" r="4.5" fill="#008A6E"/>
+        <circle cx="78" cy="66" r="4.5" fill="#008A6E"/>
+        <circle cx="104" cy="72" r="4.5" fill="#C75000"/>
+        <circle cx="130" cy="50" r="4.5" fill="#008A6E"/>
+        <circle cx="156" cy="40" r="4.5" fill="#008A6E"/>
+        <circle cx="216" cy="20" r="4.8" fill="#C5221F" stroke="#FFFFFF" stroke-width="1.4"/>
+      </svg>`
+    },
     {
       id: 'barbie-bungee',
       unit: 'unit-3',
@@ -139,7 +166,26 @@ window.MG_REGULAR_STATS = {
    * 3. 留空（href: ''）会自动显示「待上传」占位；填入路径后自动切换为「预览 / 下载」并点亮 Homework 标识。
    */
   materials: [
-    // Unit 3（当前进度：3.1）
+    // Unit 3（当前进度：3.3）
+    {
+      id: 'u3-3-classwork',
+      unit: 'unit-3',
+      unitNum: 3,
+      date: '3.3',
+      kind: 'classwork',
+      titleEn: 'Making Predictions',
+      titleZh: '回归直线与预测',
+      desc: '当前进度 · 互动课件（预测、残差与外推）',
+      updated: true,
+      updatedLabel: '当前进度',
+      simulatorId: 'barbie-bungee-challenge',
+      files: [
+        { label: 'Classnotes', href: '', download: 'Classnote 3.3 Making Predictions.pdf', isAk: false },
+        { label: '课堂答案', href: '', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
+        { label: 'Homework', href: '', download: 'Homework 3.3 Making Predictions.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: '', download: 'Homework 3.3 Making Predictions AK.pdf', isHw: true, isAk: true }
+      ]
+    },
     {
       id: 'u3-1-classwork',
       unit: 'unit-3',
@@ -148,9 +194,7 @@ window.MG_REGULAR_STATS = {
       kind: 'classwork',
       titleEn: 'Scatterplots',
       titleZh: '散点图与双变量关系描述',
-      desc: '当前进度 · 课堂笔记与练习 · 含完整答案（AK）',
-      updated: true,
-      updatedLabel: '当前进度',
+      desc: '课堂笔记与练习 · 含完整答案（AK）',
       simulatorId: 'barbie-bungee',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-3-1.pdf', download: 'Classnote 3.1 Scatterplots.pdf', isAk: false },
@@ -202,8 +246,6 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Linear Transformations of Quantitative Data',
       titleZh: '定量数据的线性变换',
       desc: '课堂笔记与练习 · 含完整答案（AK）',
-      updated: true,
-      updatedLabel: '作业更新 · 11/30',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-3.pdf', download: 'Classnote 2.3 Linear Transformations of Quantitative Data.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-3-ak.pdf', download: 'Classnote 2.3 Linear Transformations of Quantitative Data AK.pdf', isAk: true },
@@ -220,8 +262,6 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Location in a Distribution',
       titleZh: '分布中的相对位置与 z 分数',
       desc: '课堂笔记与练习 · 含完整答案（AK）',
-      updated: true,
-      updatedLabel: '作业更新 · 11/30',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-2.pdf', download: 'Classnote 2.2 Location in a Distribution.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-2-ak.pdf', download: 'Classnote 2.2 Location in a Distribution AK.pdf', isAk: true },
@@ -238,8 +278,6 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Percentile',
       titleZh: '百分位数',
       desc: '课堂笔记与练习 · 含完整答案（AK）',
-      updated: true,
-      updatedLabel: '作业更新 · 11/30',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-2-1.pdf', download: 'Classnote 2.1 Percentile.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-2-1-ak.pdf', download: 'Classnote 2.1 Percentile AK.pdf', isAk: true },
@@ -487,7 +525,7 @@ window.MG_REGULAR_STATS = {
       lessons: [
         { code: '3.1', en: 'Scatterplots', zh: '散点图与双变量关系描述', simulatorId: 'barbie-bungee' },
         { code: '3.2', en: 'Correlation', zh: '相关系数 r 的含义与性质' },
-        { code: '3.3', en: 'Making Predictions', zh: '回归直线与预测' },
+        { code: '3.3', en: 'Making Predictions', zh: '回归直线与预测', simulatorId: 'barbie-bungee-challenge' },
         { code: '3.4', en: 'Residual Plots', zh: '残差与残差图分析' },
         { code: '3.5', en: 'Outliers, High-Leverage, and Influential Points', zh: '异常点、高杠杆点与强影响点' },
         { code: '3.6', en: 'Transforming Non-linear Data', zh: '非线性数据的变量变换' },
