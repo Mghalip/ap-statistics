@@ -266,24 +266,11 @@
               <g id="bandBundle"></g>
               <!-- doll -->
               <g id="doll">
-                <!-- legs (up, tied to cord) -->
-                <rect x="-7.5" y="1" width="5.6" height="17" rx="2.4" fill="#F0BE96" />
-                <rect x="1.9" y="1" width="5.6" height="17" rx="2.4" fill="#F0BE96" />
-                <rect x="-8.6" y="-1.5" width="7.6" height="4.6" rx="2" fill="#D9578B" />
-                <rect x="1" y="-1.5" width="7.6" height="4.6" rx="2" fill="#D9578B" />
-                <!-- dress -->
-                <path d="M -6 16 L 6 16 L 13 40 L -13 40 Z" fill="#D9578B" />
-                <rect x="-6" y="16" width="12" height="9" fill="#C74A7D" />
-                <!-- arms -->
-                <path d="M -5 19 L -15 33" stroke="#F0BE96" stroke-width="4.4" stroke-linecap="round" />
-                <path d="M 5 19 L 15 33" stroke="#F0BE96" stroke-width="4.4" stroke-linecap="round" />
-                <!-- hair + head -->
-                <circle cx="0" cy="45" r="11.5" fill="#F2C14E" />
-                <circle cx="0" cy="49" r="9.4" fill="#F6CBA0" />
-                <circle cx="0" cy="36.5" r="4" fill="#F2C14E" />
-                <circle cx="-3.4" cy="50" r="1.15" fill="#1D2B3A" />
-                <circle cx="3.4" cy="50" r="1.15" fill="#1D2B3A" />
-                <path d="M -3 54.4 Q 0 56.4 3 54.4" stroke="#1D2B3A" stroke-width="1.1" fill="none" stroke-linecap="round" />
+                <image href="barbie-doll.png?v=20261201" x="-16.8" y="0" width="33.6" height="76"
+                       transform="rotate(180 0 38)" preserveAspectRatio="xMidYMid meet" />
+                <!-- rubber band wrap around ankles -->
+                <rect x="-4.4" y="6.2" width="8.8" height="2.2" rx="1.1" fill="#D9578B" stroke="#9E2D5B" stroke-width="0.55" />
+                <rect x="-4.0" y="8.2" width="8.0" height="2.0" rx="1.0" fill="#C89B5A" stroke="#8C6730" stroke-width="0.5" />
               </g>
             </svg>
             <p class="stageline">下落距离 = 从释放点到芭比头部最低点的距离（cm）。同一个数量多跳几次，结果会略有不同——这就是<strong>变异性</strong>。</p>
@@ -450,7 +437,7 @@
         var autoCancel = false;
 
         /* ============ stage geometry ============ */
-        var AX = 170, AY = 38, SCALE = 3.7, DOLL_LEN = 59;
+        var AX = 170, AY = 38, SCALE = 3.7, DOLL_LEN = 76;
         var stage = document.getElementById("stage");
         var doll = document.getElementById("doll");
         var cord = document.getElementById("cord");
@@ -497,10 +484,10 @@
         }
         function setDoll(feetY){
           doll.setAttribute("transform","translate("+AX+","+feetY+")");
-          cord.setAttribute("y2", feetY);
+          cord.setAttribute("y2", Math.max(AY, feetY + 7.2));
         }
         function hangIdle(){
-          setDoll(AY + 30 + bands*7);
+          setDoll(AY + 24 + bands*7);
         }
 
         /* ============ controls ============ */
@@ -534,10 +521,10 @@
         function animateDrop(D, quick){
           return new Promise(function(resolve){
             var lowestHeadY = AY + D*SCALE;
-            var startFeet = AY + 6;
             var lowestFeet = lowestHeadY - DOLL_LEN;
-            var drop = Math.max(10, lowestFeet - startFeet);
-            var restFeet = lowestFeet - drop*0.16;
+            var startFeet = Math.min(AY + 6, Math.max(AY - 2, lowestFeet - 6));
+            var drop = Math.max(6, lowestFeet - startFeet);
+            var restFeet = Math.max(AY, lowestFeet - drop*0.16);
             var keys = [
               [0.00, startFeet],
               [0.52, lowestFeet],
