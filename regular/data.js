@@ -2,7 +2,7 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-03',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
@@ -184,6 +184,24 @@ window.MG_REGULAR_STATS = {
         { label: '课堂答案', href: '', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
         { label: 'Homework', href: '', download: 'Homework 3.3 Making Predictions.pdf', isHw: true, isAk: false },
         { label: '作业答案', href: '', download: 'Homework 3.3 Making Predictions AK.pdf', isHw: true, isAk: true }
+      ]
+    },
+    {
+      id: 'u3-2-classwork',
+      unit: 'unit-3',
+      unitNum: 3,
+      date: '3.2',
+      kind: 'classwork',
+      titleEn: 'Correlation',
+      titleZh: '相关系数 r 的含义与性质',
+      desc: '课堂笔记与练习 · 含完整答案（AK）',
+      updated: true,
+      updatedLabel: '新上传 · 12/03',
+      files: [
+        { label: 'Classnotes', href: 'materials/classnote-3-2.pdf', download: 'Classnote 3.2 Correlation.pdf', isAk: false },
+        { label: '课堂答案', href: 'materials/classnote-3-2-ak.pdf', download: 'Classnote 3.2 Correlation AK.pdf', isAk: true },
+        { label: 'Homework', href: 'materials/homework-3-2.pdf', download: 'Homework 3.2 Correlation.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-3-2-ak.pdf', download: 'Homework 3.2 Correlation AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
