@@ -40,6 +40,8 @@ window.MG_AP_HOMEWORK = {
       titleEn: "Significance Test for a Population Proportion",
       titleZh: "总体比例的显著性检验",
       desc: "单总体比例的假设检验",
+      updated: true,
+      updatedLabel: "新作业 · 12/02",
       files: [
         { label: "作业", href: "materials/homework/1202-u3-significance-test-for-population-proportion.pdf", download: "1202 U3 significance test for population proportion.pdf" }
       ]
@@ -51,8 +53,6 @@ window.MG_AP_HOMEWORK = {
       titleEn: "Confidence Interval for a Sample Proportion",
       titleZh: "样本比例的置信区间",
       desc: "AP Classroom 作业 · 样本比例的置信区间 · MCQ",
-      updated: true,
-      updatedLabel: "新作业 · 11/29",
       files: [
         { label: "作业", href: "materials/homework/1127-u3-ci-of-sample-proportion.pdf", download: "1127 U3 CI of sample proportion.pdf" }
       ],
