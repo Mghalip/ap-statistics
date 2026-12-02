@@ -44,6 +44,9 @@ window.MG_AP_HOMEWORK = {
       updatedLabel: "新作业 · 12/02",
       files: [
         { label: "作业", href: "materials/homework/1202-u3-significance-test-for-population-proportion.pdf", download: "1202 U3 significance test for population proportion.pdf" }
+      ],
+      managebac: [
+        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27952255" }
       ]
     },
     {
@@ -132,7 +135,7 @@ window.MG_AP_HOMEWORK = {
         { label: "作业", href: "materials/homework/1114-u2-sampling-distribution.pdf", download: "1114_U2_sampling_distribution_TB_papersaver.pdf" }
       ],
       managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/teacher/classes/11525543/core_tasks/27866370" }
+        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27866370" }
       ]
     },
 
