@@ -23,7 +23,7 @@
  */
 
 window.MG_AP_HOMEWORK = {
-  updatedAt: "2026-11-29",
+  updatedAt: "2026-12-02",
 
   units: [
     { id: "unit-3", title: "Unit 3", sub: "抽样分布与比例推断" },
@@ -33,6 +33,17 @@ window.MG_AP_HOMEWORK = {
 
   items: [
     // Unit 3 · 抽样分布与比例推断
+    {
+      unit: "unit-3",
+      date: "12/02",
+      kind: "ap",
+      titleEn: "Significance Test for a Population Proportion",
+      titleZh: "总体比例的显著性检验",
+      desc: "单总体比例的假设检验",
+      files: [
+        { label: "作业", href: "materials/homework/1202-u3-significance-test-for-population-proportion.pdf", download: "1202 U3 significance test for population proportion.pdf" }
+      ]
+    },
     {
       unit: "unit-3",
       date: "11/29",
@@ -108,6 +119,20 @@ window.MG_AP_HOMEWORK = {
       },
       managebac: [
         { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27896759" }
+      ]
+    },
+    {
+      unit: "unit-3",
+      date: "11/14",
+      kind: "ap",
+      titleEn: "Sampling Distributions",
+      titleZh: "抽样分布",
+      desc: "AP Classroom 作业 · 抽样分布、中心极限定理与概率模型 · MCQ",
+      files: [
+        { label: "作业", href: "materials/homework/1114-u2-sampling-distribution.pdf", download: "1114_U2_sampling_distribution_TB_papersaver.pdf" }
+      ],
+      managebac: [
+        { label: "ManageBac", url: "https://aidi.managebac.cn/teacher/classes/11525543/core_tasks/27866370" }
       ]
     },
 
