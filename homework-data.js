@@ -43,7 +43,8 @@ window.MG_AP_HOMEWORK = {
       updated: true,
       updatedLabel: "新作业 · 12/02",
       files: [
-        { label: "作业", href: "materials/homework/1202-u3-significance-test-for-population-proportion.pdf", download: "1202 U3 significance test for population proportion.pdf" }
+        { label: "作业", href: "materials/homework/1202-u3-significance-test-for-population-proportion.pdf", download: "1202 U3 significance test for population proportion.pdf" },
+        { label: "答案（AK）", href: "materials/homework/1202-u3-significance-test-for-population-proportion-ak.pdf", download: "1202 U3 significance test for population proportion_AK.pdf", isAk: true }
       ],
       managebac: [
         { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27952255" }
