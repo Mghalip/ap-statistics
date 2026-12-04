@@ -844,6 +844,21 @@ main {
   grid-column: 2;
 }
 
+.hw-file-group.is-web {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.hw-file-group.is-web .hw-file-label {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hw-file-group.is-web .btn-act {
+  flex: none;
+}
+
 .hw-file-group.is-sim {
   grid-column: 1 / -1;
   background: var(--sage-soft);
