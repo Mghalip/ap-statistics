@@ -134,7 +134,7 @@
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
 
-<script src="data.js?v=20261204-33"></script>
+<script src="data.js?v=20261204-33-local"></script>
 <script>
 (() => {
   const data = window.MG_REGULAR_STATS || { simulators: [], materials: [], syllabus: [] };
@@ -314,7 +314,7 @@
                   return `
                     <div class="${classes}">
                       <span class="hw-file-label">${esc(f.label)}</span>
-                      <a class="btn-act btn-preview" href="${esc(href)}" target="_blank" rel="noopener">打开课件 ↗</a>
+                      <a class="btn-act btn-preview" href="${esc(href)}" target="_blank" rel="noopener">${esc(f.action || '打开课件')} ↗</a>
                     </div>
                   `;
                 }
