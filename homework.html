@@ -85,7 +85,7 @@
   </div>
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
-<script src="homework-data.js"></script>
+<script src="homework-data.js?v=264d207"></script>
 <script>
 (() => {
   const data = window.MG_AP_HOMEWORK || { units: [], items: [] };
@@ -102,17 +102,6 @@
     extra: { cardClass: 'hw-extra', badgeClass: 'badge-extra', label: '补充练习' },
     quiz:  { cardClass: 'hw-quiz',  badgeClass: 'badge-quiz',  label: '小测' }
   };
-
-  function normalizeMb(mb) {
-    if (!mb) return [];
-    if (typeof mb === 'string') return [{ label: 'ManageBac', url: mb }];
-    if (Array.isArray(mb)) {
-      return mb
-        .map(m => (typeof m === 'string' ? { label: 'ManageBac', url: m } : m))
-        .filter(m => m && m.url);
-    }
-    return mb.url ? [{ label: mb.label || 'ManageBac', url: mb.url }] : [];
-  }
 
   /* Ensure any unit referenced by items exists even if omitted from units[] */
   const unitList = units.slice();
@@ -151,7 +140,6 @@
 
     const cardsHtml = uItems.map(item => {
       const km = KIND_META[item.kind] || KIND_META.extra;
-      const mbList = normalizeMb(item.managebac);
       const cardClasses = [
         'hw-card',
         km.cardClass,
@@ -166,8 +154,7 @@
         item.desc,
         u.title,
         u.sub,
-        km.label,
-        mbList.length ? 'managebac mb' : ''
+        km.label
       ].join(' ').toLowerCase();
 
       const badgesHtml = [
@@ -199,12 +186,6 @@
         simHtml = `<div class="hw-file-group is-sim"><span class="hw-file-label">${esc(s.label || '在线工具')}</span>${pri}${sec}</div>`;
       }
 
-      const mbHtml = mbList.map(m => {
-        const lbl = m.label || 'ManageBac';
-        const ariaTitle = `${item.date || ''} ${item.titleZh || item.titleEn || ''}`.trim();
-        return `<div class="hw-file-group is-mb"><span class="hw-file-label">${esc(lbl)}</span><a class="btn-act btn-mb" href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="在 ManageBac 打开 ${esc(ariaTitle)}（新窗口）">打开 ↗</a></div>`;
-      }).join('');
-
       return `
         <li class="${cardClasses}" data-unit="${esc(u.id)}" data-updated="${item.updated ? 'true' : 'false'}" data-search="${esc(searchStr)}">
           <div class="hw-date">${esc(item.date || '—')}</div>
@@ -219,7 +200,7 @@
             </div>
           </div>
           <div class="hw-actions">
-            ${filesHtml}${simHtml}${mbHtml}
+            ${filesHtml}${simHtml}
           </div>
         </li>`;
     }).join('');
