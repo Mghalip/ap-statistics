@@ -117,7 +117,8 @@ window.MG_AP_HOMEWORK = {
       titleZh: "抽样分布",
       desc: "AP Classroom 作业 · 抽样分布、中心极限定理与概率模型 · MCQ",
       files: [
-        { label: "作业", href: "materials/homework/1114-u2-sampling-distribution.pdf", download: "1114_U2_sampling_distribution_TB_papersaver.pdf" }
+        { label: "作业", href: "materials/homework/1114-u2-sampling-distribution.pdf", download: "1114_U2_sampling_distribution_TB_papersaver.pdf" },
+        { label: "答案（AK）", href: "materials/homework/1114-u2-sampling-distribution-ak.pdf", download: "1114 U2 sampling distribution_AK.pdf", isAk: true }
       ]
     },
 
