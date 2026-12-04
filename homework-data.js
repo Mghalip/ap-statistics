@@ -58,7 +58,8 @@ window.MG_AP_HOMEWORK = {
       titleZh: "样本比例的置信区间",
       desc: "AP Classroom 作业 · 样本比例的置信区间 · MCQ",
       files: [
-        { label: "作业", href: "materials/homework/1127-u3-ci-of-sample-proportion.pdf", download: "1127 U3 CI of sample proportion.pdf" }
+        { label: "作业", href: "materials/homework/1127-u3-ci-of-sample-proportion.pdf", download: "1127 U3 CI of sample proportion.pdf" },
+        { label: "答案（AK）", href: "materials/homework/1127-u3-ci-of-sample-proportion-ak.pdf", download: "1127 U3 CI of sample proportion_AK.pdf", isAk: true }
       ],
       managebac: [
         { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27931603" }
