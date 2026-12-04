@@ -17,7 +17,7 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Barbie Bungee Challenge — Making Predictions',
       desc: 'Lesson 3.3 互动课件：用回归直线预测下落距离，计算并解释残差，并判断内插与外推——直线拟合得很好时，还能信任多远。',
       tags: ['Unit 3 双变量数据', '预测 Predictions', '残差 Residuals', '外推 Extrapolation', 'Lesson 3.3'],
-      path: 'simulators/barbie-bungee-challenge.html?v=20261201',
+      path: 'lessons/3-3/?v=20261204-1032',
       isNew: true,
       updatedLabel: '新上线 · 12/01',
       symbol: 'ŷ',
@@ -180,7 +180,7 @@ window.MG_REGULAR_STATS = {
       updatedLabel: '当前进度',
       simulatorId: 'barbie-bungee-challenge',
       files: [
-        { label: '3.3 课堂课件 · Making Predictions', kind: 'web', href: 'lessons/3-3/' },
+        { label: '3.3 课堂课件 · Making Predictions', kind: 'web', href: 'lessons/3-3/?v=20261204-1032' },
         { label: '学生模拟器 · 找最小 SSE', kind: 'web', href: 'lessons/3-3/smallest-sse.html', action: '打开模拟器' },
         { label: 'Classnotes', href: 'materials/classnote-3-3.pdf', download: 'Classnote 3.3 Making Predictions.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-3-3-ak.pdf', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
