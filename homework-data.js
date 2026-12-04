@@ -44,8 +44,7 @@ window.MG_AP_HOMEWORK = {
         { label: "MCQ 试卷", href: "materials/homework/1204-quiz3-mcq.pdf", download: "AP_Stat_Quiz3_MC_Booklet_2026-12-04.pdf" },
         { label: "MCQ 答案", href: "materials/homework/1204-quiz3-mcq-key.pdf", download: "AP_Stat_Quiz3_MC_Answer_Key_2026-12-04.pdf", isAk: true },
         { label: "FRQ 试卷", href: "materials/homework/1204-quiz3-frq.pdf", download: "AP_Stat_Quiz3_FRQ_Booklet_2026-12-03.pdf" },
-        { label: "FRQ 答案与解析", href: "materials/homework/1204-quiz3-frq-solutions.pdf", download: "AP_Stat_Quiz3_FRQ_Solution_Manual_2026-12-03.pdf", isAk: true },
-        { label: "学生答题纸", href: "materials/homework/1204-quiz3-answer-sheet.pdf", download: "AP_Stat_Quiz3_Answer_Sheet_2026-12-04.pdf" }
+        { label: "FRQ 答案与解析", href: "materials/homework/1204-quiz3-frq-solutions.pdf", download: "AP_Stat_Quiz3_FRQ_Solution_Manual_2026-12-03.pdf", isAk: true }
       ]
     },
     {
