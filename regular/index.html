@@ -134,7 +134,7 @@
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
 
-<script src="data.js?v=20261201-4"></script>
+<script src="data.js?v=20261204-33"></script>
 <script>
 (() => {
   const data = window.MG_REGULAR_STATS || { simulators: [], materials: [], syllabus: [] };
@@ -307,6 +307,14 @@
                     <div class="${classes}" aria-label="${esc(f.label)}待上传">
                       <span class="hw-file-label">${esc(f.label)}</span>
                       <span class="hw-pending-tag">待上传</span>
+                    </div>
+                  `;
+                }
+                if (f.kind === 'web') {
+                  return `
+                    <div class="${classes}">
+                      <span class="hw-file-label">${esc(f.label)}</span>
+                      <a class="btn-act btn-preview" href="${esc(href)}" target="_blank" rel="noopener">打开课件 ↗</a>
                     </div>
                   `;
                 }

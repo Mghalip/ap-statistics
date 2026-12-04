@@ -180,6 +180,7 @@ window.MG_REGULAR_STATS = {
       updatedLabel: '当前进度',
       simulatorId: 'barbie-bungee-challenge',
       files: [
+        { label: '3.3 互动课件（Claude）', kind: 'web', href: 'https://claude.ai/artifact/3V7wNSKCFwZJNHYz1c8KJA' },
         { label: 'Classnotes', href: 'materials/classnote-3-3.pdf', download: 'Classnote 3.3 Making Predictions.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-3-3-ak.pdf', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
         { label: 'Homework', href: 'materials/homework-3-3.pdf', download: 'Homework 3.3 Making Predictions.pdf', isHw: true, isAk: false },
