@@ -21,7 +21,7 @@
  */
 
 window.MG_AP_HOMEWORK = {
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-04",
 
   units: [
     { id: "unit-3", title: "Unit 3", sub: "抽样分布与比例推断" },
@@ -31,6 +31,23 @@ window.MG_AP_HOMEWORK = {
 
   items: [
     // Unit 3 · 抽样分布与比例推断
+    {
+      unit: "unit-3",
+      date: "12/04",
+      kind: "quiz",
+      titleEn: "Quiz 3",
+      titleZh: "第三次小测",
+      desc: "选择题与自由回答题",
+      updated: true,
+      updatedLabel: "新小测 · 12/04",
+      files: [
+        { label: "MCQ 试卷", href: "materials/homework/1204-quiz3-mcq.pdf", download: "AP_Stat_Quiz3_MC_Booklet_2026-12-04.pdf" },
+        { label: "MCQ 答案", href: "materials/homework/1204-quiz3-mcq-key.pdf", download: "AP_Stat_Quiz3_MC_Answer_Key_2026-12-04.pdf", isAk: true },
+        { label: "FRQ 试卷", href: "materials/homework/1204-quiz3-frq.pdf", download: "AP_Stat_Quiz3_FRQ_Booklet_2026-12-03.pdf" },
+        { label: "FRQ 答案与解析", href: "materials/homework/1204-quiz3-frq-solutions.pdf", download: "AP_Stat_Quiz3_FRQ_Solution_Manual_2026-12-03.pdf", isAk: true },
+        { label: "学生答题纸", href: "materials/homework/1204-quiz3-answer-sheet.pdf", download: "AP_Stat_Quiz3_Answer_Sheet_2026-12-04.pdf" }
+      ]
+    },
     {
       unit: "unit-3",
       date: "12/02",
