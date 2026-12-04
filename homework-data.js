@@ -3,7 +3,7 @@
  * 【如何新增或更新 AP 作业（无需修改 homework.html 或 styles.css）】
  * 1. 将 PDF 放进 materials/homework/（建议小写连字符命名，如 1201-u3-ci-mean.pdf、1201-u3-ci-mean_AK.pdf）
  * 2. 在下方 items 数组最前面（或对应单元位置）添加/修改一条对象即可；
- *    顶部总数、单元筛选计数、单元份数、搜索索引、ManageBac 对齐排版全部自动生成。
+ *    顶部总数、单元筛选计数、单元份数、搜索索引全部自动生成。
  *
  * 字段说明：
  *   unit:         所属单元 id（需匹配上方 units 数组，如 "unit-3"；新单元先在 units 顶部加一条）
@@ -18,8 +18,6 @@
  *                 - 作业/练习/试卷不写 isAk（或 isAk: false）
  *                 - 答案/评分标准加 isAk: true（自动排右侧答案列）
  *   sim:          （可选）配套在线工具 { label, primary: { text, href }, secondary?: { text, href, download } }
- *   managebac:    （可选）ManageBac 任务链接数组 [{ label: "ManageBac", url: "https://..." }]
- *                 - Quiz 可拆两项：[{ label: "ManageBac · MCQ", url: "..." }, { label: "ManageBac · FRQ", url: "..." }]
  */
 
 window.MG_AP_HOMEWORK = {
@@ -45,9 +43,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/1202-u3-significance-test-for-population-proportion.pdf", download: "1202 U3 significance test for population proportion.pdf" },
         { label: "答案（AK）", href: "materials/homework/1202-u3-significance-test-for-population-proportion-ak.pdf", download: "1202 U3 significance test for population proportion_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27952255" }
       ]
     },
     {
@@ -60,9 +55,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/1127-u3-ci-of-sample-proportion.pdf", download: "1127 U3 CI of sample proportion.pdf" },
         { label: "答案（AK）", href: "materials/homework/1127-u3-ci-of-sample-proportion-ak.pdf", download: "1127 U3 CI of sample proportion_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27931603" }
       ]
     },
     {
@@ -87,9 +79,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "练习", href: "materials/homework/1123-frq-practice-sampling-distributions.pdf", download: "1123 U2 FRQ practice_sampling distributions.pdf" },
         { label: "答案（AK）", href: "materials/homework/1123-frq-practice-sampling-distributions_AK.pdf", download: "1123 U2 FRQ practice_sampling distributions_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27904365" }
       ]
     },
     {
@@ -102,9 +91,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "练习", href: "materials/homework/1120-sample-proportions-frq.pdf", download: "AP统计样本比例FRQ练习_2026-11-20.pdf" },
         { label: "答案（AK）", href: "materials/homework/1120-sample-proportions-frq_AK.pdf", download: "1120 U2 FRQ practice_sample proportions_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27896751" }
       ]
     },
     {
@@ -121,10 +107,7 @@ window.MG_AP_HOMEWORK = {
       sim: {
         label: "在线工具",
         primary: { text: "打开模拟器", href: "sampling/proportion.html?v=20261127-ka3" }
-      },
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27896759" }
-      ]
+      }
     },
     {
       unit: "unit-3",
@@ -135,9 +118,6 @@ window.MG_AP_HOMEWORK = {
       desc: "AP Classroom 作业 · 抽样分布、中心极限定理与概率模型 · MCQ",
       files: [
         { label: "作业", href: "materials/homework/1114-u2-sampling-distribution.pdf", download: "1114_U2_sampling_distribution_TB_papersaver.pdf" }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27866370" }
       ]
     },
 
@@ -152,9 +132,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "练习", href: "materials/homework/1116-2019-frq6-sampling-distribution.pdf", download: "1116 U2 2019 FRQ6 sampling distribution.pdf" },
         { label: "答案（AK）", href: "materials/homework/1116-2019-frq6-sampling-distribution_AK.pdf", download: "1116 U2 2019 FRQ6 sampling distribution_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27873391" }
       ]
     },
     {
@@ -167,9 +144,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/1030-random-variable-binomial-distribution.pdf", download: "1030 U2 random variable+binomial distribution.pdf" },
         { label: "答案（AK）", href: "materials/homework/1030-random-variable-binomial-distribution_AK.pdf", download: "1030 U2 random variable+binomial distribution_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27799657" }
       ]
     },
     {
@@ -184,10 +158,6 @@ window.MG_AP_HOMEWORK = {
         { label: "MCQ 答案", href: "materials/homework/1023-quiz2_MCQ_AK.pdf", download: "1023 Quiz2_MCQ_AK.pdf", isAk: true },
         { label: "FRQ 试卷", href: "materials/homework/1023-quiz2_FRQ.pdf", download: "AP_Stat_Quiz2_FRQ_Booklet_2026-10-22.pdf" },
         { label: "FRQ 评分标准", href: "materials/homework/1023-quiz2_FRQ_SG.pdf", download: "AP_Stat_Quiz2_FRQ_Scoring_Guide_2026-10-22.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac · MCQ", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27772725" },
-        { label: "ManageBac · FRQ", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27772727" }
       ]
     },
     {
@@ -212,9 +182,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/1020-mutually-exclusive-independence.pdf", download: "1020 U2 mutually exclusive and indep.pdf" },
         { label: "答案（AK）", href: "materials/homework/1020-mutually-exclusive-independence_AK.pdf", download: "1020 U2 mutually exclusive and indep._AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27743813" }
       ]
     },
     {
@@ -227,9 +194,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/1014-intro-to-probability.pdf", download: "1014 U2 intro to probability.pdf" },
         { label: "答案（AK）", href: "materials/homework/1014-intro-to-probability_AK.pdf", download: "1014 U2 intro to probability_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27716271" }
       ]
     },
     {
@@ -242,9 +206,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/1009-normal-distribution.pdf", download: "1009 U2 normal distribution.pdf" },
         { label: "答案（AK）", href: "materials/homework/1009-normal-distribution_AK.pdf", download: "1009 U2 normal distribution_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27691083" }
       ]
     },
 
@@ -260,10 +221,6 @@ window.MG_AP_HOMEWORK = {
         { label: "试卷", href: "materials/homework/1010-quiz1.pdf", download: "1010 quiz1.pdf" },
         { label: "MCQ 答案", href: "materials/homework/1010-quiz1_MCQ_AK.pdf", download: "1010 quiz1_MCQ_AK.pdf", isAk: true },
         { label: "FRQ 评分标准", href: "materials/homework/1010-quiz1_FRQ_SG.pdf", download: "1010 quiz1_FRQ_SG.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac · MCQ", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27693705" },
-        { label: "ManageBac · FRQ", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27699411" }
       ]
     },
     {
@@ -276,9 +233,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "练习", href: "materials/homework/1001-frq-practice.pdf", download: "1001 国庆🇨🇳 FRQ practice.pdf" },
         { label: "答案（AK）", href: "materials/homework/1001-frq-practice_AK.pdf", download: "1001 国庆🇨🇳 FRQ practice_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27667207" }
       ]
     },
     {
@@ -303,9 +257,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "练习", href: "materials/homework/0928-boeing-757.pdf", download: "0928 practice ✈️ Boeing 757.pdf" },
         { label: "答案（AK）", href: "materials/homework/0928-boeing-757_AK.pdf", download: "0928 practice ✈️ Boeing 757_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27654948" }
       ]
     },
     {
@@ -318,9 +269,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "练习", href: "materials/homework/0923-magic6.pdf", download: "0923 Magic6 class practice.pdf" },
         { label: "答案（AK）", href: "materials/homework/0923-magic6_AK.pdf", download: "0923 Magic6 class practice_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27636394" }
       ]
     },
     {
@@ -333,9 +281,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/0923.pdf", download: "0923 中秋 🥮U1 experiment MCQ.pdf" },
         { label: "答案（AK）", href: "materials/homework/0923_AK.pdf", download: "0923 中秋 🥮U1 experiment MCQ_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27635858" }
       ]
     },
     {
@@ -360,9 +305,6 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/0916.pdf", download: "0916 U1 sampling and surveys MCQ.pdf" },
         { label: "答案（AK）", href: "materials/homework/0916_AK.pdf", download: "0916 U1 sampling and surveys MCQ_AK.pdf", isAk: true }
-      ],
-      managebac: [
-        { label: "ManageBac", url: "https://aidi.managebac.cn/student/classes/11525543/core_tasks/27598151" }
       ]
     },
     {
