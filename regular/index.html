@@ -134,7 +134,7 @@
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
 
-<script src="data.js?v=20261207-mission-log"></script>
+<script src="data.js?v=20261207-classnote"></script>
 <script>
 (() => {
   const data = window.MG_REGULAR_STATS || { simulators: [], materials: [], syllabus: [] };
@@ -318,7 +318,7 @@
                     </div>
                   `;
                 }
-                const pdfUrl = href + (href.includes('?') ? '&' : '?') + 'v=20261129-pdf1';
+                const pdfUrl = href + (href.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(f.version || '20261129-pdf1');
                 return `
                   <div class="${classes}">
                     <span class="hw-file-label">${esc(f.label)}</span>
