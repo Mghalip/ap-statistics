@@ -134,12 +134,13 @@
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
 
-<script src="data.js?v=2fd49b3"></script>
+<script src="data.js?v=938499670a3b"></script>
 <script>
 (() => {
   const data = window.MG_REGULAR_STATS || { simulators: [], materials: [], syllabus: [] };
   const simulators = data.simulators || [];
   const materials = data.materials || [];
+  const latestUpload = materials.reduce((latest, m) => m.uploadedOn > latest ? m.uploadedOn : latest, '');
   const syllabus = data.syllabus || [];
   const simMap = new Map(simulators.map(s => [s.id, s]));
   const syllabusMap = new Map(syllabus.map(u => [u.unit, u]));
@@ -283,8 +284,9 @@
               const hwBadge = hwReady
                 ? '<span class="badge badge-workbook">Homework</span>'
                 : '';
-              const updatedBadge = item.updated
-                ? `<mark class="badge badge-updated">${esc(item.updatedLabel || '近期更新')}</mark>`
+              const isLatest = Boolean(latestUpload) && item.uploadedOn === latestUpload;
+              const updatedBadge = isLatest
+                ? `<mark class="badge badge-updated">新上传 · ${esc(latestUpload.slice(5).replace('-', '/'))}</mark>`
                 : '';
               const linkedSim = item.simulatorId ? simMap.get(item.simulatorId) : null;
               const simBadge = linkedSim ? '<span class="badge badge-sim">含模拟器</span>' : '';
@@ -336,7 +338,7 @@
               ` : '';
 
               return `
-                <li class="hw-card ${cardKindClass}${linkedSim ? ' simulator-card' : ''}${item.updated ? ' is-updated' : ''}"
+                <li class="hw-card ${cardKindClass}${linkedSim ? ' simulator-card' : ''}${isLatest ? ' is-updated' : ''}"
                     data-punit-card="${esc(uk)}"
                     data-pkind="${esc(item.kind)}"
                     data-phashw="${hwReady ? 'true' : 'false'}"

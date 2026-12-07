@@ -132,6 +132,7 @@ window.MG_REGULAR_STATS = {
    * 课程资料清单（每节课 2×2 网格：Classnotes + 课堂答案 + Homework + 作业答案）
    *
    * 【如何上传 Homework 作业与答案】
+   * 上传时将该课 uploadedOn 更新为 YYYY-MM-DD。只有最近上传日期的课程标新。
    * 1. 将 PDF 放入 regular/materials/（建议命名：homework-3-1.pdf、homework-3-1-ak.pdf）
    * 2. 在下方对应课时的 files 数组中，把 Homework / 作业答案 两项的 href 从 '' 填为对应路径即可：
    *    { label: 'Homework', href: 'materials/homework-3-1.pdf', download: 'Homework 3.1 Scatterplots.pdf', isHw: true, isAk: false },
@@ -148,13 +149,11 @@ window.MG_REGULAR_STATS = {
       kind: 'classwork',
       titleEn: 'Making Predictions',
       titleZh: '回归直线与预测',
-      desc: '当前进度 · 互动课件（预测、残差与外推）',
-      updated: true,
-      updatedLabel: '当前进度',
+      desc: '课堂笔记与练习 · 含课堂答案（AK）',
+      uploadedOn: '2026-12-07',
       files: [
-        { label: '3.3 课堂课件 · Making Predictions', kind: 'web', href: 'lessons/3-3/?v=20261207-class' },
-        { label: '课堂练习', href: 'materials/classnote-3-3.pdf', version: '20261207-clean', download: 'Classnote 3.3 Making Predictions.pdf', isAk: false },
-        { label: '课堂练习答案', href: 'materials/classnote-3-3-ak.pdf', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
+        { label: 'Classnotes', href: 'materials/classnote-3-3.pdf', version: '20261207-clean', download: 'Classnote 3.3 Making Predictions.pdf', isAk: false },
+        { label: '课堂答案', href: 'materials/classnote-3-3-ak.pdf', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
         { label: 'Homework', href: 'materials/homework-3-3.pdf', download: 'Homework 3.3 Making Predictions.pdf', isHw: true, isAk: false }
       ]
     },
@@ -167,8 +166,7 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Correlation',
       titleZh: '相关系数 r 的含义与性质',
       desc: '课堂笔记与练习 · 含完整答案（AK）',
-      updated: true,
-      updatedLabel: '新上传 · 12/03',
+      uploadedOn: '2026-12-03',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-3-2.pdf', download: 'Classnote 3.2 Correlation.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-3-2-ak.pdf', download: 'Classnote 3.2 Correlation AK.pdf', isAk: true },
