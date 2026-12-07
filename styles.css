@@ -2166,3 +2166,13 @@ body:not(.theme-regular) .table-card td:first-child {
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep labels inside the regular statistics material cards at every width. */
+.theme-regular .hw-actions { max-width: 100%; min-width: 0; }
+.theme-regular .hw-file-group { min-width: 0; }
+.theme-regular .hw-file-group .hw-file-label {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.theme-regular .hw-file-group .btn-act { flex: none; }
