@@ -520,15 +520,14 @@ table.otable .cs.hl2{background:#ECE9F3;border-radius:6px;padding:2px 6px}
 </div></div>
 <div class="foot"><span>Statistics · Lesson 3.3 · Making Predictions</span><span class="pg"></span></div>
 </section>
-<section class="slide" id="sBattle" data-title="Step 6 · Battle: find the LSRL" data-notes="6 分钟。各队打开学生模拟器（点本页「打开学生模拟器」），选自己的队，拖 a、b 让 SSE 尽量小，3 分钟后点“Lock in my line”给老师看。老师把各队的 a、b 输入这里（各队颜色虚线），点 Lock 算 SSE，再点 Award：SSE 最小 +3、第二 +2、第三 +1。点 🟦 看某队的正方形。最后点 Reveal LSRL：深色粗线 ŷ = 25.33 + 7.46x，SSE ≈ 4.38，没有一队比它小。这就是 Classnote #1 的方程，让学生写在 #1 下面。">
-<h2>Battle: who can find the LSRL? <span class="zh">各队用模拟器找 SSE 最小的直线</span></h2>
+<section class="slide" id="sBattle" data-title="Step 6 · Battle: find the LSRL" data-notes="6 分钟。各队观察散点图，在纸上选出截距 a 和斜率 b。老师把各队的 a、b 输入这里（各队颜色虚线），点 Lock 算 SSE，再点 Award：SSE 最小 +3、第二 +2、第三 +1。点 🟦 看某队的正方形。最后点 Reveal LSRL：深色粗线 ŷ = 25.33 + 7.46x，SSE ≈ 4.38，没有一队比它小。这就是 Classnote #1 的方程，让学生写在 #1 下面。">
+<h2>Battle: who can find the LSRL? <span class="zh">各队尝试找 SSE 最小的直线</span></h2>
 <div class="two wd">
 <div class="panel tight"><svg id="batPlot" viewBox="0 0 640 430" width="100%"></svg></div>
 <div class="side">
-<a class="pill-btn" href="smallest-sse.html" target="_blank" rel="noopener">打开学生模拟器 ↗</a>
 <div class="teamin" id="teamIn"></div>
 <div class="ctl wrap"><button class="pill-btn gold" id="batAward">🏅 Award 3·2·1</button><button class="pill-btn" id="batLSRL">Reveal LSRL</button><button class="pill-btn ghost" id="batReset">Reset</button><button class="tmr" data-sec="180">⏱ 3:00</button></div>
-<div class="goal" id="batGoal">Use the simulator, then enter each team’s locked line. <span class="zh">用模拟器把 SSE 调到最小，锁定后把各队的直线输入这里。</span></div>
+<div class="goal" id="batGoal">Enter each team’s intercept and slope, then compare SSE. <span class="zh">输入各队选定的截距和斜率，再比较 SSE。</span></div>
 <div class="mini lsrlcard" id="lsrlCard"><div class="mh">Least-squares regression line (LSRL) <span class="zh">最小二乘回归线</span></div>
 <p class="big"><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>25.33</mn><mo>+</mo><mn>7.46</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat{y} = 25.33 + 7.46x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25.33</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7.46</span><span class="mord mathnormal">x</span></span></span></span></span> &nbsp; SSE ≈ 4.38</p>
 <p class="zh">所有直线中 SSE 最小的那一条。把它写在 Classnote #1。</p></div>
@@ -946,7 +945,7 @@ makeLab({svg:'sqPlot',ia:'sqA',ib:'sqB',av:'sqAv',bv:'sqBv',table:'sqTable',attr
   $('batLSRL').onclick=()=>{st.lsrl=true;st.sel='L';rows();draw();
     $('batGoal').className='goal win';$('batGoal').innerHTML='The LSRL has SSE ≈ 4.38 — smaller than any other line. <span class="zh">没有任何直线的 SSE 比它更小。</span>';};
   $('batReset').onclick=()=>{st={lines:[null,null,null],sel:null,lsrl:false,awarded:false};$('batGoal').className='goal';
-    $('batGoal').innerHTML='Use the simulator, then enter each team’s locked line. <span class="zh">用模拟器把 SSE 调到最小，锁定后把各队的直线输入这里。</span>';rows();draw();};
+    $('batGoal').innerHTML='Enter each team’s intercept and slope, then compare SSE. <span class="zh">输入各队选定的截距和斜率，再比较 SSE。</span>';rows();draw();};
   onEnter.sBattle=[()=>{rows();draw();}];rows();draw();})();
 
 /* ---------- p.9 predict x = 5 ---------- */
