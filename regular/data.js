@@ -182,6 +182,8 @@ window.MG_REGULAR_STATS = {
       files: [
         { label: '3.3 课堂课件 · Making Predictions', kind: 'web', href: 'lessons/3-3/?v=20261204-1032' },
         { label: '学生模拟器 · 找最小 SSE', kind: 'web', href: 'lessons/3-3/smallest-sse.html', action: '打开模拟器' },
+        { label: '课堂练习 · Mission Log', href: 'materials/mission-log-3-3.pdf', download: 'Lesson 3.3 Mission Log.pdf', isAk: false },
+        { label: '课堂练习答案 · Mission Log', href: 'materials/mission-log-3-3-ak.pdf', download: 'Lesson 3.3 Mission Log Answer Key.pdf', isAk: true },
         { label: 'Classnotes', href: 'materials/classnote-3-3.pdf', download: 'Classnote 3.3 Making Predictions.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-3-3-ak.pdf', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
         { label: 'Homework', href: 'materials/homework-3-3.pdf', download: 'Homework 3.3 Making Predictions.pdf', isHw: true, isAk: false },
