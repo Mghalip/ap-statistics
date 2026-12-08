@@ -17,7 +17,7 @@ window.MG_REGULAR_STATS = {
       titleEn: 'LSRL & Residual Plots — Monster Energy',
       desc: 'Lesson 3.4 互动模拟器：用 Monster Energy 股价数据计算预测值与残差、动态生成残差图，动手体验最小二乘平方和，并结合 Fuel Economy 练习判断线性模型是否合适。',
       tags: ['Unit 3 双变量数据', '最小二乘 LSRL', '残差图 Residual Plot', 'Classnote 3.4', '含 Fuel Economy 练习'],
-      path: 'simulators/lsrl-residual-plots.html?v=20261208',
+      path: 'simulators/lsrl-residual-plots.html?v=20261208-2',
       isNew: true,
       updatedLabel: '新上线 · 12/08',
       symbol: 'e',
@@ -176,7 +176,24 @@ window.MG_REGULAR_STATS = {
    * 3. 留空（href: ''）会自动显示「待上传」占位；填入路径后自动切换为「预览 / 下载」并点亮 Homework 标识。
    */
   materials: [
-    // Unit 3（当前进度：3.3）
+    // Unit 3（当前进度：3.4）
+    {
+      id: 'u3-4-classwork',
+      unit: 'unit-3',
+      unitNum: 3,
+      date: '3.4',
+      kind: 'classwork',
+      titleEn: 'Residual Plots',
+      titleZh: '残差与残差图分析',
+      desc: '课堂笔记与练习 · 含课堂答案（AK）与配套模拟器',
+      uploadedOn: '2026-12-08',
+      simulatorId: 'lsrl-residual-plots',
+      files: [
+        { label: 'Classnotes', href: 'materials/classnote-3-4.pdf', version: '20261208-clean', download: 'Classnote 3.4 Residual Plots.pdf', isAk: false },
+        { label: '课堂答案', href: 'materials/classnote-3-4-ak.pdf', version: '20261208', download: 'Classnote 3.4 Residual Plots AK.pdf', isAk: true },
+        { label: 'Homework', href: 'materials/homework-3-4.pdf', version: '20261208', download: 'Homework 3.4 Residual Plots.pdf', isHw: true, isAk: false }
+      ]
+    },
     {
       id: 'u3-3-classwork',
       unit: 'unit-3',
