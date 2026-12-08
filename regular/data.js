@@ -2,12 +2,48 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-07',
+  updatedAt: '2026-12-08',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
    */
   simulators: [
+    {
+      id: 'lsrl-residual-plots',
+      unit: 'unit-3',
+      unitNum: 3,
+      unitLabel: 'Unit 3 · Lesson 3.4',
+      titleZh: '最小二乘回归与残差图模拟',
+      titleEn: 'LSRL & Residual Plots — Monster Energy',
+      desc: 'Lesson 3.4 互动模拟器：用 Monster Energy 股价数据计算预测值与残差、动态生成残差图，动手体验最小二乘平方和，并结合 Fuel Economy 练习判断线性模型是否合适。',
+      tags: ['Unit 3 双变量数据', '最小二乘 LSRL', '残差图 Residual Plot', 'Classnote 3.4', '含 Fuel Economy 练习'],
+      path: 'simulators/lsrl-residual-plots.html?v=20261208',
+      isNew: true,
+      updatedLabel: '新上线 · 12/08',
+      symbol: 'e',
+      svg: `<svg viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="24" y1="56" x2="236" y2="56" stroke="#21242C" stroke-width="1.6" stroke-opacity="0.45"/>
+        <path d="M 38 24 Q 130 118 222 30" stroke="#C75000" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+        <line x1="42" y1="56" x2="42" y2="24" stroke="#008A6E" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="42" cy="24" r="4.5" fill="#008A6E"/>
+        <line x1="66" y1="56" x2="66" y2="48" stroke="#008A6E" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="66" cy="48" r="4.5" fill="#008A6E"/>
+        <line x1="90" y1="56" x2="90" y2="76" stroke="#C5221F" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="90" cy="76" r="4.5" fill="#C5221F"/>
+        <line x1="114" y1="56" x2="114" y2="72" stroke="#C5221F" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="114" cy="72" r="4.5" fill="#C5221F"/>
+        <line x1="138" y1="56" x2="138" y2="84" stroke="#C5221F" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="138" cy="84" r="4.5" fill="#C5221F"/>
+        <line x1="162" y1="56" x2="162" y2="62" stroke="#C5221F" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="162" cy="62" r="4.5" fill="#C5221F"/>
+        <line x1="186" y1="56" x2="186" y2="64" stroke="#C5221F" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="186" cy="64" r="4.5" fill="#C5221F"/>
+        <line x1="210" y1="56" x2="210" y2="44" stroke="#008A6E" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="210" cy="44" r="4.5" fill="#008A6E"/>
+        <line x1="230" y1="56" x2="230" y2="30" stroke="#008A6E" stroke-width="1.6" stroke-opacity="0.65"/>
+        <circle cx="230" cy="30" r="4.5" fill="#008A6E"/>
+      </svg>`
+    },
     {
       id: 'barbie-bungee',
       unit: 'unit-3',
@@ -514,7 +550,7 @@ window.MG_REGULAR_STATS = {
         { code: '3.1', en: 'Scatterplots', zh: '散点图与双变量关系描述', simulatorId: 'barbie-bungee' },
         { code: '3.2', en: 'Correlation', zh: '相关系数 r 的含义与性质' },
         { code: '3.3', en: 'Making Predictions', zh: '回归直线与预测' },
-        { code: '3.4', en: 'Residual Plots', zh: '残差与残差图分析' },
+        { code: '3.4', en: 'Residual Plots', zh: '残差与残差图分析', simulatorId: 'lsrl-residual-plots' },
         { code: '3.5', en: 'Outliers, High-Leverage, and Influential Points', zh: '异常点、高杠杆点与强影响点' },
         { code: '3.6', en: 'Transforming Non-linear Data', zh: '非线性数据的变量变换' },
         { code: '3.7', en: 'Choosing the Best Model', zh: '模型拟合优度评估与最佳模型选择' }

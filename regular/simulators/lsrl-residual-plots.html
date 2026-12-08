@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>最小二乘回归与残差图模拟器 · LSRL &amp; Residual Plots</title>
+    <style>
+      :root{
+        --bg:#F7F8FA;
+        --card:#FFFFFF;
+        --ink:#21242C;
+        --muted:#525760;
+        --green:#008A6E;
+        --green-dark:#006E57;
+        --green-soft:#E6F7F2;
+        --gold:#054E3E;
+        --line:#D6D8DA;
+        --red:#C5221F;
+        --red-soft:#FDECEC;
+        --amber:#C75000;
+        --amber-soft:#FFF3E6;
+        --blue:#1865F2;
+        --blue-soft:#EBF3FF;
+        --chip:#F0F1F4;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Lato","Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+        font-size:16px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{ max-width:1180px; margin:0 auto; padding:24px 20px 60px; }
+
+      /* ---------- top nav bar ---------- */
+      .topbar{
+        display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+        margin-bottom:18px;
+      }
+      .topbar-links{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .backpill{
+        display:inline-flex; align-items:center; gap:6px;
+        padding:6px 14px; border-radius:6px;
+        background:var(--card); border:1px solid var(--line);
+        color:var(--green-dark); font-size:13.5px; font-weight:700;
+        text-decoration:none; transition:background-color .15s ease, border-color .15s ease, color .15s ease;
+      }
+      .backpill:hover{ background:var(--green); border-color:var(--green); color:#fff; }
+      .backpill.subtle{ color:var(--muted); font-weight:600; }
+      .backpill.subtle:hover{ background:var(--chip); border-color:var(--line); color:var(--ink); }
+
+      /* ---------- header ---------- */
+      .kicker{
+        color:var(--gold);
+        font-size:12.5px; font-weight:700;
+        letter-spacing:.12em; text-transform:uppercase;
+        margin:0 0 8px;
+      }
+      h1{
+        font-family:"Lato","Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+        font-weight:800;
+        font-size:clamp(26px,4vw,38px);
+        line-height:1.18;
+        margin:0 0 12px;
+      }
+      h1 em{
+        font-style:normal; font-weight:800;
+        color:var(--green);
+        white-space:nowrap;
+      }
+      .subtitle{ color:var(--muted); font-size:16px; max-width:52em; margin:0; }
+      .headrule{ border:none; border-top:1px solid var(--line); margin:20px 0 24px; }
+
+      /* ---------- quick jump nav ---------- */
+      .sec-nav{
+        display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;
+      }
+      .sec-nav a{
+        display:inline-flex; align-items:center; gap:6px;
+        padding:7px 14px; border-radius:999px;
+        background:var(--card); border:1px solid var(--line);
+        color:var(--ink); font-size:13.5px; font-weight:700; text-decoration:none;
+        transition:border-color .15s ease, color .15s ease, background-color .15s ease;
+      }
+      .sec-nav a:hover{ border-color:var(--green); color:var(--green-dark); background:var(--green-soft); }
+
+      /* ---------- cards & grids ---------- */
+      .card{
+        background:var(--card);
+        border:1px solid var(--line);
+        border-radius:10px;
+        box-shadow:0 1px 3px rgba(33,36,44,.06);
+        padding:18px 20px 20px;
+        margin-bottom:22px;
+      }
+      .card h2{
+        font-size:20px; font-weight:800; margin:0 0 4px;
+        display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+      }
+      .card h2 .en{ font-style:normal; color:var(--green); font-size:16px; font-weight:700; }
+      .card .hint{ color:var(--muted); font-size:14.5px; margin:0 0 14px; }
+
+      .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+      .monster-grid{ display:grid; grid-template-columns:390px 1fr; gap:20px; align-items:start; }
+      .lsrl-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; align-items:start; }
+      .cyu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+      @media (max-width:960px){
+        .two-col, .monster-grid, .lsrl-grid, .cyu-grid{ grid-template-columns:1fr; }
+      }
+
+      /* ---------- buttons & pills ---------- */
+      .btnrow{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+      .btn{
+        min-height:38px; padding:7px 14px;
+        border-radius:8px; border:1.5px solid var(--green);
+        font-size:14px; font-weight:700; cursor:pointer;
+        font-family:inherit; background:#fff; color:var(--green-dark);
+        transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+      }
+      .btn:hover{ background:var(--green-soft); }
+      .btn.primary{ background:var(--green); color:#fff; }
+      .btn.primary:hover{ background:var(--green-dark); border-color:var(--green-dark); }
+      .btn.plain{ border-color:var(--line); color:var(--muted); }
+      .btn.plain:hover{ background:var(--chip); color:var(--ink); }
+      .btn.active{ background:var(--green); color:#fff; border-color:var(--green); }
+      .btn.amber-active{ background:var(--amber); color:#fff; border-color:var(--amber); }
+      .btn.blue-active{ background:var(--blue); color:#fff; border-color:var(--blue); }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+      /* ---------- chips & readouts ---------- */
+      .chips{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 6px; }
+      .chip{
+        background:var(--chip); border-radius:999px;
+        padding:5px 13px; font-size:13.5px;
+        font-variant-numeric:tabular-nums;
+      }
+      .chip b{ color:var(--green-dark); }
+      .chip.hot b{ color:var(--amber); }
+      .chip.good{ background:var(--green-soft); }
+      .chip.bad{ background:var(--red-soft); }
+      .chip.bad b{ color:var(--red); }
+
+      .readout{
+        margin-top:10px; padding:11px 14px;
+        background:var(--chip); border-radius:9px;
+        font-size:14.5px; line-height:1.55;
+        border-left:4px solid var(--green);
+      }
+      .readout.pos{ background:var(--green-soft); border-left-color:var(--green); }
+      .readout.neg{ background:var(--red-soft); border-left-color:var(--red); }
+      .readout.warn{ background:var(--amber-soft); border-left-color:var(--amber); }
+
+      /* ---------- SVG charts ---------- */
+      .plot-box{
+        background:#FCFCFD;
+        border:1px solid var(--line);
+        border-radius:9px;
+        padding:10px 10px 6px;
+      }
+      .plot-title{
+        display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+        font-size:13.5px; font-weight:700; color:var(--ink);
+        margin:0 4px 6px;
+      }
+      .plot-title small{ color:var(--muted); font-weight:500; }
+      svg.plot{ width:100%; height:auto; display:block; user-select:none; touch-action:none; }
+      .axis-title{ font-size:12px; fill:var(--ink); font-weight:700; }
+      .ticklabel{ font-size:11px; fill:var(--muted); font-variant-numeric:tabular-nums; }
+      .gridline{ stroke:#E6E8EC; stroke-width:1; }
+      .zeroline{ stroke:#21242C; stroke-width:1.6; stroke-opacity:.75; }
+      .pt{ cursor:pointer; transition:r .12s ease; }
+      .pt-ring{ fill:none; stroke:var(--ink); stroke-width:2.2; pointer-events:none; }
+
+      /* ---------- Monster Energy table ---------- */
+      table.datatable{
+        width:100%; border-collapse:collapse; font-size:14px;
+        font-variant-numeric:tabular-nums;
+      }
+      table.datatable th, table.datatable td{
+        border:1px solid var(--line); padding:6px 6px; text-align:center;
+      }
+      table.datatable th{ background:var(--chip); font-weight:700; font-size:13px; }
+      table.datatable tbody tr{ cursor:pointer; transition:background-color .12s ease; }
+      table.datatable tbody tr:hover{ background:#F3FAF8; }
+      table.datatable tbody tr.is-active{ background:#DFF4EE; }
+      table.datatable tbody tr.is-missing{ background:#FFFBF2; }
+      table.datatable td.pos-res{ color:var(--green-dark); font-weight:700; }
+      table.datatable td.neg-res{ color:var(--red); font-weight:700; }
+      .tbl-input{
+        width:72px; padding:4px 6px; border:1.5px solid #B7BDC6; border-radius:6px;
+        text-align:center; font-family:inherit; font-size:13.5px; font-weight:700;
+        font-variant-numeric:tabular-nums; background:#fff; color:var(--ink);
+      }
+      .tbl-input:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 2px rgba(0,138,110,.15); }
+      .tbl-input.ok{ border-color:var(--green); background:var(--green-soft); color:var(--green-dark); }
+      .tbl-input.err{ border-color:var(--red); background:var(--red-soft); color:var(--red); }
+
+      .feedback-msg{
+        margin-top:10px; padding:9px 12px; border-radius:8px; font-size:14px; display:none;
+      }
+      .feedback-msg.show{ display:block; }
+      .feedback-msg.ok{ background:var(--green-soft); color:var(--green-dark); border:1px solid #9BD9CA; }
+      .feedback-msg.err{ background:var(--red-soft); color:#991B1B; border:1px solid #F2B8B5; }
+
+      /* ---------- sliders & SSE bar ---------- */
+      .slider-group{ margin-bottom:14px; }
+      .slider-head{
+        display:flex; justify-content:space-between; align-items:baseline;
+        font-size:14.5px; font-weight:700; margin-bottom:4px;
+      }
+      .slider-head .val{ font-variant-numeric:tabular-nums; color:var(--green-dark); font-size:17px; }
+      input[type=range]{ width:100%; height:34px; accent-color:var(--green); cursor:pointer; }
+
+      .sse-meter{
+        margin-top:12px; padding:12px 14px; background:var(--chip); border-radius:9px;
+      }
+      .sse-meter-top{
+        display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+        font-size:14px; font-weight:700; margin-bottom:6px;
+      }
+      .sse-track{
+        height:12px; background:#DFE3E8; border-radius:999px; overflow:hidden; position:relative;
+      }
+      .sse-fill{
+        height:100%; border-radius:999px; background:var(--amber);
+        transition:width .18s ease, background-color .18s ease;
+      }
+      .sse-fill.optimal{ background:var(--green); }
+
+      /* ---------- QuickNotes 3 cards ---------- */
+      .qn-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+      @media (max-width:840px){ .qn-grid{ grid-template-columns:1fr; } }
+      .qn-card{
+        background:#FAFBFC; border:1px solid var(--line); border-top:4px solid var(--green);
+        border-radius:9px; padding:14px 16px;
+      }
+      .qn-card.amber{ border-top-color:var(--amber); }
+      .qn-card.blue{ border-top-color:var(--blue); }
+      .qn-card h3{ margin:0 0 6px; font-size:16px; font-weight:800; }
+      .qn-card p{ margin:4px 0; font-size:14.5px; color:var(--ink); }
+      .qn-card .zh{ color:var(--muted); font-size:13.5px; }
+
+      /* ---------- Minitab table ---------- */
+      table.minitab{
+        width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums;
+        margin:8px 0 12px;
+      }
+      table.minitab th, table.minitab td{
+        border:1px solid var(--line); padding:7px 9px; text-align:right;
+      }
+      table.minitab th{ background:var(--chip); text-align:center; font-weight:700; }
+      table.minitab td:first-child{ text-align:left; font-weight:700; }
+      table.minitab td.hl-coef{
+        background:var(--green-soft); color:var(--green-dark); font-weight:800;
+        outline:2px solid var(--green); outline-offset:-2px;
+      }
+
+      /* ---------- Collapsible questions ---------- */
+      .q{ border-top:1px solid var(--line); padding:12px 0 4px; }
+      .q:first-of-type{ border-top:none; }
+      .q p{ margin:0 0 6px; font-size:15px; }
+      .q .qnum{
+        display:inline-block; background:var(--green); color:#fff;
+        border-radius:6px; font-weight:700; font-size:12.5px;
+        padding:1px 8px; margin-right:8px; vertical-align:1px;
+      }
+      .q .zh-q{ display:block; color:var(--muted); font-size:13.5px; margin-top:2px; }
+      details{ margin:4px 0 8px; }
+      summary{
+        cursor:pointer; color:var(--green-dark); font-weight:700; font-size:14px;
+        min-height:32px; display:inline-flex; align-items:center;
+      }
+      details .ans{
+        background:var(--chip); border-radius:9px; padding:10px 14px;
+        font-size:14.5px; margin-top:6px; line-height:1.55;
+      }
+
+      /* ---------- Sandbox quiz ---------- */
+      .quiz-box{
+        margin-top:12px; padding:12px 14px; border-radius:9px;
+        background:#F4F8FE; border:1px solid #C5DAF9;
+      }
+      .quiz-box p{ margin:0 0 8px; font-size:14.5px; font-weight:700; }
+
+      .foot{ color:var(--muted); font-size:13px; margin-top:8px; }
+      .legend-inline{
+        display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:6px;
+      }
+      .legend-inline span{ display:inline-flex; align-items:center; gap:5px; }
+      .dot-sw{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="topbar" aria-label="返回普通统计">
+        <div class="topbar-links">
+          <a class="backpill" href="../index.html#simulators">← 返回普通统计</a>
+          <a class="backpill subtle" href="../index.html#syllabus">课程大纲</a>
+        </div>
+      </nav>
+
+      <header>
+        <p class="kicker">MG Statistics · Unit 3 · Lesson 3.4 · LSRL &amp; Residual Plots</p>
+        <h1>最小二乘回归与残差图模拟器 <em>LSRL &amp; Residual Plots</em></h1>
+        <p class="subtitle">
+          线性回归线相关系数很高（例如 <em>r</em> = 0.97），就一定适合用直线预测吗？用 Monster Energy 股价数据亲手计算残差、逐点画出残差图，动手调节斜率与截距体验「最小二乘（SSE 最小）」，并在模式侦探与 Fuel Economy 练习中判断线性模型是否真正合适。
+        </p>
+      </header>
+      <hr class="headrule" />
+
+      <nav class="sec-nav" aria-label="本页模块跳转">
+        <a href="#sec-monster">1. Monster Energy 残差与残差图</a>
+        <a href="#sec-lsrl">2. 为什么叫「最小二乘」+ QuickNotes</a>
+        <a href="#sec-detective">3. 残差图模式侦探与自由沙盒</a>
+        <a href="#sec-cyu">4. Check Your Understanding · 汽车油耗</a>
+      </nav>
+
+      <!-- ==================== SECTION 1: MONSTER ENERGY ==================== -->
+      <section class="card" id="sec-monster" aria-labelledby="h-monster">
+        <h2 id="h-monster">1. Should You Buy Stock in Monster Energy? <span class="en">Classnote 3.4 互动实验</span></h2>
+        <p class="hint">
+          左表是 2006–2022 年 Monster Energy 平均股价，线性回归方程为 <strong>ŷ = −5608 + 2.7938x</strong>。先算出 2010 与 2022 的预测值与残差，再点击年份行或「逐点投影演示」，把每一个残差 <em>e = y − ŷ</em> 投射到右侧残差图中。
+        </p>
+
+        <div class="monster-grid">
+          <!-- Left: Data Table & Input Check -->
+          <div>
+            <table class="datatable" id="monsterTable" aria-label="Monster Energy 股价、预测值与残差表">
+              <thead>
+                <tr>
+                  <th>Year<br><small>年份</small></th>
+                  <th>Stock Price<br><small>实际 y</small></th>
+                  <th>Prediction<br><small>预测 ŷ</small></th>
+                  <th>Residual<br><small>残差 y − ŷ</small></th>
+                </tr>
+              </thead>
+              <tbody id="monsterTbody"></tbody>
+            </table>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button type="button" class="btn primary" id="mCheckBtn">核对 2010 &amp; 2022 答案</button>
+              <button type="button" class="btn" id="mFillBtn">填入参考值并作图</button>
+            </div>
+            <div class="feedback-msg" id="mFeedback" role="status" aria-live="polite"></div>
+            <p class="foot">
+              小提示：原题把精确截距 −5608.10 四舍五入为 −5608；用印刷方程 ŷ = −5608 + 2.7938x 算出的 2010/2022 预测值（7.54 / 41.06）与未舍入表值（7.44 / 40.97）相差约 0.10，核对时两者都会判定为正确。
+            </p>
+          </div>
+
+          <!-- Right: Linked Scatterplot + Residual Plot -->
+          <div>
+            <div class="btnrow" style="margin-bottom:10px;">
+              <button type="button" class="btn primary" id="mAnimBtn">▶ 逐点投影演示</button>
+              <button type="button" class="btn" id="mPlotAllBtn">显示全部残差点</button>
+              <button type="button" class="btn plain" id="mClearResBtn">清空残差图</button>
+              <button type="button" class="btn" id="mCurveHintBtn" aria-pressed="false">显示 U 形弯曲趋势</button>
+              <button type="button" class="btn" id="mQuadBtn" aria-pressed="false">对比二次曲线模型</button>
+            </div>
+
+            <div class="two-col">
+              <div class="plot-box">
+                <div class="plot-title">
+                  <span>散点图与回归线 Scatterplot</span>
+                  <small>ŷ = −5608 + 2.7938x · r = 0.971</small>
+                </div>
+                <svg class="plot" id="mScatterSvg" viewBox="0 0 460 320" role="img" aria-label="Monster Energy 股价散点图与回归直线"></svg>
+                <div class="legend-inline">
+                  <span><i class="dot-sw" style="background:var(--green);"></i>正残差 (实际 &gt; 预测)</span>
+                  <span><i class="dot-sw" style="background:var(--red);"></i>负残差 (实际 &lt; 预测)</span>
+                </div>
+              </div>
+
+              <div class="plot-box">
+                <div class="plot-title">
+                  <span>残差图 Residual Plot</span>
+                  <small id="mResStatus">已绘出 0 / 9 个点（点击图或行添加）</small>
+                </div>
+                <svg class="plot" id="mResSvg" viewBox="0 0 460 320" role="img" aria-label="Monster Energy 残差图"></svg>
+                <div class="legend-inline">
+                  <span>水平线 <b>Residual = 0</b> 对应回归直线</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="readout" id="mHoverReadout">
+              悬停或点击任意年份的数据点，可同步查看该点在散点图与残差图中的垂直偏差 <em>e = y − ŷ</em>。
+            </div>
+          </div>
+        </div>
+
+        <!-- Classnote Q1-Q7 -->
+        <div style="margin-top:18px; border-top:1px solid var(--line); padding-top:10px;">
+          <h3 style="margin:0 0 8px; font-size:17px;">Classnote 3.4 课堂问题核对（Q1–Q7）</h3>
+          <div class="q">
+            <p><span class="qnum">Q1</span>Describe the <strong>form</strong> of the relationship.<span class="zh-q">描述双变量关系的「形式（form）」。</span></p>
+            <details><summary>查看参考答案</summary><div class="ans">关系呈现<strong>轻微弯曲 / 非线性（slightly curved / non-linear）</strong>形态：早期增长缓慢，2012 年之后增速明显加快（类似指数或二次曲线向上弯曲）。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">Q2</span>Use the regression line to predict the stock price for 2010, then find the residual.<span class="zh-q">用回归线预测 2010 年股价，并计算残差。</span></p>
+            <details><summary>查看参考答案</summary><div class="ans">预测值：<strong>ŷ = −5608 + 2.7938(2010) ≈ $7.54</strong>（保留完整截距为 $7.44）。<br>残差：<strong>e = y − ŷ = 3.68 − 7.54 = −$3.86</strong>（或 −$3.76）。实际股价低于预测值。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">Q3</span>Use the regression line to predict the stock price for 2022, then find the residual.<span class="zh-q">用回归线预测 2022 年股价，并计算残差。</span></p>
+            <details><summary>查看参考答案</summary><div class="ans">预测值：<strong>ŷ = −5608 + 2.7938(2022) ≈ $41.06</strong>（保留完整截距为 $40.97）。<br>残差：<strong>e = y − ŷ = 45.01 − 41.06 = +$3.95</strong>（或 +$4.04）。实际股价高于预测值。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">Q4 &amp; Q5</span>Complete the table and graph the residuals (residual plot).<span class="zh-q">补全表格并绘制残差图。</span></p>
+            <details><summary>查看参考答案</summary><div class="ans">点击上方「填入参考值并作图」即可在左表和右侧残差图中看到全部 9 个残差点：正残差在两侧（2006, 2008, 2020, 2022），负残差在中间（2010–2018）。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">Q6</span>For which points was the actual stock price greater than the predicted? Which were less than predicted?<span class="zh-q">哪些年份实际股价高于预测值？哪些低于预测值？</span></p>
+            <details><summary>查看参考答案</summary><div class="ans"><strong>实际 &gt; 预测（正残差，点在直线/0 线上方）：</strong>2006, 2008, 2020, 2022。<br><strong>实际 &lt; 预测（负残差，点在直线/0 线下方）：</strong>2010, 2012, 2014, 2016, 2018。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">Q7</span>Does the residual plot have a pattern? What does this suggest about the linear model that we used for making predictions?<span class="zh-q">残差图是否存在明显规律？这说明我们用的线性模型是否合适？</span></p>
+            <details><summary>查看参考答案</summary><div class="ans"><strong>是，残差图呈现明显的 U 形弯曲规律（正 → 负 → 正）。</strong>尽管相关系数高达 <em>r</em> = 0.971，但系统性的弯曲规律说明<strong>线性模型并不合适（not appropriate）</strong>，应考虑使用非线性（如二次或指数）模型。</div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: WHY LEAST SQUARES & QUICKNOTES ==================== -->
+      <section class="card" id="sec-lsrl" aria-labelledby="h-lsrl">
+        <h2 id="h-lsrl">2. 为什么叫「最小二乘回归线」？ <span class="en">Why Least-Squares? &amp; QuickNotes</span></h2>
+        <p class="hint">
+          拖动截距 <em>a</em> 与斜率 <em>b</em> 的滑块，观察每个数据点垂直偏差 <em>e = y − ŷ</em> 形成的<strong>误差正方形（面积 = e²）</strong>。最小二乘回归线（LSRL）就是让所有正方形面积总和 <strong>SSE = Σ(y − ŷ)²</strong> 最小的那唯一一条直线。
+        </p>
+
+        <div class="lsrl-grid">
+          <div class="plot-box">
+            <div class="plot-title">
+              <span>误差正方形可视化 Residual Squares</span>
+              <small>LSRL 必经过均值点 (x̄, ȳ) = (4.50, 10.75)</small>
+            </div>
+            <svg class="plot" id="lsrlSvg" viewBox="0 0 560 370" role="img" aria-label="最小二乘回归线与残差正方形交互图"></svg>
+          </div>
+
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="lsrlA">截距 Intercept (a)</label>
+                <span class="val" id="lsrlAVal">2.00</span>
+              </div>
+              <input type="range" id="lsrlA" min="-2" max="14" step="0.05" value="2.00" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="lsrlB">斜率 Slope (b)</label>
+                <span class="val" id="lsrlBVal">1.90</span>
+              </div>
+              <input type="range" id="lsrlB" min="-0.5" max="3.5" step="0.02" value="1.90" />
+            </div>
+
+            <div class="btnrow">
+              <button type="button" class="btn primary" id="lsrlSnapBtn">吸附到 LSRL 最佳直线</button>
+              <button type="button" class="btn" id="lsrlMeanBtn">水平均值线 ŷ = ȳ</button>
+              <button type="button" class="btn" id="lsrlRandBtn">随机试试别的线</button>
+              <button type="button" class="btn active" id="lsrlSqBtn" aria-pressed="true">隐藏/显示正方形</button>
+            </div>
+
+            <div class="chips" style="margin-top:14px;">
+              <span class="chip">当前方程 <b id="lsrlEq">ŷ = 2.00 + 1.90x</b></span>
+              <span class="chip">Σe = <b id="lsrlSumE">0.00</b></span>
+              <span class="chip hot">当前 SSE = Σe² = <b id="lsrlSSE">0.00</b></span>
+              <span class="chip good">理论最小 SSE = <b id="lsrlMinSSE">0.00</b></span>
+            </div>
+
+            <div class="sse-meter">
+              <div class="sse-meter-top">
+                <span>SSE 对比进度条</span>
+                <span id="lsrlRatioText">—</span>
+              </div>
+              <div class="sse-track">
+                <div class="sse-fill" id="lsrlBarFill" style="width:40%;"></div>
+              </div>
+            </div>
+
+            <div class="readout" id="lsrlExplain" style="margin-top:12px;">
+              试试点「水平均值线 ŷ = ȳ」：你会发现 <strong>Σe = 0</strong>（正负抵消了），但它显然不是好直线！这就是为什么要把残差<strong>平方</strong>后再求和（SSE）。
+            </div>
+          </div>
+        </div>
+
+        <!-- QuickNotes 3-card summary -->
+        <div class="qn-grid" aria-label="Lesson 3.4 QuickNotes 重点总结">
+          <div class="qn-card">
+            <h3>1. 残差 Residual</h3>
+            <p><strong>e = y − ŷ = Actual − Predicted</strong></p>
+            <p class="zh">• <b>e &gt; 0</b>：实际点在直线上方，模型<b>低估（underestimated）</b>了。</p>
+            <p class="zh">• <b>e &lt; 0</b>：实际点在直线下方，模型<b>高估（overestimated）</b>了。</p>
+          </div>
+          <div class="qn-card amber">
+            <h3>2. 最小二乘回归线 LSRL</h3>
+            <p>使 <strong>SSE = Σ(y − ŷ)²</strong> 达到最小。</p>
+            <p class="zh">• 平方消除正负抵消，并对大误差给予更重惩罚。</p>
+            <p class="zh">• LSRL 恒通过样本均值点 <b>(x̄, ȳ)</b>，且 LSRL 的 Σe = 0。</p>
+          </div>
+          <div class="qn-card blue">
+            <h3>3. 残差图判断准则 Residual Plot</h3>
+            <p>以 <em>x</em> 为横轴、残差 <em>e</em> 为纵轴作图。</p>
+            <p class="zh">• <b>无明显规律 / 随机散布在 0 附近</b> → 线性模型<b>合适</b>。</p>
+            <p class="zh">• <b>出现曲线、U 形或喇叭形规律</b> → 线性模型<b>不合适</b>。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: PATTERN DETECTIVE & SANDBOX ==================== -->
+      <section class="card" id="sec-detective" aria-labelledby="h-detective">
+        <h2 id="h-detective">3. 残差图模式侦探与自由沙盒 <span class="en">Pattern Detective &amp; Sandbox</span></h2>
+        <p class="hint">
+          切换不同形态的数据集，或在左侧散点图中<strong>点击空白处加点 / 拖动任意蓝点</strong>，实时观察 LSRL、<em>r</em>、<em>r²</em> 与右侧残差图的变化。也可以开启「测验挑战模式」，只看图判断线性模型是否合适！
+        </p>
+
+        <div class="btnrow" style="margin-bottom:12px;">
+          <button type="button" class="btn active" data-preset="random">① 随机散布 Random</button>
+          <button type="button" class="btn" data-preset="u">② U 形弯曲 Curved (Up)</button>
+          <button type="button" class="btn" data-preset="invu">③ 倒 U 形 Inverted Curve</button>
+          <button type="button" class="btn" data-preset="fan">④ 喇叭形 Fan Shape</button>
+          <button type="button" class="btn plain" id="sbResetBtn">重置当前预设</button>
+          <button type="button" class="btn" id="sbQuizBtn" aria-pressed="false">🎯 开启判断挑战模式</button>
+        </div>
+
+        <div class="two-col">
+          <div class="plot-box">
+            <div class="plot-title">
+              <span>散点图 Scatterplot（可点击加点 / 拖动点）</span>
+              <small id="sbStats">r = — · r² = —</small>
+            </div>
+            <svg class="plot" id="sbScatterSvg" viewBox="0 0 460 310" role="img" aria-label="自由沙盒散点图"></svg>
+          </div>
+          <div class="plot-box">
+            <div class="plot-title">
+              <span>对应残差图 Residual Plot</span>
+              <small id="sbEqLabel">ŷ = —</small>
+            </div>
+            <svg class="plot" id="sbResSvg" viewBox="0 0 460 310" role="img" aria-label="自由沙盒残差图"></svg>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="sbQuizBox" hidden>
+          <p id="sbQuizPrompt">判断挑战：观察上方残差图，这个数据集使用线性模型（LSRL）合适吗？</p>
+          <div class="btnrow">
+            <button type="button" class="btn" id="sbVoteYes">✅ 合适 (Linear IS appropriate)</button>
+            <button type="button" class="btn" id="sbVoteNo">⚠️ 不合适 (Linear NOT appropriate)</button>
+            <button type="button" class="btn plain" id="sbNextQuiz">下一题 →</button>
+          </div>
+          <div class="readout" id="sbQuizFeedback" style="margin-top:10px; display:none;"></div>
+        </div>
+
+        <div class="readout" id="sbDiagnosis" style="margin-top:12px;"></div>
+      </section>
+
+      <!-- ==================== SECTION 4: CHECK YOUR UNDERSTANDING (FUEL ECONOMY) ==================== -->
+      <section class="card" id="sec-cyu" aria-labelledby="h-cyu">
+        <h2 id="h-cyu">4. Check Your Understanding <span class="en">Fueleconomy.gov · 汽车油耗</span></h2>
+        <p class="hint">
+          Classnote 3.4 第 2 页原题：从 Fueleconomy.gov 随机抽取 9 辆汽车，记录其城市油耗（City fuel economy, mpg）与高速油耗（Highway fuel economy, mpg）。点击或悬停任意点，可在散点图与残差图之间联动查看数值；也可以高亮查看 Minitab 回归表中的截距与斜率。
+        </p>
+
+        <div class="cyu-grid">
+          <div>
+            <div class="plot-box" style="margin-bottom:14px;">
+              <div class="plot-title">
+                <span>Scatterplot · 城市油耗 vs 高速油耗</span>
+                <small>n = 9 vehicles · ŷ = 1.151 + 1.469x</small>
+              </div>
+              <svg class="plot" id="cyuScatterSvg" viewBox="0 0 460 310" role="img" aria-label="9辆汽车城市与高速油耗散点图"></svg>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+              <strong style="font-size:14.5px;">Minitab 回归分析输出表 Computer Output</strong>
+              <button type="button" class="btn" id="cyuHlBtn" aria-pressed="false">标出方程系数 (a, b)</button>
+            </div>
+            <table class="minitab" aria-label="Minitab 回归输出表">
+              <thead>
+                <tr><th>Predictor</th><th>Coef</th><th>SE Coef</th><th>T</th><th>P</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Constant</td>
+                  <td id="coefA">1.151</td>
+                  <td>6.254</td>
+                  <td>0.184</td>
+                  <td>0.859</td>
+                </tr>
+                <tr>
+                  <td>City fuel economy (mpg)</td>
+                  <td id="coefB">1.469</td>
+                  <td>0.244</td>
+                  <td>6.018</td>
+                  <td>&lt;0.001</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="plot-box">
+              <div class="plot-title">
+                <span>Residual Plot · 残差图</span>
+                <small>x = City fuel economy (mpg)</small>
+              </div>
+              <svg class="plot" id="cyuResSvg" viewBox="0 0 460 225" role="img" aria-label="9辆汽车油耗残差图"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="readout" id="cyuReadout">
+          将鼠标悬停或点击散点图 / 残差图中的任意红点，查看该车辆的城市油耗、高速油耗、回归预测值及残差。
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="q">
+            <p><span class="qnum">a</span>Describe the relationship between city and highway fuel economy.<span class="zh-q">描述城市油耗与高速油耗之间的关系（方向、异常点、形式、强度）。</span></p>
+            <details><summary>查看答案</summary><div class="ans">城市油耗与高速油耗之间存在<strong>强、正、线性（strong, positive, linear）</strong>的关系，没有明显的异常点。城市油耗越高，高速油耗往往也越高。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">b</span>Write the equation of the least squares regression line.<span class="zh-q">写出最小二乘回归直线方程（务必定义变量或写出变量名）。</span></p>
+            <details><summary>查看答案</summary><div class="ans"><strong>ŷ = 1.151 + 1.469x</strong>，其中 <em>x</em> = 城市油耗（City fuel economy, mpg），<em>ŷ</em> = 预测高速油耗（predicted Highway fuel economy, mpg）。也可写成：<code>predicted highway mpg = 1.151 + 1.469(city mpg)</code>。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">c</span>Explain what is meant by “least-squares” regression line.<span class="zh-q">解释「最小二乘回归线（least-squares regression line）」的含义。</span></p>
+            <details><summary>查看答案</summary><div class="ans">最小二乘回归线是指在所有可能的直线中，使<strong>竖直方向残差平方和 Σ(y − ŷ)²（即各数据点到直线的垂直偏差平方之和）达到最小</strong>的那条直线。</div></details>
+          </div>
+          <div class="q">
+            <p><span class="qnum">d</span>What does the residual plot indicate about the appropriateness of the linear model? Explain.<span class="zh-q">残差图说明线性模型是否合适？请说明理由。</span></p>
+            <details><summary>查看答案</summary><div class="ans"><strong>线性模型是合适的（appropriate）。</strong>因为残差图中的 9 个点随机散布在水平线 Residual = 0 上下两侧，<strong>没有明显的弯曲或其他系统性规律（no leftover curved pattern）</strong>。</div></details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var SVGNS = "http://www.w3.org/2000/svg";
+        var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function svgEl(tag, attrs, parent) {
+          var node = document.createElementNS(SVGNS, tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) {
+              node.setAttribute(k, String(attrs[k]));
+            });
+          }
+          if (parent) parent.appendChild(node);
+          return node;
+        }
+
+        function clearNode(node) {
+          while (node.firstChild) node.removeChild(node.firstChild);
+        }
+
+        function ols(pts) {
+          var n = pts.length;
+          if (n < 2) return null;
+          var sx = 0, sy = 0;
+          for (var i = 0; i < n; i++) { sx += pts[i].x; sy += pts[i].y; }
+          var mx = sx / n, my = sy / n;
+          var sxx = 0, syy = 0, sxy = 0;
+          for (var j = 0; j < n; j++) {
+            var dx = pts[j].x - mx, dy = pts[j].y - my;
+            sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+          }
+          if (sxx === 0) return null;
+          var b = sxy / sxx;
+          var a = my - b * mx;
+          var r = syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
+          var sse = 0;
+          for (var k = 0; k < n; k++) {
+            var e = pts[k].y - (a + b * pts[k].x);
+            sse += e * e;
+          }
+          return { a: a, b: b, r: r, r2: r * r, mx: mx, my: my, sse: sse };
+        }
+
+        function solveQuad(pts) {
+          // Fit y = c0 + c1*t + c2*t^2 with t = x - 2014
+          var S0 = pts.length, S1 = 0, S2 = 0, S3 = 0, S4 = 0;
+          var Y0 = 0, Y1 = 0, Y2 = 0;
+          for (var i = 0; i < pts.length; i++) {
+            var t = pts[i].x - 2014;
+            var y = pts[i].y;
+            S1 += t; S2 += t * t; S3 += t * t * t; S4 += t * t * t * t;
+            Y0 += y; Y1 += t * y; Y2 += t * t * y;
+          }
+          var A = [
+            [S0, S1, S2, Y0],
+            [S1, S2, S3, Y1],
+            [S2, S3, S4, Y2]
+          ];
+          for (var c = 0; c < 3; c++) {
+            var piv = c;
+            for (var r = c + 1; r < 3; r++) {
+              if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+            }
+            var tmp = A[c]; A[c] = A[piv]; A[piv] = tmp;
+            var div = A[c][c];
+            for (var k = c; k < 4; k++) A[c][k] /= div;
+            for (var r2 = 0; r2 < 3; r2++) {
+              if (r2 === c) continue;
+              var f = A[r2][c];
+              for (var k2 = c; k2 < 4; k2++) A[r2][k2] -= f * A[c][k2];
+            }
+          }
+          return { c0: A[0][3], c1: A[1][3], c2: A[2][3] };
+        }
+
+        /* ================================================================
+           MODULE 1: MONSTER ENERGY
+           ================================================================ */
+        var MONSTER = [
+          { x: 2006, y: 2.75, pred: -3.73, res: 6.48, missing: false },
+          { x: 2008, y: 2.64, pred: 1.85,  res: 0.78, missing: false },
+          { x: 2010, y: 3.68, pred: 7.54,  res: -3.86, missing: true },
+          { x: 2012, y: 9.89, pred: 13.03, res: -3.14, missing: false },
+          { x: 2014, y: 13.39, pred: 18.62, res: -5.22, missing: false },
+          { x: 2016, y: 23.83, pred: 24.20, res: -0.37, missing: false },
+          { x: 2018, y: 28.83, pred: 29.79, res: -0.96, missing: false },
+          { x: 2020, y: 36.63, pred: 35.38, res: 1.25, missing: false },
+          { x: 2022, y: 45.01, pred: 41.06, res: 3.95, missing: true }
+        ];
+        var quadCoeff = solveQuad(MONSTER);
+
+        var mState = {
+          plotted: new Set(),
+          activeIdx: null,
+          showCurveHint: false,
+          showQuad: false,
+          animTimer: null
+        };
+
+        var mTbody = document.getElementById("monsterTbody");
+        var mScatterSvg = document.getElementById("mScatterSvg");
+        var mResSvg = document.getElementById("mResSvg");
+        var mHoverReadout = document.getElementById("mHoverReadout");
+        var mResStatus = document.getElementById("mResStatus");
+        var mFeedback = document.getElementById("mFeedback");
+
+        function buildMonsterTable() {
+          clearNode(mTbody);
+          MONSTER.forEach(function (d, idx) {
+            var tr = document.createElement("tr");
+            tr.dataset.idx = String(idx);
+            if (d.missing) tr.classList.add("is-missing");
+
+            var tdY = document.createElement("td");
+            tdY.innerHTML = "<strong>" + d.x + "</strong>";
+            var tdP = document.createElement("td");
+            tdP.textContent = d.y.toFixed(2);
+            var tdPred = document.createElement("td");
+            var tdRes = document.createElement("td");
+
+            if (d.missing) {
+              var inP = document.createElement("input");
+              inP.type = "number"; inP.step = "0.01"; inP.placeholder = "?";
+              inP.className = "tbl-input"; inP.id = "inPred" + d.x;
+              inP.setAttribute("aria-label", d.x + " 年预测股价");
+              inP.addEventListener("click", function (ev) { ev.stopPropagation(); });
+              tdPred.appendChild(inP);
+
+              var inR = document.createElement("input");
+              inR.type = "number"; inR.step = "0.01"; inR.placeholder = "?";
+              inR.className = "tbl-input"; inR.id = "inRes" + d.x;
+              inR.setAttribute("aria-label", d.x + " 年残差");
+              inR.addEventListener("click", function (ev) { ev.stopPropagation(); });
+              tdRes.appendChild(inR);
+            } else {
+              tdPred.textContent = d.pred.toFixed(2);
+              tdRes.textContent = (d.res >= 0 ? "+" : "") + d.res.toFixed(2);
+              tdRes.className = d.res >= 0 ? "pos-res" : "neg-res";
+            }
+
+            tr.appendChild(tdY); tr.appendChild(tdP); tr.appendChild(tdPred); tr.appendChild(tdRes);
+            tr.addEventListener("mouseenter", function () { setMonsterActive(idx, false); });
+            tr.addEventListener("click", function () {
+              mState.plotted.add(idx);
+              setMonsterActive(idx, true);
+              renderMonsterPlots();
+            });
+            mTbody.appendChild(tr);
+          });
+        }
+
+        function setMonsterActive(idx, sticky) {
+          mState.activeIdx = idx;
+          var rows = mTbody.querySelectorAll("tr");
+          rows.forEach(function (r, i) { r.classList.toggle("is-active", i === idx); });
+          if (idx === null) return;
+          var d = MONSTER[idx];
+          var resVal = mState.showQuad
+            ? (d.y - (quadCoeff.c0 + quadCoeff.c1 * (d.x - 2014) + quadCoeff.c2 * Math.pow(d.x - 2014, 2)))
+            : d.res;
+          var predVal = mState.showQuad
+            ? (quadCoeff.c0 + quadCoeff.c1 * (d.x - 2014) + quadCoeff.c2 * Math.pow(d.x - 2014, 2))
+            : d.pred;
+          var sign = resVal >= 0 ? "pos" : "neg";
+          var dirZh = resVal >= 0 ? "正残差（实际高于预测，模型低估）" : "负残差（实际低于预测，模型高估）";
+          mHoverReadout.className = "readout " + sign;
+          mHoverReadout.innerHTML =
+            "<strong>" + d.x + " 年</strong>：实际股价 <em>y</em> = <b>$" + d.y.toFixed(2) +
+            "</b>，预测值 <em>ŷ</em> = <b>$" + predVal.toFixed(2) +
+            "</b> → 残差 <em>e = y − ŷ</em> = <b>" + (resVal >= 0 ? "+" : "") + resVal.toFixed(2) +
+            "</b>（" + dirZh + "）。" + (sticky ? "" : "");
+          renderMonsterPlots();
+        }
+
+        function renderMonsterPlots() {
+          /* --- Scatterplot --- */
+          clearNode(mScatterSvg);
+          var W = 460, H = 320, pad = { l: 48, r: 18, t: 16, b: 40 };
+          var xMin = 2005, xMax = 2023, yMin = -6, yMax = 48;
+          var sx = function (x) { return pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r); };
+          var sy = function (y) { return H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b); };
+
+          [0, 10, 20, 30, 40].forEach(function (yv) {
+            svgEl("line", { x1: pad.l, y1: sy(yv), x2: W - pad.r, y2: sy(yv), class: yv === 0 ? "zeroline" : "gridline" }, mScatterSvg);
+            var t = svgEl("text", { x: pad.l - 7, y: sy(yv) + 4, "text-anchor": "end", class: "ticklabel" }, mScatterSvg);
+            t.textContent = yv;
+          });
+          MONSTER.forEach(function (d) {
+            svgEl("line", { x1: sx(d.x), y1: pad.t, x2: sx(d.x), y2: H - pad.b, class: "gridline" }, mScatterSvg);
+            var t = svgEl("text", { x: sx(d.x), y: H - pad.b + 16, "text-anchor": "middle", class: "ticklabel" }, mScatterSvg);
+            t.textContent = d.x;
+          });
+          svgEl("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: "none", stroke: "#B5BAC2", "stroke-width": 1.2 }, mScatterSvg);
+
+          var axX = svgEl("text", { x: (pad.l + W - pad.r) / 2, y: H - 6, "text-anchor": "middle", class: "axis-title" }, mScatterSvg);
+          axX.textContent = "Year";
+          var axY = svgEl("text", { x: 14, y: (pad.t + H - pad.b) / 2, "text-anchor": "middle", transform: "rotate(-90 14 " + ((pad.t + H - pad.b) / 2) + ")", class: "axis-title" }, mScatterSvg);
+          axY.textContent = "Average Stock Price ($)";
+
+          // Linear regression line
+          var lx1 = 2005.5, lx2 = 2022.5;
+          var ly1 = -5608 + 2.7938 * lx1, ly2 = -5608 + 2.7938 * lx2;
+          svgEl("line", {
+            x1: sx(lx1), y1: sy(ly1), x2: sx(lx2), y2: sy(ly2),
+            stroke: mState.showQuad ? "#9AA2AE" : "#1865F2",
+            "stroke-width": mState.showQuad ? 1.8 : 2.5,
+            "stroke-dasharray": mState.showQuad ? "5 4" : "none"
+          }, mScatterSvg);
+
+          // Optional quadratic fit
+          if (mState.showQuad) {
+            var qPath = "";
+            for (var xq = 2005.6; xq <= 2022.45; xq += 0.3) {
+              var tq = xq - 2014;
+              var yq = quadCoeff.c0 + quadCoeff.c1 * tq + quadCoeff.c2 * tq * tq;
+              qPath += (qPath ? " L " : "M ") + sx(xq).toFixed(1) + " " + sy(yq).toFixed(1);
+            }
+            svgEl("path", { d: qPath, fill: "none", stroke: "#1865F2", "stroke-width": 2.6 }, mScatterSvg);
+          }
+
+          // Vertical residual segments + points
+          MONSTER.forEach(function (d, idx) {
+            var predV = mState.showQuad
+              ? (quadCoeff.c0 + quadCoeff.c1 * (d.x - 2014) + quadCoeff.c2 * Math.pow(d.x - 2014, 2))
+              : d.pred;
+            var resV = d.y - predV;
+            var col = resV >= 0 ? "#008A6E" : "#C5221F";
+            var isAct = mState.activeIdx === idx;
+            svgEl("line", {
+              x1: sx(d.x), y1: sy(predV), x2: sx(d.x), y2: sy(d.y),
+              stroke: col, "stroke-width": isAct ? 3.2 : 2, "stroke-dasharray": "3 2"
+            }, mScatterSvg);
+            var c = svgEl("circle", {
+              cx: sx(d.x), cy: sy(d.y), r: isAct ? 6.5 : 5,
+              fill: col, stroke: "#fff", "stroke-width": 1.4, class: "pt"
+            }, mScatterSvg);
+            if (isAct) svgEl("circle", { cx: sx(d.x), cy: sy(d.y), r: 10, class: "pt-ring" }, mScatterSvg);
+            c.addEventListener("mouseenter", function () { setMonsterActive(idx, false); });
+            c.addEventListener("click", function () {
+              mState.plotted.add(idx);
+              setMonsterActive(idx, true);
+            });
+          });
+
+          /* --- Residual Plot --- */
+          clearNode(mResSvg);
+          var ryMin = -6.5, ryMax = 7.5;
+          var rsy = function (r) { return H - pad.b - ((r - ryMin) / (ryMax - ryMin)) * (H - pad.t - pad.b); };
+
+          [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7].forEach(function (rv) {
+            svgEl("line", { x1: pad.l, y1: rsy(rv), x2: W - pad.r, y2: rsy(rv), class: rv === 0 ? "zeroline" : "gridline" }, mResSvg);
+            if (rv % 2 === 0 || rv === 7 || rv === -5 || rv === 0) {
+              var t = svgEl("text", { x: pad.l - 7, y: rsy(rv) + 4, "text-anchor": "end", class: "ticklabel" }, mResSvg);
+              t.textContent = rv;
+            }
+          });
+          MONSTER.forEach(function (d) {
+            svgEl("line", { x1: sx(d.x), y1: pad.t, x2: sx(d.x), y2: H - pad.b, class: "gridline" }, mResSvg);
+            var t = svgEl("text", { x: sx(d.x), y: H - pad.b + 16, "text-anchor": "middle", class: "ticklabel" }, mResSvg);
+            t.textContent = d.x;
+          });
+          svgEl("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: "none", stroke: "#B5BAC2", "stroke-width": 1.2 }, mResSvg);
+
+          var raxX = svgEl("text", { x: (pad.l + W - pad.r) / 2, y: H - 6, "text-anchor": "middle", class: "axis-title" }, mResSvg);
+          raxX.textContent = "Year";
+          var raxY = svgEl("text", { x: 14, y: (pad.t + H - pad.b) / 2, "text-anchor": "middle", transform: "rotate(-90 14 " + ((pad.t + H - pad.b) / 2) + ")", class: "axis-title" }, mResSvg);
+          raxY.textContent = "Residual (y − ŷ)";
+
+          // Optional U-shape hint curve (only in linear mode)
+          if (mState.showCurveHint && !mState.showQuad) {
+            var uPath = "";
+            for (var xu = 2006; xu <= 2022; xu += 0.4) {
+              var tu = xu - 2014;
+              var ru = -3.8 + 0.145 * tu * tu;
+              uPath += (uPath ? " L " : "M ") + sx(xu).toFixed(1) + " " + rsy(ru).toFixed(1);
+            }
+            svgEl("path", { d: uPath, fill: "none", stroke: "#C75000", "stroke-width": 2.4, "stroke-dasharray": "6 4" }, mResSvg);
+            var uLbl = svgEl("text", { x: sx(2014), y: rsy(5.8), "text-anchor": "middle", fill: "#C75000", "font-size": 12, "font-weight": 800 }, mResSvg);
+            uLbl.textContent = "明显 U 形规律（+ → − → +）：线性模型不合适！";
+          }
+
+          // Click targets for unplotted columns
+          MONSTER.forEach(function (d, idx) {
+            var hitCol = svgEl("rect", {
+              x: sx(d.x) - 16, y: pad.t, width: 32, height: H - pad.t - pad.b,
+              fill: "transparent", style: "cursor:pointer"
+            }, mResSvg);
+            hitCol.addEventListener("click", function () {
+              mState.plotted.add(idx);
+              setMonsterActive(idx, true);
+            });
+          });
+
+          // Plotted residual stems & dots
+          MONSTER.forEach(function (d, idx) {
+            if (!mState.plotted.has(idx)) return;
+            var resV = mState.showQuad
+              ? (d.y - (quadCoeff.c0 + quadCoeff.c1 * (d.x - 2014) + quadCoeff.c2 * Math.pow(d.x - 2014, 2)))
+              : d.res;
+            var col = resV >= 0 ? "#008A6E" : "#C5221F";
+            var isAct = mState.activeIdx === idx;
+            svgEl("line", {
+              x1: sx(d.x), y1: rsy(0), x2: sx(d.x), y2: rsy(resV),
+              stroke: col, "stroke-width": isAct ? 3.2 : 2, "stroke-opacity": 0.75
+            }, mResSvg);
+            var dot = svgEl("circle", {
+              cx: sx(d.x), cy: rsy(resV), r: isAct ? 6.8 : 5.2,
+              fill: col, stroke: "#fff", "stroke-width": 1.4, class: "pt"
+            }, mResSvg);
+            if (isAct) svgEl("circle", { cx: sx(d.x), cy: rsy(resV), r: 10, class: "pt-ring" }, mResSvg);
+            dot.addEventListener("mouseenter", function () { setMonsterActive(idx, false); });
+            dot.addEventListener("click", function () { setMonsterActive(idx, true); });
+          });
+
+          mResStatus.textContent = "已绘出 " + mState.plotted.size + " / 9 个点" + (mState.showQuad ? "（当前：二次模型残差）" : "");
+        }
+
+        function stopMonsterAnim() {
+          if (mState.animTimer) { clearInterval(mState.animTimer); mState.animTimer = null; }
+        }
+
+        document.getElementById("mAnimBtn").addEventListener("click", function () {
+          stopMonsterAnim();
+          if (REDUCED) {
+            for (var i = 0; i < MONSTER.length; i++) mState.plotted.add(i);
+            setMonsterActive(MONSTER.length - 1, true);
+            return;
+          }
+          mState.plotted.clear();
+          renderMonsterPlots();
+          var step = 0;
+          mState.animTimer = setInterval(function () {
+            mState.plotted.add(step);
+            setMonsterActive(step, true);
+            step += 1;
+            if (step >= MONSTER.length) stopMonsterAnim();
+          }, 320);
+        });
+
+        document.getElementById("mPlotAllBtn").addEventListener("click", function () {
+          stopMonsterAnim();
+          for (var i = 0; i < MONSTER.length; i++) mState.plotted.add(i);
+          renderMonsterPlots();
+        });
+
+        document.getElementById("mClearResBtn").addEventListener("click", function () {
+          stopMonsterAnim();
+          mState.plotted.clear();
+          mState.activeIdx = null;
+          renderMonsterPlots();
+        });
+
+        document.getElementById("mCurveHintBtn").addEventListener("click", function () {
+          mState.showCurveHint = !mState.showCurveHint;
+          this.classList.toggle("amber-active", mState.showCurveHint);
+          this.setAttribute("aria-pressed", String(mState.showCurveHint));
+          if (mState.showCurveHint && mState.plotted.size === 0) {
+            for (var i = 0; i < MONSTER.length; i++) mState.plotted.add(i);
+          }
+          renderMonsterPlots();
+        });
+
+        document.getElementById("mQuadBtn").addEventListener("click", function () {
+          mState.showQuad = !mState.showQuad;
+          this.classList.toggle("blue-active", mState.showQuad);
+          this.setAttribute("aria-pressed", String(mState.showQuad));
+          for (var i = 0; i < MONSTER.length; i++) mState.plotted.add(i);
+          if (mState.activeIdx !== null) setMonsterActive(mState.activeIdx, true);
+          else renderMonsterPlots();
+        });
+
+        document.getElementById("mCheckBtn").addEventListener("click", function () {
+          var p10 = document.getElementById("inPred2010"), r10 = document.getElementById("inRes2010");
+          var p22 = document.getElementById("inPred2022"), r22 = document.getElementById("inRes2022");
+          var vp10 = parseFloat(p10.value), vr10 = parseFloat(r10.value);
+          var vp22 = parseFloat(p22.value), vr22 = parseFloat(r22.value);
+          var okP10 = !isNaN(vp10) && vp10 >= 7.30 && vp10 <= 7.60;
+          var okR10 = !isNaN(vr10) && vr10 >= -3.90 && vr10 <= -3.60;
+          var okP22 = !isNaN(vp22) && vp22 >= 40.80 && vp22 <= 41.15;
+          var okR22 = !isNaN(vr22) && vr22 >= 3.90 && vr22 <= 4.20;
+
+          p10.className = "tbl-input " + (okP10 ? "ok" : "err");
+          r10.className = "tbl-input " + (okR10 ? "ok" : "err");
+          p22.className = "tbl-input " + (okP22 ? "ok" : "err");
+          r22.className = "tbl-input " + (okR22 ? "ok" : "err");
+
+          if (okP10 && okR10 && okP22 && okR22) {
+            mFeedback.className = "feedback-msg show ok";
+            mFeedback.textContent = "全部正确！2010 年残差为负（实际低于预测），2022 年残差为正（实际高于预测）。已自动将全部 9 个残差点绘入右侧残差图。";
+            for (var i = 0; i < MONSTER.length; i++) mState.plotted.add(i);
+            renderMonsterPlots();
+          } else {
+            mFeedback.className = "feedback-msg show err";
+            mFeedback.textContent = "标红格子还需核对：先代入 ŷ = −5608 + 2.7938x 算预测值，再用 Residual = 实际值 y − 预测值 ŷ。";
+          }
+        });
+
+        document.getElementById("mFillBtn").addEventListener("click", function () {
+          document.getElementById("inPred2010").value = "7.54";
+          document.getElementById("inRes2010").value = "-3.86";
+          document.getElementById("inPred2022").value = "41.06";
+          document.getElementById("inRes2022").value = "3.95";
+          ["inPred2010", "inRes2010", "inPred2022", "inRes2022"].forEach(function (id) {
+            document.getElementById(id).className = "tbl-input ok";
+          });
+          mFeedback.className = "feedback-msg show ok";
+          mFeedback.textContent = "已填入印刷方程参考值（2010: ŷ = 7.54, e = −3.86；2022: ŷ = 41.06, e = +3.95），并补齐全部残差图！";
+          for (var i = 0; i < MONSTER.length; i++) mState.plotted.add(i);
+          renderMonsterPlots();
+        });
+
+        buildMonsterTable();
+        renderMonsterPlots();
+
+        /* ================================================================
+           MODULE 2: WHY LEAST-SQUARES?
+           ================================================================ */
+        var LSRL_PTS = [
+          { x: 1, y: 4.0 }, { x: 2, y: 6.5 }, { x: 3, y: 7.2 }, { x: 4, y: 10.6 },
+          { x: 5, y: 11.4 }, { x: 6, y: 13.0 }, { x: 7, y: 16.5 }, { x: 8, y: 16.8 }
+        ];
+        var LSRL_FIT = ols(LSRL_PTS);
+        var lsrlSvg = document.getElementById("lsrlSvg");
+        var lsrlA = document.getElementById("lsrlA");
+        var lsrlB = document.getElementById("lsrlB");
+        var showSquares = true;
+
+        function renderLSRL() {
+          var a = parseFloat(lsrlA.value);
+          var b = parseFloat(lsrlB.value);
+          document.getElementById("lsrlAVal").textContent = a.toFixed(2);
+          document.getElementById("lsrlBVal").textContent = b.toFixed(2);
+          document.getElementById("lsrlEq").textContent = "ŷ = " + a.toFixed(2) + (b >= 0 ? " + " : " − ") + Math.abs(b).toFixed(2) + "x";
+
+          var sumE = 0, sse = 0;
+          LSRL_PTS.forEach(function (p) {
+            var e = p.y - (a + b * p.x);
+            sumE += e; sse += e * e;
+          });
+          document.getElementById("lsrlSumE").textContent = sumE.toFixed(2);
+          document.getElementById("lsrlSSE").textContent = sse.toFixed(2);
+          document.getElementById("lsrlMinSSE").textContent = LSRL_FIT.sse.toFixed(2);
+
+          var ratio = sse / LSRL_FIT.sse;
+          var pct = Math.min(100, (LSRL_FIT.sse / Math.max(sse, LSRL_FIT.sse)) * 100);
+          var barFill = document.getElementById("lsrlBarFill");
+          barFill.style.width = pct.toFixed(1) + "%";
+          var isOpt = Math.abs(sse - LSRL_FIT.sse) < 0.08;
+          barFill.classList.toggle("optimal", isOpt);
+          document.getElementById("lsrlRatioText").textContent = isOpt
+            ? "已达到最小 SSE！"
+            : "当前 SSE 是最小值的 " + ratio.toFixed(2) + " 倍";
+
+          clearNode(lsrlSvg);
+          var W = 560, H = 370, pad = { l: 46, r: 22, t: 18, b: 38 };
+          var xMin = 0, xMax = 9, yMin = 0, yMax = 20;
+          var sx = function (x) { return pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r); };
+          var sy = function (y) { return H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b); };
+
+          [0, 5, 10, 15, 20].forEach(function (yv) {
+            svgEl("line", { x1: pad.l, y1: sy(yv), x2: W - pad.r, y2: sy(yv), class: yv === 0 ? "zeroline" : "gridline" }, lsrlSvg);
+            var t = svgEl("text", { x: pad.l - 7, y: sy(yv) + 4, "text-anchor": "end", class: "ticklabel" }, lsrlSvg);
+            t.textContent = yv;
+          });
+          for (var xv = 1; xv <= 8; xv++) {
+            svgEl("line", { x1: sx(xv), y1: pad.t, x2: sx(xv), y2: H - pad.b, class: "gridline" }, lsrlSvg);
+            var tx = svgEl("text", { x: sx(xv), y: H - pad.b + 16, "text-anchor": "middle", class: "ticklabel" }, lsrlSvg);
+            tx.textContent = xv;
+          }
+          svgEl("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: "none", stroke: "#B5BAC2", "stroke-width": 1.2 }, lsrlSvg);
+
+          // Ghost reference LSRL
+          svgEl("line", {
+            x1: sx(0.4), y1: sy(LSRL_FIT.a + LSRL_FIT.b * 0.4),
+            x2: sx(8.6), y2: sy(LSRL_FIT.a + LSRL_FIT.b * 8.6),
+            stroke: "#9CA3AF", "stroke-width": 1.5, "stroke-dasharray": "5 4"
+          }, lsrlSvg);
+
+          // Residual squares and vertical stems
+          LSRL_PTS.forEach(function (p) {
+            var yHat = a + b * p.x;
+            var px = sx(p.x), py = sy(p.y), pyh = sy(yHat);
+            var side = Math.abs(py - pyh);
+            var col = (p.y >= yHat) ? "#008A6E" : "#C5221F";
+            var fillCol = (p.y >= yHat) ? "rgba(0,138,110,0.16)" : "rgba(197,34,31,0.16)";
+            if (showSquares && side > 1) {
+              var topY = Math.min(py, pyh);
+              svgEl("rect", {
+                x: px, y: topY, width: side, height: side,
+                fill: fillCol, stroke: col, "stroke-width": 1.2
+              }, lsrlSvg);
+            }
+            svgEl("line", { x1: px, y1: py, x2: px, y2: pyh, stroke: col, "stroke-width": 2.2 }, lsrlSvg);
+          });
+
+          // Current line
+          svgEl("line", {
+            x1: sx(0.4), y1: sy(a + b * 0.4),
+            x2: sx(8.6), y2: sy(a + b * 8.6),
+            stroke: isOpt ? "#008A6E" : "#1865F2", "stroke-width": 2.8
+          }, lsrlSvg);
+
+          // Mean point (xbar, ybar)
+          svgEl("circle", { cx: sx(LSRL_FIT.mx), cy: sy(LSRL_FIT.my), r: 7, fill: "none", stroke: "#C75000", "stroke-width": 2.2 }, lsrlSvg);
+          var mLbl = svgEl("text", { x: sx(LSRL_FIT.mx) + 9, y: sy(LSRL_FIT.my) + 4, fill: "#C75000", "font-size": 11.5, "font-weight": 800 }, lsrlSvg);
+          mLbl.textContent = "(x̄, ȳ)";
+
+          // Data points
+          LSRL_PTS.forEach(function (p) {
+            svgEl("circle", { cx: sx(p.x), cy: sy(p.y), r: 4.8, fill: "#21242C", stroke: "#fff", "stroke-width": 1.4 }, lsrlSvg);
+          });
+        }
+
+        lsrlA.addEventListener("input", renderLSRL);
+        lsrlB.addEventListener("input", renderLSRL);
+        document.getElementById("lsrlSnapBtn").addEventListener("click", function () {
+          lsrlA.value = LSRL_FIT.a.toFixed(2);
+          lsrlB.value = LSRL_FIT.b.toFixed(2);
+          renderLSRL();
+        });
+        document.getElementById("lsrlMeanBtn").addEventListener("click", function () {
+          lsrlA.value = LSRL_FIT.my.toFixed(2);
+          lsrlB.value = "0.00";
+          renderLSRL();
+        });
+        document.getElementById("lsrlRandBtn").addEventListener("click", function () {
+          lsrlA.value = (Math.random() * 8 - 1).toFixed(2);
+          lsrlB.value = (Math.random() * 2.6 + 0.2).toFixed(2);
+          renderLSRL();
+        });
+        document.getElementById("lsrlSqBtn").addEventListener("click", function () {
+          showSquares = !showSquares;
+          this.classList.toggle("active", showSquares);
+          this.setAttribute("aria-pressed", String(showSquares));
+          renderLSRL();
+        });
+        renderLSRL();
+
+        /* ================================================================
+           MODULE 3: PATTERN DETECTIVE & SANDBOX
+           ================================================================ */
+        var PRESETS = {
+          random: {
+            appropriate: true,
+            pts: [
+              { x: 1.2, y: 2.3 }, { x: 2.0, y: 4.1 }, { x: 2.8, y: 3.6 }, { x: 3.7, y: 5.5 },
+              { x: 4.6, y: 4.9 }, { x: 5.5, y: 6.8 }, { x: 6.4, y: 6.2 }, { x: 7.3, y: 7.9 },
+              { x: 8.1, y: 7.5 }, { x: 9.0, y: 9.2 }
+            ],
+            msg: "随机散布（Random Scatter）：残差在 0 线上下随机分布、没有弯曲或扇形规律 → 线性模型合适。"
+          },
+          u: {
+            appropriate: false,
+            pts: [
+              { x: 1.0, y: 1.8 }, { x: 2.0, y: 2.0 }, { x: 3.0, y: 2.4 }, { x: 4.0, y: 3.0 },
+              { x: 5.0, y: 3.8 }, { x: 6.0, y: 4.9 }, { x: 7.0, y: 6.2 }, { x: 8.0, y: 7.8 },
+              { x: 9.0, y: 9.6 }
+            ],
+            msg: "U 形弯曲（Curved Pattern）：虽然 r ≈ 0.97 很高，但残差呈现明显的「正 → 负 → 正」弯曲 → 线性模型不合适！"
+          },
+          invu: {
+            appropriate: false,
+            pts: [
+              { x: 1.0, y: 1.5 }, { x: 2.0, y: 3.5 }, { x: 3.0, y: 5.2 }, { x: 4.0, y: 6.6 },
+              { x: 5.0, y: 7.6 }, { x: 6.0, y: 8.3 }, { x: 7.0, y: 8.8 }, { x: 8.0, y: 9.1 },
+              { x: 9.0, y: 9.2 }
+            ],
+            msg: "倒 U 形弯曲（Inverted Curve）：增速随 x 变慢，残差呈现「负 → 正 → 负」系统性曲线 → 线性模型不合适！"
+          },
+          fan: {
+            appropriate: false,
+            pts: [
+              { x: 1.0, y: 1.9 }, { x: 1.6, y: 2.4 }, { x: 2.5, y: 3.1 }, { x: 3.2, y: 3.5 },
+              { x: 4.5, y: 5.1 }, { x: 5.2, y: 4.0 }, { x: 6.3, y: 7.3 }, { x: 6.8, y: 5.1 },
+              { x: 8.0, y: 9.5 }, { x: 8.4, y: 5.8 }, { x: 9.2, y: 9.8 }, { x: 9.4, y: 6.2 }
+            ],
+            msg: "喇叭形 / 扇形（Fan Shape）：x 越大残差散布越宽（方差不齐）。虽平均趋势近线性，但高 x 处的预测误差越来越大，标准线性模型假设受破坏。"
+          }
+        };
+
+        var sbPresetKey = "random";
+        var sbPts = PRESETS.random.pts.map(function (p) { return { x: p.x, y: p.y }; });
+        var sbQuizMode = false;
+        var sbDragIdx = null;
+        var sbDragged = false;
+
+        var sbScatterSvg = document.getElementById("sbScatterSvg");
+        var sbResSvg = document.getElementById("sbResSvg");
+        var sbDiagnosis = document.getElementById("sbDiagnosis");
+        var sbQuizBox = document.getElementById("sbQuizBox");
+        var sbQuizFeedback = document.getElementById("sbQuizFeedback");
+        var sbPresetBtns = document.querySelectorAll("[data-preset]");
+
+        function sbCoords() {
+          var W = 460, H = 310, pad = { l: 42, r: 16, t: 16, b: 36 };
+          var xMin = 0, xMax = 10, yMin = 0, yMax = 11;
+          return {
+            W: W, H: H, pad: pad, xMin: xMin, xMax: xMax, yMin: yMin, yMax: yMax,
+            sx: function (x) { return pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r); },
+            sy: function (y) { return H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b); },
+            ix: function (px) { return xMin + ((px - pad.l) / (W - pad.l - pad.r)) * (xMax - xMin); },
+            iy: function (py) { return yMin + ((H - pad.b - py) / (H - pad.t - pad.b)) * (yMax - yMin); }
+          };
+        }
+
+        function renderSandbox() {
+          var c = sbCoords();
+          var fit = ols(sbPts);
+          document.getElementById("sbStats").textContent = fit
+            ? ("n = " + sbPts.length + " · r = " + fit.r.toFixed(3) + " · r² = " + (fit.r2 * 100).toFixed(1) + "%")
+            : "至少需要 2 个点";
+          document.getElementById("sbEqLabel").textContent = fit
+            ? ("ŷ = " + fit.a.toFixed(2) + (fit.b >= 0 ? " + " : " − ") + Math.abs(fit.b).toFixed(2) + "x")
+            : "—";
+
+          /* Scatter */
+          clearNode(sbScatterSvg);
+          [0, 2, 4, 6, 8, 10].forEach(function (v) {
+            svgEl("line", { x1: c.pad.l, y1: c.sy(v), x2: c.W - c.pad.r, y2: c.sy(v), class: "gridline" }, sbScatterSvg);
+            var ty = svgEl("text", { x: c.pad.l - 6, y: c.sy(v) + 4, "text-anchor": "end", class: "ticklabel" }, sbScatterSvg);
+            ty.textContent = v;
+            svgEl("line", { x1: c.sx(v), y1: c.pad.t, x2: c.sx(v), y2: c.H - c.pad.b, class: "gridline" }, sbScatterSvg);
+            var tx = svgEl("text", { x: c.sx(v), y: c.H - c.pad.b + 15, "text-anchor": "middle", class: "ticklabel" }, sbScatterSvg);
+            tx.textContent = v;
+          });
+          svgEl("rect", { x: c.pad.l, y: c.pad.t, width: c.W - c.pad.l - c.pad.r, height: c.H - c.pad.t - c.pad.b, fill: "none", stroke: "#B5BAC2", "stroke-width": 1.2 }, sbScatterSvg);
+
+          if (fit) {
+            svgEl("line", {
+              x1: c.sx(0.2), y1: c.sy(fit.a + fit.b * 0.2),
+              x2: c.sx(9.8), y2: c.sy(fit.a + fit.b * 9.8),
+              stroke: "#1865F2", "stroke-width": 2.4
+            }, sbScatterSvg);
+          }
+
+          sbPts.forEach(function (p, idx) {
+            var res = fit ? (p.y - (fit.a + fit.b * p.x)) : 0;
+            var col = res >= 0 ? "#008A6E" : "#C5221F";
+            if (fit) {
+              svgEl("line", { x1: c.sx(p.x), y1: c.sy(fit.a + fit.b * p.x), x2: c.sx(p.x), y2: c.sy(p.y), stroke: col, "stroke-width": 1.6, "stroke-dasharray": "3 2" }, sbScatterSvg);
+            }
+            var dot = svgEl("circle", {
+              cx: c.sx(p.x), cy: c.sy(p.y), r: 5.5,
+              fill: "#1865F2", stroke: "#fff", "stroke-width": 1.5,
+              style: "cursor:grab", "data-sbidx": String(idx)
+            }, sbScatterSvg);
+            dot.addEventListener("pointerdown", function (ev) {
+              ev.stopPropagation();
+              sbDragIdx = idx;
+              sbDragged = false;
+              sbScatterSvg.setPointerCapture(ev.pointerId);
+            });
+          });
+
+          /* Residual plot */
+          clearNode(sbResSvg);
+          var maxAbs = 2.0;
+          var resList = [];
+          if (fit) {
+            sbPts.forEach(function (p) {
+              var e = p.y - (fit.a + fit.b * p.x);
+              resList.push(e);
+              if (Math.abs(e) * 1.25 > maxAbs) maxAbs = Math.abs(e) * 1.25;
+            });
+          }
+          var rStep = maxAbs > 3.5 ? 2 : 1;
+          var rLim = Math.ceil(maxAbs);
+          var rsy = function (r) { return c.H - c.pad.b - ((r + rLim) / (2 * rLim)) * (c.H - c.pad.t - c.pad.b); };
+
+          for (var rv = -rLim; rv <= rLim; rv += rStep) {
+            svgEl("line", { x1: c.pad.l, y1: rsy(rv), x2: c.W - c.pad.r, y2: rsy(rv), class: rv === 0 ? "zeroline" : "gridline" }, sbResSvg);
+            var rt = svgEl("text", { x: c.pad.l - 6, y: rsy(rv) + 4, "text-anchor": "end", class: "ticklabel" }, sbResSvg);
+            rt.textContent = rv;
+          }
+          if (rLim % rStep !== 0) {
+            svgEl("line", { x1: c.pad.l, y1: rsy(0), x2: c.W - c.pad.r, y2: rsy(0), class: "zeroline" }, sbResSvg);
+          }
+          [0, 2, 4, 6, 8, 10].forEach(function (xv) {
+            svgEl("line", { x1: c.sx(xv), y1: c.pad.t, x2: c.sx(xv), y2: c.H - c.pad.b, class: "gridline" }, sbResSvg);
+            var tx = svgEl("text", { x: c.sx(xv), y: c.H - c.pad.b + 15, "text-anchor": "middle", class: "ticklabel" }, sbResSvg);
+            tx.textContent = xv;
+          });
+          svgEl("rect", { x: c.pad.l, y: c.pad.t, width: c.W - c.pad.l - c.pad.r, height: c.H - c.pad.t - c.pad.b, fill: "none", stroke: "#B5BAC2", "stroke-width": 1.2 }, sbResSvg);
+
+          if (fit) {
+            sbPts.forEach(function (p, i) {
+              var e = resList[i];
+              var col = e >= 0 ? "#008A6E" : "#C5221F";
+              svgEl("line", { x1: c.sx(p.x), y1: rsy(0), x2: c.sx(p.x), y2: rsy(e), stroke: col, "stroke-width": 1.8, "stroke-opacity": 0.65 }, sbResSvg);
+              svgEl("circle", { cx: c.sx(p.x), cy: rsy(e), r: 5, fill: col, stroke: "#fff", "stroke-width": 1.4 }, sbResSvg);
+            });
+          }
+
+          if (!sbQuizMode) {
+            sbDiagnosis.hidden = false;
+            var preset = PRESETS[sbPresetKey];
+            sbDiagnosis.className = "readout " + (preset.appropriate ? "pos" : "warn");
+            sbDiagnosis.textContent = preset.msg + "（你也可以直接在左图加点或拖动点，观察 r 与残差变化）";
+          } else {
+            sbDiagnosis.hidden = true;
+          }
+        }
+
+        sbScatterSvg.addEventListener("pointermove", function (ev) {
+          if (sbDragIdx === null) return;
+          sbDragged = true;
+          var rect = sbScatterSvg.getBoundingClientRect();
+          var px = ((ev.clientX - rect.left) / rect.width) * 460;
+          var py = ((ev.clientY - rect.top) / rect.height) * 310;
+          var c = sbCoords();
+          sbPts[sbDragIdx].x = Math.max(0.4, Math.min(9.6, c.ix(px)));
+          sbPts[sbDragIdx].y = Math.max(0.4, Math.min(10.6, c.iy(py)));
+          renderSandbox();
+        });
+        sbScatterSvg.addEventListener("pointerup", function () {
+          sbDragIdx = null;
+        });
+        sbScatterSvg.addEventListener("click", function (ev) {
+          if (sbDragged) { sbDragged = false; return; }
+          if (ev.target.dataset && ev.target.dataset.sbidx !== undefined) return;
+          var rect = sbScatterSvg.getBoundingClientRect();
+          var px = ((ev.clientX - rect.left) / rect.width) * 460;
+          var py = ((ev.clientY - rect.top) / rect.height) * 310;
+          var c = sbCoords();
+          var nx = c.ix(px), ny = c.iy(py);
+          if (nx < 0.2 || nx > 9.8 || ny < 0.2 || ny > 10.8) return;
+          sbPts.push({ x: nx, y: ny });
+          renderSandbox();
+        });
+
+        function loadPreset(key) {
+          sbPresetKey = key;
+          sbPts = PRESETS[key].pts.map(function (p) { return { x: p.x, y: p.y }; });
+          sbPresetBtns.forEach(function (b) {
+            b.classList.toggle("active", !sbQuizMode && b.dataset.preset === key);
+          });
+          sbQuizFeedback.style.display = "none";
+          renderSandbox();
+        }
+
+        sbPresetBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (sbQuizMode) {
+              sbQuizMode = false;
+              var qbtn = document.getElementById("sbQuizBtn");
+              qbtn.classList.remove("amber-active");
+              qbtn.setAttribute("aria-pressed", "false");
+              sbQuizBox.hidden = true;
+            }
+            loadPreset(b.dataset.preset);
+          });
+        });
+        document.getElementById("sbResetBtn").addEventListener("click", function () { loadPreset(sbPresetKey); });
+
+        var quizKeys = ["u", "random", "fan", "invu"];
+        var quizIdx = 0;
+        document.getElementById("sbQuizBtn").addEventListener("click", function () {
+          sbQuizMode = !sbQuizMode;
+          this.classList.toggle("amber-active", sbQuizMode);
+          this.setAttribute("aria-pressed", String(sbQuizMode));
+          sbQuizBox.hidden = !sbQuizMode;
+          if (sbQuizMode) {
+            sbPresetBtns.forEach(function (b) { b.classList.remove("active"); });
+            loadPreset(quizKeys[quizIdx % quizKeys.length]);
+          } else {
+            loadPreset(sbPresetKey);
+          }
+        });
+
+        function answerQuiz(userAppropriate) {
+          var p = PRESETS[sbPresetKey];
+          var correct = userAppropriate === p.appropriate;
+          sbQuizFeedback.style.display = "block";
+          sbQuizFeedback.className = "readout " + (correct ? "pos" : "neg");
+          sbQuizFeedback.textContent = (correct ? "✅ 判断正确！" : "❌ 再看看残差图：") + p.msg;
+        }
+        document.getElementById("sbVoteYes").addEventListener("click", function () { answerQuiz(true); });
+        document.getElementById("sbVoteNo").addEventListener("click", function () { answerQuiz(false); });
+        document.getElementById("sbNextQuiz").addEventListener("click", function () {
+          quizIdx = (quizIdx + 1) % quizKeys.length;
+          loadPreset(quizKeys[quizIdx]);
+        });
+        renderSandbox();
+
+        /* ================================================================
+           MODULE 4: CHECK YOUR UNDERSTANDING — FUEL ECONOMY
+           ================================================================ */
+        var FUEL_PTS = [
+          { x: 20.4, y: 28.71 }, { x: 20.9, y: 33.56 }, { x: 23.2, y: 38.34 },
+          { x: 24.3, y: 37.45 }, { x: 25.4, y: 35.25 }, { x: 27.2, y: 40.11 },
+          { x: 28.6, y: 41.36 }, { x: 28.8, y: 46.07 }, { x: 29.9, y: 45.48 }
+        ];
+        var FUEL_A = 1.151, FUEL_B = 1.469;
+        var cyuActive = null;
+        var cyuScatterSvg = document.getElementById("cyuScatterSvg");
+        var cyuResSvg = document.getElementById("cyuResSvg");
+        var cyuReadout = document.getElementById("cyuReadout");
+
+        function setCyuActive(idx) {
+          cyuActive = idx;
+          if (idx !== null) {
+            var p = FUEL_PTS[idx];
+            var yh = FUEL_A + FUEL_B * p.x;
+            var e = p.y - yh;
+            cyuReadout.className = "readout " + (e >= 0 ? "pos" : "neg");
+            cyuReadout.innerHTML =
+              "<strong>第 " + (idx + 1) + " 辆车</strong>：City = <b>" + p.x.toFixed(1) + " mpg</b>，Highway = <b>" + p.y.toFixed(2) +
+              " mpg</b>，预测高速油耗 <em>ŷ</em> = 1.151 + 1.469(" + p.x.toFixed(1) + ") = <b>" + yh.toFixed(2) +
+              " mpg</b> → 残差 <em>e</em> = <b>" + (e >= 0 ? "+" : "") + e.toFixed(2) + " mpg</b>。";
+          }
+          renderCYU();
+        }
+
+        function renderCYU() {
+          /* Scatterplot */
+          clearNode(cyuScatterSvg);
+          var W = 460, H = 310, pad = { l: 46, r: 16, t: 16, b: 38 };
+          var xMin = 19.5, xMax = 30.8, yMin = 27.5, yMax = 47.2;
+          var sx = function (x) { return pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r); };
+          var sy = function (y) { return H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b); };
+
+          [28, 30, 32, 34, 36, 38, 40, 42, 44, 46].forEach(function (yv) {
+            svgEl("line", { x1: pad.l, y1: sy(yv), x2: W - pad.r, y2: sy(yv), class: "gridline" }, cyuScatterSvg);
+            var t = svgEl("text", { x: pad.l - 6, y: sy(yv) + 4, "text-anchor": "end", class: "ticklabel" }, cyuScatterSvg);
+            t.textContent = yv;
+          });
+          for (var xv = 20; xv <= 30; xv++) {
+            svgEl("line", { x1: sx(xv), y1: pad.t, x2: sx(xv), y2: H - pad.b, class: "gridline" }, cyuScatterSvg);
+            var tx = svgEl("text", { x: sx(xv), y: H - pad.b + 15, "text-anchor": "middle", class: "ticklabel" }, cyuScatterSvg);
+            tx.textContent = xv;
+          }
+          svgEl("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: "none", stroke: "#B5BAC2", "stroke-width": 1.2 }, cyuScatterSvg);
+
+          var axX = svgEl("text", { x: (pad.l + W - pad.r) / 2, y: H - 6, "text-anchor": "middle", class: "axis-title" }, cyuScatterSvg);
+          axX.textContent = "City fuel economy (mpg)";
+          var axY = svgEl("text", { x: 14, y: (pad.t + H - pad.b) / 2, "text-anchor": "middle", transform: "rotate(-90 14 " + ((pad.t + H - pad.b) / 2) + ")", class: "axis-title" }, cyuScatterSvg);
+          axY.textContent = "Highway fuel economy (mpg)";
+
+          svgEl("line", {
+            x1: sx(20), y1: sy(FUEL_A + FUEL_B * 20),
+            x2: sx(30.3), y2: sy(FUEL_A + FUEL_B * 30.3),
+            stroke: "#21242C", "stroke-width": 2
+          }, cyuScatterSvg);
+
+          FUEL_PTS.forEach(function (p, idx) {
+            var yh = FUEL_A + FUEL_B * p.x;
+            var isAct = cyuActive === idx;
+            if (isAct) {
+              svgEl("line", { x1: sx(p.x), y1: sy(yh), x2: sx(p.x), y2: sy(p.y), stroke: "#1865F2", "stroke-width": 2.4, "stroke-dasharray": "4 2" }, cyuScatterSvg);
+              svgEl("circle", { cx: sx(p.x), cy: sy(p.y), r: 9.5, class: "pt-ring" }, cyuScatterSvg);
+            }
+            var dot = svgEl("circle", {
+              cx: sx(p.x), cy: sy(p.y), r: isAct ? 6.2 : 4.8,
+              fill: "#C5221F", stroke: "#fff", "stroke-width": 1.2, class: "pt"
+            }, cyuScatterSvg);
+            dot.addEventListener("mouseenter", function () { setCyuActive(idx); });
+            dot.addEventListener("click", function () { setCyuActive(idx); });
+          });
+
+          /* Residual plot */
+          clearNode(cyuResSvg);
+          var RH = 225, rpad = { l: 46, r: 16, t: 14, b: 36 };
+          var ryMin = -3.8, ryMax = 3.8;
+          var rsy = function (r) { return RH - rpad.b - ((r - ryMin) / (ryMax - ryMin)) * (RH - rpad.t - rpad.b); };
+
+          [-3, -2, -1, 0, 1, 2, 3].forEach(function (rv) {
+            svgEl("line", { x1: rpad.l, y1: rsy(rv), x2: W - rpad.r, y2: rsy(rv), class: rv === 0 ? "zeroline" : "gridline" }, cyuResSvg);
+            var t = svgEl("text", { x: rpad.l - 6, y: rsy(rv) + 4, "text-anchor": "end", class: "ticklabel" }, cyuResSvg);
+            t.textContent = rv;
+          });
+          for (var rxv = 20; rxv <= 30; rxv++) {
+            svgEl("line", { x1: sx(rxv), y1: rpad.t, x2: sx(rxv), y2: RH - rpad.b, class: "gridline" }, cyuResSvg);
+            var rtx = svgEl("text", { x: sx(rxv), y: RH - rpad.b + 15, "text-anchor": "middle", class: "ticklabel" }, cyuResSvg);
+            rtx.textContent = rxv;
+          }
+          svgEl("rect", { x: rpad.l, y: rpad.t, width: W - rpad.l - rpad.r, height: RH - rpad.t - rpad.b, fill: "none", stroke: "#B5BAC2", "stroke-width": 1.2 }, cyuResSvg);
+
+          var raxX = svgEl("text", { x: (rpad.l + W - rpad.r) / 2, y: RH - 5, "text-anchor": "middle", class: "axis-title" }, cyuResSvg);
+          raxX.textContent = "City fuel economy (mpg)";
+          var raxY = svgEl("text", { x: 14, y: (rpad.t + RH - rpad.b) / 2, "text-anchor": "middle", transform: "rotate(-90 14 " + ((rpad.t + RH - rpad.b) / 2) + ")", class: "axis-title" }, cyuResSvg);
+          raxY.textContent = "Residual";
+
+          FUEL_PTS.forEach(function (p, idx) {
+            var e = p.y - (FUEL_A + FUEL_B * p.x);
+            var isAct = cyuActive === idx;
+            svgEl("line", { x1: sx(p.x), y1: rsy(0), x2: sx(p.x), y2: rsy(e), stroke: isAct ? "#1865F2" : "#C5221F", "stroke-width": isAct ? 2.4 : 1.4, "stroke-opacity": 0.6 }, cyuResSvg);
+            if (isAct) svgEl("circle", { cx: sx(p.x), cy: rsy(e), r: 9.5, class: "pt-ring" }, cyuResSvg);
+            var dot = svgEl("circle", {
+              cx: sx(p.x), cy: rsy(e), r: isAct ? 6.2 : 4.8,
+              fill: "#C5221F", stroke: "#fff", "stroke-width": 1.2, class: "pt"
+            }, cyuResSvg);
+            dot.addEventListener("mouseenter", function () { setCyuActive(idx); });
+            dot.addEventListener("click", function () { setCyuActive(idx); });
+          });
+        }
+
+        document.getElementById("cyuHlBtn").addEventListener("click", function () {
+          var on = this.getAttribute("aria-pressed") !== "true";
+          this.setAttribute("aria-pressed", String(on));
+          this.classList.toggle("active", on);
+          document.getElementById("coefA").classList.toggle("hl-coef", on);
+          document.getElementById("coefB").classList.toggle("hl-coef", on);
+        });
+
+        renderCYU();
+      })();
+    </script>
+  </body>
+</html>
