@@ -178,6 +178,20 @@ window.MG_REGULAR_STATS = {
   materials: [
     // Unit 3（当前进度：3.4）
     {
+      id: 'u3-review',
+      unit: 'unit-3',
+      unitNum: 3,
+      date: '3.1–3.4',
+      kind: 'review',
+      titleEn: 'Unit 3 Review',
+      titleZh: 'Unit 3 复习资料',
+      desc: '3.1–3.4 双语知识点：散点图、相关性、回归预测与残差图',
+      uploadedOn: '2026-12-09',
+      files: [
+        { label: '复习资料', href: 'materials/unit-3-review.pdf', version: '20261209', download: 'MG Statistics Unit 3 Review.pdf', isAk: false }
+      ]
+    },
+    {
       id: 'u3-4-classwork',
       unit: 'unit-3',
       unitNum: 3,

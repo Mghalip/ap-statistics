@@ -134,7 +134,7 @@
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
 
-<script src="data.js?v=20261208-l34-2"></script>
+<script src="data.js?v=20261209-u3-review"></script>
 <script>
 (() => {
   const data = window.MG_REGULAR_STATS || { simulators: [], materials: [], syllabus: [] };
@@ -271,14 +271,17 @@
               <h2 id="p-${esc(uk)}-title">${esc(unitTitle)}</h2>
               ${unitSub ? `<span class="unit-sub">${esc(unitSub)}</span>` : ''}
             </div>
-            <span class="unit-count">${unitItems.length} 节</span>
+            <span class="unit-count">${unitItems.length} ${unitItems.some(item => item.kind === 'review') ? '项' : '节'}</span>
           </div>
           <ul class="hw-list">
             ${unitItems.map(item => {
               const isCw = item.kind === 'classwork';
+              const isReview = item.kind === 'review';
               const hwReady = hasUploadedHw(item);
-              const cardKindClass = isCw ? 'hw-classwork' : 'hw-workbook';
-              const badgeHtml = isCw
+              const cardKindClass = isCw || isReview ? 'hw-classwork' : 'hw-workbook';
+              const badgeHtml = isReview
+                ? '<span class="badge badge-classwork">复习资料</span>'
+                : isCw
                 ? '<span class="badge badge-classwork">Classnotes</span>'
                 : '<span class="badge badge-workbook">作业本答案</span>';
               const hwBadge = hwReady
@@ -292,7 +295,7 @@
               const simBadge = linkedSim ? '<span class="badge badge-sim">含模拟器</span>' : '';
               const searchStr = [
                 item.date, item.titleEn, item.titleZh, item.desc, uk,
-                isCw ? '课堂练习 classnotes classwork' : '作业本答案 workbook ak',
+                isReview ? '复习资料 review' : isCw ? '课堂练习 classnotes classwork' : '作业本答案 workbook ak',
                 hwReady ? 'homework 课后作业 作业答案' : ''
               ].join(' ').toLowerCase();
 
