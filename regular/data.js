@@ -217,11 +217,12 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Making Predictions',
       titleZh: '回归直线与预测',
       desc: '课堂笔记与练习 · 含课堂答案（AK）',
-      uploadedOn: '2026-12-07',
+      uploadedOn: '2026-12-11',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-3-3.pdf', version: '20261207-clean', download: 'Classnote 3.3 Making Predictions.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-3-3-ak.pdf', download: 'Classnote 3.3 Making Predictions AK.pdf', isAk: true },
-        { label: 'Homework', href: 'materials/homework-3-3.pdf', download: 'Homework 3.3 Making Predictions.pdf', isHw: true, isAk: false }
+        { label: 'Homework', href: 'materials/homework-3-3.pdf', download: 'Homework 3.3 Making Predictions.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-3-3-ak.pdf', version: '7250e5a6c7a6', download: 'Homework 3.3 Making Predictions AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
