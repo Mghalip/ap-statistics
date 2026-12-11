@@ -200,12 +200,13 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Residual Plots',
       titleZh: '残差与残差图分析',
       desc: '课堂笔记与练习 · 含课堂答案（AK）与配套模拟器',
-      uploadedOn: '2026-12-08',
+      uploadedOn: '2026-12-11',
       simulatorId: 'lsrl-residual-plots',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-3-4.pdf', version: '20261208-clean', download: 'Classnote 3.4 Residual Plots.pdf', isAk: false },
         { label: '课堂答案', href: 'materials/classnote-3-4-ak.pdf', version: '20261208', download: 'Classnote 3.4 Residual Plots AK.pdf', isAk: true },
-        { label: 'Homework', href: 'materials/homework-3-4.pdf', version: '20261208', download: 'Homework 3.4 Residual Plots.pdf', isHw: true, isAk: false }
+        { label: 'Homework', href: 'materials/homework-3-4.pdf', version: '20261208', download: 'Homework 3.4 Residual Plots.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-3-4-ak.pdf', version: '03ecfffcdacd', download: 'Homework 3.4 Residual Plots AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
