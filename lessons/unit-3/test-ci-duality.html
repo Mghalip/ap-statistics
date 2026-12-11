@@ -2,255 +2,200 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>双侧检验与置信区间 · Unit 3 · MG AP Statistics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>假设检验与置信区间的几何等价性 · 两样本比例差 · MG AP Statistics</title>
 <style>
-  :root {
-    color-scheme: light;
-    --ink: #112840;
-    --muted: #455d71;
-    --rule: #d6e1e8;
-    --blue: #1258b1;
-    --teal: #087566;
-    --rust: #94421e;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #f3f7f9; color: var(--ink); font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
-  a { color: var(--blue); text-underline-offset: .22em; }
-  :focus-visible { outline: 3px solid #1665c8; outline-offset: 3px; }
-  header { background: white; border-bottom: 1px solid var(--rule); }
-  nav, main { max-width: 1160px; margin: auto; padding-inline: clamp(14px, 3.5vw, 44px); }
-  nav { display: flex; justify-content: space-between; align-items: center; min-height: 60px; gap: 12px; font-size: .88rem; }
-  .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 720; text-decoration: none; color: var(--ink); }
-  .logo { border-radius: 7px; background: var(--blue); color: white; padding: 4px 7px; font-weight: 800; }
-  main { padding-block: clamp(22px, 3.2vw, 42px); }
-  .context { color: var(--blue); font-size: .85rem; font-weight: 700; letter-spacing: .035em; margin: 0; }
-  h1 { margin: 4px 0; font-size: clamp(1.75rem, 3.6vw, 2.8rem); line-height: 1.28; }
-  .intro { margin: 8px 0 22px; color: var(--muted); }
-  .lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 30%); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: white; box-shadow: 0 6px 24px #142c4009; }
-  .plot { padding: clamp(12px, 2vw, 25px); min-width: 0; }
-  .plot-head, .control-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  h2 { margin: 0; font-size: 1.13rem; }
-  .scale { font-size: .85rem; color: var(--muted); }
-  svg { display: block; width: 100%; height: 306px; margin: 8px 0; font-family: inherit; }
-  svg text { fill: var(--muted); font-size: 13px; }
-  svg .row-title { font-weight: 720; fill: var(--ink); font-size: 15px; }
-  svg .tail { fill: var(--rust); font-weight: 650; }
-  svg .observation { fill: var(--blue); font-weight: 650; }
-  svg .axis-zero { font-weight: 750; fill: var(--ink); }
-  .decision { background: #e8f4f1; border-left: 4px solid var(--teal); border-radius: 7px; padding: 10px 14px; }
-  .decision[data-reject="true"] { background: #fff0e7; border-color: var(--rust); }
-  .decision strong, .decision span { display: block; }
-  .decision strong { font-size: 1.1rem; }
-  .decision span { color: var(--muted); font-size: .9rem; }
-  .controls { min-width: 0; background: #f8fafc; border-left: 1px solid var(--rule); padding: clamp(16px, 2vw, 26px); }
-  button, input { font: inherit; }
-  button, label.choice { cursor: pointer; }
-  button { border: 1px solid #b5c4d1; color: var(--ink); background: white; border-radius: 6px; padding: 5px 10px; min-height: 36px; }
-  button:hover, .choice:hover span { background: #e8f1fb; }
-  #reset { color: var(--blue); }
-  .control-head { align-items: center; margin-bottom: 16px; }
-  .estimate-label, legend { font-size: .93rem; font-weight: 650; }
-  #estimate-value { color: var(--blue); font-size: 1.75rem; font-weight: 700; }
-  .values, .scale, .decision, svg { font-variant-numeric: tabular-nums; }
-  input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--blue); cursor: pointer; display: block; }
-  .range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; }
-  fieldset { border: 0; padding: 0; margin: 20px 0 12px; }
-  legend { padding: 0; margin: 0 0 8px; }
-  .choices { display: flex; gap: 5px; }
-  .choice { flex: 1; position: relative; text-align: center; }
-  .choice input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .choice span { display: block; background: white; border: 1px solid #b5c4d1; border-radius: 6px; padding: 6px 0; }
-  .choice input:checked + span { color: white; background: var(--blue); border-color: var(--blue); font-weight: 700; }
-  .choice input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .jump { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .85rem; }
-  .jump span { color: var(--muted); }
-  dl { margin: 16px 0 0; border-top: 1px solid var(--rule); padding-top: 10px; font-size: .9rem; }
-  dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; }
-  dt { color: var(--muted); }
-  dd { margin: 0; font-weight: 650; }
-  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin-top: 22px; }
-  .notes h2 { font-size: 1rem; }
-  .notes p { margin: 5px 0; color: var(--muted); font-size: .92rem; }
-  @media (max-width: 760px) {
-    .lab, .notes { grid-template-columns: 1fr; }
-    .controls { border-left: 0; border-top: 1px solid var(--rule); }
-    .intro { margin-bottom: 14px; }
-  }
+:root { color-scheme: light; --paper:#faf9f8; --panel:#f3f1f0; --ink:#171717; --muted:#545453; --blue:#2569ed; --red:#bc2928; --green:#106552; }
+* { box-sizing:border-box; }
+body { margin:0; padding:clamp(8px,2.2vw,32px); background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+main { max-width:1040px; margin:auto; background:white; padding:clamp(15px,3.3vw,42px); border-radius:clamp(18px,4vw,46px); }
+h1 { margin:0; font-size:clamp(1.5rem,3.2vw,2.45rem); font-weight:630; line-height:1.28; }
+.intro { margin:.4em 0 1em; font-size:clamp(1rem,1.7vw,1.3rem); color:var(--muted); }
+.var { white-space:nowrap; }
+.panel { background:var(--panel); border-radius:clamp(14px,2.8vw,28px); }
+.metrics { display:grid; grid-template-columns:1fr 1fr 1.4fr 1.3fr; gap:12px; padding:clamp(14px,2.4vw,27px); margin:0; }
+dt { color:var(--muted); font-size:clamp(.83rem,1.5vw,1.1rem); }
+dd { margin:0; font-size:clamp(1.28rem,2.4vw,2.1rem); line-height:1.5; font-variant-numeric:tabular-nums; }
+#interval { white-space:nowrap; font-size:clamp(1.06rem,1.95vw,1.7rem); }
+#decision { display:inline-block; padding:.15em .8em; border-radius:999px; font-weight:680; font-size:clamp(.92rem,1.5vw,1.2rem); color:var(--green); background:#dbeee7; vertical-align:middle; }
+#decision[data-reject=true] { color:var(--red); background:#ffdee6; }
+figure { margin:clamp(12px,2vw,22px) 0; padding:clamp(10px,2.3vw,25px); }
+.plot-head,.control-label, .alpha-row, .extras { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px 12px; }
+.plot-head { color:var(--muted); font-weight:600; font-size:clamp(.84rem,1.5vw,1.1rem); }
+#tail-label { color:var(--red); }
+svg { display:block; width:100%; height:clamp(225px,30vw,345px); font:14px system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+.controls { padding:clamp(14px,2.4vw,27px); }
+.control-label { font-size:clamp(1rem,1.8vw,1.28rem); }
+#estimate-value { font:600 1.15em ui-monospace,monospace; }
+input[type=range] { display:block; width:100%; height:42px; margin:10px 0 16px; appearance:none; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track { height:5px; border-radius:4px; background:linear-gradient(to right, #161616 var(--progress), #d7d7d7 var(--progress)); }
+input[type=range]::-moz-range-track { height:5px; border-radius:4px; background:#d7d7d7; }
+input[type=range]::-moz-range-progress { height:5px; background:#161616; }
+input[type=range]::-webkit-slider-thumb { appearance:none; height:24px; width:12px; margin-top:-9px; background:#141414; border:2px solid var(--panel); border-radius:6px; }
+input[type=range]::-moz-range-thumb { height:22px; width:8px; background:#141414; border:2px solid var(--panel); border-radius:6px; }
+fieldset { border:0; padding:0; margin:0; min-width:0; }
+.choices { flex:1; max-width:560px; display:flex; gap:4px; }
+.choice { position:relative; flex:1; font-weight:600; text-align:center; font-size:clamp(.86rem,1.5vw,1.06rem); }
+.choice input { opacity:0; position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.choice span { display:block; padding:9px 5px; border:1.5px solid transparent; border-radius:999px; color:var(--muted); white-space:nowrap; }
+.choice input:checked+span { background:white; border-color:var(--blue); color:var(--ink); box-shadow:0 3px 10px #18335b0d; }
+:focus-visible,.choice input:focus-visible+span { outline:3px solid var(--blue); outline-offset:2px; }
+.extras { margin-top:12px; justify-content:flex-start; font-size:.84rem; color:var(--muted); }
+button { font:inherit; border:1px solid #bbb8b6; background:white; color:var(--ink); border-radius:7px; min-height:32px; padding:3px 10px; cursor:pointer; }
+#reset { margin-left:auto; }
+.notes { font-size:.9rem; color:var(--muted); margin-top:1.3em; }
+.notes p { margin:.45em 0; }
+a { color:#1752a0; text-underline-offset:.18em; }
+footer { border-top:1px solid #e4e1df; padding-top:.6em; margin-top:1em; font-size:.9rem; }
+.sr { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(max-width:700px) {
+  .metrics { grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:8px 9px; }
+  #interval { white-space:normal; }
+  .alpha-row { flex-direction:column; align-items:stretch; }
+  .choices { max-width:none; }
+}
 </style>
 </head>
 <body>
-<header><nav aria-label="课件导航">
-  <a class="brand" href="../../index.html"><span class="logo">MG</span> AP Statistics</a>
-  <a href="../../index.html#unit-3">返回 Unit 3</a>
-</nav></header>
 <main>
-  <p class="context" lang="en">Unit 3 · Lessons 4–5</p>
-  <h1>双侧检验与置信区间</h1>
-  <p class="intro">移动样本比例差，看观测点越过临界线的那一刻，置信区间是否还包含 0。</p>
-  <section class="lab" aria-label="共用标准误的互动演示">
-    <div class="plot">
-      <div class="plot-head"><h2>两组比例之差</h2><span class="scale">固定 SE = 2 个百分点</span></div>
-      <svg id="chart" role="img" aria-labelledby="chart-title chart-desc">
-        <title id="chart-title">双侧检验的拒绝域与比例差的闭置信区间</title>
-        <desc id="chart-desc"></desc>
-        <g id="drawing" aria-hidden="true"></g>
-      </svg>
-      <div class="decision" id="decision" role="status" aria-atomic="true"><strong id="verdict"></strong><span id="interval"></span></div>
-    </div>
-    <div class="controls">
-      <div class="control-head"><h2>调整参数</h2><button id="reset" type="button">重置</button></div>
-      <label class="estimate-label" for="estimate">观测比例差 d̂ = p̂₁ − p̂₂</label>
-      <div class="values"><output id="estimate-value" for="estimate"></output> 个百分点</div>
-      <input type="range" id="estimate" min="0" step="1" aria-describedby="range-hint">
-      <div class="range-ends" id="range-hint"><span>−6</span><span>拖动或用方向键</span><span>+6</span></div>
-      <fieldset><legend>显著性水平 α</legend><div class="choices">
-        <label class="choice"><input type="radio" name="alpha" value="0.01"><span>0.01</span></label>
-        <label class="choice"><input type="radio" name="alpha" value="0.05" checked><span>0.05</span></label>
-        <label class="choice"><input type="radio" name="alpha" value="0.10"><span>0.10</span></label>
-      </div></fieldset>
-      <div class="jump"><span>移到临界点</span><button id="neg" type="button" aria-label="移到负临界点">−ME</button><button id="pos" type="button" aria-label="移到正临界点">+ME</button></div>
-      <dl class="values">
-        <div><dt>双侧 p 值</dt><dd id="p-value"></dd></div>
-        <div><dt>临界值 z*</dt><dd id="critical"></dd></div>
-        <div><dt>误差范围 ME</dt><dd id="margin"></dd></div>
-      </dl>
-    </div>
-  </section>
-  <noscript><p>请启用 JavaScript 使用互动图。</p></noscript>
-  <div class="notes">
-    <section><h2>怎样读这两行图？</h2>
-      <p>上图假设 H₀：p₁ − p₂ = 0，两端阴影各占 α/2。下图以观测差 d̂ 为中心，向两侧各延伸 ME = z* × SE。只改 α 会改变临界线和区间宽度，双侧 p 值保持不变。</p>
-      <p>本图采用闭区间。仅当 |d̂| &gt; ME 时拒绝 H₀；恰好相等时，0 是区间端点，p = α，仍不拒绝 H₀。</p>
-    </section>
-    <section><h2>与 AP 两比例推断的区别</h2>
-      <p>这里给检验和区间指定了同一个标准误，用来展示两种判断为何同步。实际 AP 两比例 z 检验在 H₀ 下合并估计比例，Wald 置信区间用两组各自的样本比例估计标准误。两者的标准误可能不同，临界点附近的判断也可能不同。</p>
-      <a href="https://online.stat.psu.edu/stat200/Lesson09">参考：Penn State STAT 200，第 9 课 §9.1</a>
-    </section>
-  </div>
+<h1>假设检验与置信区间的几何等价性</h1>
+<p class="intro">比较两个独立样本的比例。固定 <span class="var">SE = 0.05</span>，在 <span class="var">H₀：p₁ − p₂ = 0</span> 下，观察样本比例差 <span class="var">d̂ = p̂₁ − p̂₂</span> 何时进入拒绝域，以及置信区间何时越过零线。</p>
+<dl class="metrics panel">
+  <div><dt>检验统计量 z</dt><dd id="z-value"></dd></div>
+  <div><dt>双侧 p 值</dt><dd id="p-value"></dd></div>
+  <div><dt id="ci-level"></dt><dd id="interval"></dd></div>
+  <div><dt>检验结论</dt><dd><span id="decision" role="status"></span></dd></div>
+</dl>
+<figure class="panel">
+  <div class="plot-head"><span>零假设分布 H₀：p₁ − p₂ = 0</span><span id="tail-label"></span></div>
+  <svg id="chart" role="img" aria-labelledby="chart-title chart-desc">
+    <title id="chart-title">双侧检验与两总体比例差的置信区间</title><desc id="chart-desc"></desc>
+    <g id="drawing" aria-hidden="true"></g>
+  </svg>
+</figure>
+<section class="panel controls" aria-label="互动参数">
+  <div class="control-label"><label for="estimate">样本比例差 d̂ = p̂₁ − p̂₂</label><output id="estimate-value" for="estimate"></output></div>
+  <input type="range" id="estimate" min="0" step="1" aria-describedby="hint">
+  <span class="sr" id="hint">拖动或用方向键调整观测比例差。</span>
+  <fieldset><legend class="sr">显著性水平 α 与置信水平</legend>
+    <div class="alpha-row"><span aria-hidden="true">显著性水平 α / 置信水平</span><div class="choices">
+      <label class="choice"><input type="radio" name="alpha" value="0.10"><span>0.10 / 90%</span></label>
+      <label class="choice"><input type="radio" name="alpha" value="0.05" checked><span>0.05 / 95%</span></label>
+      <label class="choice"><input type="radio" name="alpha" value="0.01"><span>0.01 / 99%</span></label>
+    </div></div>
+  </fieldset>
+  <div class="extras"><span>移到临界点</span><button id="neg" aria-label="移到负临界点">−ME</button><button id="pos" aria-label="移到正临界点">+ME</button><button id="reset">重置</button></div>
+</section>
+<noscript>请启用 JavaScript 使用互动图。</noscript>
+<div class="notes">
+  <p><strong>读图：</strong>上方圆点是观测差，下方圆点是区间中心。区间为 d̂ ± ME，其中 ME = z* × SE。固定观测差，只改 α，双侧 p 值保持不变。</p>
+  <p><strong>边界：</strong>本图采用闭区间，只有 |d̂| &gt; ME 才拒绝 H₀。恰好相等时，p = α，区间端点为 0，仍不拒绝 H₀。</p>
+  <p><strong>AP 两比例推断：</strong>本演示固定使用同一标准误。实际两比例 z 检验在 H₀ 下合并估计比例，Wald 置信区间则用两组各自的样本比例估计标准误。因此临界点附近的判断可能不同。<a href="https://online.stat.psu.edu/stat200/Lesson09">Penn State STAT 200，第 9 课 §9.1</a></p>
+</div>
+<footer><a href="../../index.html#unit-3">← 返回 AP Statistics · Unit 3</a></footer>
 </main>
 <script>
 'use strict';
-const byId = id => document.getElementById(id);
-const slider = byId('estimate');
-const chart = byId('chart');
-const se = 2; // All differences are expressed in percentage points.
-const cutoffs = {'0.01': 2.5758293035489004, '0.05': 1.959963984540054, '0.10': 1.6448536269514722};
-const defaultDifference = 3.6;
-const alphaInputs = [...document.querySelectorAll('input[name="alpha"]')];
-// Include the exact cutoffs as slider stops, independent of the selected alpha.
-const differences = Array.from({length: 121}, (_, i) => (i - 60) / 10);
-for (const z of Object.values(cutoffs)) differences.push(-z * se, z * se);
-differences.sort((a, b) => a - b);
-slider.max = differences.length - 1;
-slider.value = differences.indexOf(defaultDifference);
-
-function format(value, digits = 2) {
-  return value.toFixed(digits).replace(/^-0(?=\.0+$)/, '0').replace('-', '−');
+const $ = id => document.getElementById(id);
+const slider = $('estimate');
+const svg = $('chart');
+const se = 0.05;
+const defaultDifference = -0.105;
+const critical = {'0.10':1.6448536269514722,'0.05':1.959963984540054,'0.01':2.5758293035489004};
+const radios = [...document.querySelectorAll('input[name="alpha"]')];
+// Add the exact thresholds to the regular grid so equality is reachable by keyboard.
+const stops = Array.from({length:401}, (_, i) => (i - 200) / 1000);
+for (const z of Object.values(critical)) stops.push(-z * se, z * se);
+stops.sort((a,b) => a-b);
+slider.max = stops.length - 1;
+slider.value = stops.indexOf(defaultDifference);
+const alpha = () => radios.find(r => r.checked).value;
+const format = (n, digits) => n.toFixed(digits).replace('-', '−');
+function endpoint(n) {
+  // Keep the sign visible when a rounded endpoint would look exactly zero.
+  return n !== 0 && Math.abs(n) < 0.0005 ? n.toPrecision(2).replace('-', '−') : format(n,3);
 }
-function signed(value, digits = 2) {
-  return (value > 0 ? '+' : '') + format(value, digits);
+function twoTails(z) {
+  // Simpson integration of the normal density over [0, |z|].
+  const panels = 192, step = Math.abs(z)/panels;
+  const f = t => Math.exp(-t*t/2) / Math.sqrt(2*Math.PI);
+  let sum = f(0) + f(Math.abs(z));
+  for (let i=1; i<panels; i++) sum += (i%2 ? 4 : 2)*f(i*step);
+  return 1 - 2*step*sum/3;
 }
-function twoSidedP(z) {
-  // Integrate the standard normal density from 0 to |z| by Simpson's rule.
-  // The slider covers |z| <= 3. With 96 panels the error is below 1e-8.
-  const n = 96;
-  const step = Math.abs(z) / n;
-  const density = t => Math.exp(-0.5 * t * t) / Math.sqrt(2 * Math.PI);
-  let sum = density(0) + density(Math.abs(z));
-  for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * density(i * step);
-  return 1 - 2 * step * sum / 3;
-}
-
-function draw(d, me, alpha, confidence) {
-  const w = Math.round(chart.getBoundingClientRect().width);
-  if (!w) return;
-  chart.setAttribute('viewBox', `0 0 ${w} 306`);
-  const x = v => 18 + (v + 12) / 24 * (w - 36);
-  const base = 149, ci = 231, axis = 264;
-  const curveY = v => base - 88 * Math.exp(-0.5 * (v / se) ** 2);
-  const curve = (a, b) => Array.from({length: 121}, (_, i) => {
-    const v = a + (b - a) * i / 120;
-    return `${x(v)},${curveY(v)}`;
+function draw(d, me, level, rejects, atBoundary) {
+  const w = svg.clientWidth, h = svg.clientHeight;
+  if (!w || !h) return;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  // Keep the domain fixed as either control changes, including the widest interval.
+  const limit = 0.335, pad = w<400 ? 6 : 16;
+  const x = v => pad + (v + limit)/(2*limit)*(w-2*pad);
+  const base = Math.round(h*.65), ci = Math.round(h*.86);
+  const y = v => base - (base-17)*Math.exp(-0.5*(v/se)**2);
+  const curve = (lo,hi) => Array.from({length:181}, (_,i) => {
+    const v = lo+(hi-lo)*i/180;
+    return `${x(v)},${y(v)}`;
   }).join(' L');
-  const line = (x1, y1, x2, y2, style) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${style}/>`;
-  const label = (cx, y, value, cls = '', anchor = 'middle') =>
-    `<text x="${cx}" y="${y}" class="${cls}" text-anchor="${anchor}">${value}</text>`;
-  const ticks = w < 430 ? [-12,-8,-4,0,4,8,12] : Array.from({length: 13}, (_, i) => (i - 6) * 2);
+  const line = (x1,y1,x2,y2,style) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${style}/>`;
+  const dot = (cx,cy,color) => `<circle cx="${cx}" cy="${cy}" r="6.5" fill="${color}" stroke="white" stroke-width="2.5"/>`;
   const layers = [];
-  for (const t of ticks) {
-    layers.push(line(x(t), 47, x(t), axis, 'stroke="#e7edf1"'));
-    layers.push(line(x(t), axis, x(t), axis + 4, 'stroke="#7a8f9e"'));
-    layers.push(label(x(t), axis + 20, format(t, 0), t === 0 ? 'axis-zero' : ''));
+  for (const [lo,hi] of [[-limit,-me],[me,limit]]) {
+    layers.push(`<path d="M${x(lo)},${base} L${curve(lo,hi)} L${x(hi)},${base} Z" fill="#ffc6d0"/>`);
   }
-  layers.push(label(0, 20, 'H₀ 下的正态分布', 'row-title', 'start'));
-  layers.push(label(w, 20, '● 观测差', 'observation', 'end'));
-  layers.push(`<path d="M${x(-12)},${base} L${curve(-12, 12)} L${x(12)},${base} Z" fill="#e5effb"/>`);
-  for (const sign of [-1, 1]) {
-    const a = sign < 0 ? -12 : me, b = sign < 0 ? -me : 12;
-    layers.push(`<path d="M${x(a)},${base} L${curve(a,b)} L${x(b)},${base} Z" fill="#e79d76"/>`);
-    // Underline each rejection region so that even the 0.5% tails are visible.
-    layers.push(line(x(a), base + 2, x(b), base + 2, 'stroke="#c16b42" stroke-width="3"'));
-    const cutoff = x(sign * me);
-    layers.push(line(cutoff, 103, cutoff, base + 8, 'stroke="#94421e" stroke-width="1.7" stroke-dasharray="4 3"'));
-    const tailX = x(sign * 8.1);
-    layers.push(line(tailX, 92, x(sign * (me + 0.6)), base - 3, 'stroke="#94421e"'));
-    layers.push(label(tailX, 67, '拒绝域', 'tail'));
-    layers.push(label(tailX, 85, `α/2 = ${Number(alpha)/2}`, 'tail'));
-    layers.push(label(cutoff, base + 24, signed(sign * me), 'tail'));
+  layers.push(line(pad,base,w-pad,base,'stroke="#ccc9c9" stroke-width="1.4"'));
+  for (let i=-6;i<=6;i++) {
+    const tx=x(i/20);
+    layers.push(line(tx,base-3,tx,base+4,'stroke="#cbc8c8"'));
+    if (i%2===0 && Math.abs(i)<=4)
+      layers.push(`<text x="${tx}" y="${base+20}" text-anchor="middle" fill="#555">${i===0?'0':format(i/20,2)}</text>`);
   }
-  layers.push(`<path d="M${curve(-12,12)}" stroke="#41678e" stroke-width="2.4" fill="none"/>`);
-  layers.push(line(x(-12), base, x(12), base, 'stroke="#60778b"'));
-  layers.push(line(x(-12), axis, x(12), axis, 'stroke="#60778b"'));
-  layers.push(line(x(0), 47, x(0), axis + 3, 'stroke="#17324e" stroke-width="2.5"'));
-  layers.push(label(x(0), 40, '零差值', 'axis-zero'));
-  layers.push(line(x(d), base, x(d), ci, 'stroke="#145fbc" stroke-dasharray="3 4"'));
-  layers.push(`<circle cx="${x(d)}" cy="${base}" r="6.7" fill="#145fbc" stroke="#fff" stroke-width="2"/>`);
-  layers.push(label(0, 203, `${confidence}% 置信区间`, 'row-title', 'start'));
-  layers.push(line(x(d-me), ci, x(d+me), ci, 'stroke="#087566" stroke-width="6"'));
-  for (const edge of [d-me, d+me]) layers.push(line(x(edge), ci-9, x(edge), ci+9, 'stroke="#087566" stroke-width="3"'));
-  layers.push(`<circle cx="${x(d)}" cy="${ci}" r="6.7" fill="#145fbc" stroke="#fff" stroke-width="2"/>`);
-  layers.push(label(w/2, 304, '比例差（百分点）'));
-  byId('drawing').innerHTML = layers.join('');
+  layers.push(line(x(0),2,x(0),ci+12,'stroke="#4e5052" stroke-width="1.8" stroke-dasharray="6 5"'));
+  layers.push(`<path d="M${curve(-limit,limit)}" fill="none" stroke="#2773ff" stroke-width="3"/>`);
+  for (const v of [-me,me]) layers.push(line(x(v),y(v),x(v),base,'stroke="#da3535" stroke-width="2" stroke-dasharray="4 3"'));
+  const color = rejects ? '#c92e2d' : '#116d58';
+  layers.push(line(x(d),base,x(d),ci,`stroke="${color}" stroke-width="1.5" stroke-dasharray="3 4"`));
+  layers.push(line(x(d-me),ci,x(d+me),ci,`stroke="${color}" stroke-width="4.5"`));
+  for (const edge of [d-me,d+me]) layers.push(line(x(edge),ci-7,x(edge),ci+7,`stroke="${color}" stroke-width="3" stroke-linecap="round"`));
+  layers.push(dot(x(d),base,color),dot(x(d),ci,color));
+  const caption = `${level}% 置信区间（${atBoundary?'0 为端点':rejects?'不含 0':'包含 0'}）`;
+  // Keep the caption inside the plot even at the slider's extremes.
+  const captionX = Math.max(90,Math.min(w-90,x(d)));
+  layers.push(`<text x="${captionX}" y="${ci+23}" text-anchor="middle" font-weight="650" fill="${color}">${caption}</text>`);
+  $('drawing').innerHTML = layers.join('');
 }
-
-function update() {
-  const alpha = alphaInputs.find(input => input.checked).value;
-  const zStar = cutoffs[alpha];
-  const me = zStar * se;
-  const d = differences[Number(slider.value)];
-  const confidence = Math.round(100 * (1 - Number(alpha)));
-  const rejects = Math.abs(d) > me;
-  const boundary = Math.abs(d) === me;
-  const verdict = rejects ? '拒绝 H₀ · 区间不含 0' : '不拒绝 H₀ · 区间包含 0';
-  const bounds = `[${format(d - me, 3)}, ${format(d + me, 3)}]`;
-  byId('estimate-value').value = signed(d, 3);
-  slider.setAttribute('aria-valuetext', `${signed(d, 3)} 个百分点`);
-  byId('critical').textContent = format(zStar, 4);
-  byId('margin').textContent = format(me, 3) + ' 个百分点';
-  byId('p-value').textContent = format(twoSidedP(d / se), 4);
-  byId('verdict').textContent = verdict;
-  byId('interval').textContent = `${confidence}% CI = ${bounds} 个百分点${boundary ? '（0 恰为端点）' : ''}`;
-  byId('decision').dataset.reject = String(rejects);
-  byId('chart-desc').textContent = `上图蓝点为观测差 ${signed(d, 3)} 个百分点，阴影表示 ±${format(me, 3)} 以外的拒绝域，每尾概率 ${Number(alpha)/2}。下图蓝点为区间中心，${confidence}% 置信区间为 ${bounds}。两行共用横轴和零线。${verdict}。`;
-  draw(d, me, alpha, confidence);
+function render() {
+  const a = alpha(), d = stops[Number(slider.value)], me = critical[a]*se;
+  const level = Math.round((1-Number(a))*100);
+  const rejects = Math.abs(d)>me, atBoundary = Math.abs(d)===me;
+  const bounds = `[${endpoint(d-me)}, ${endpoint(d+me)}]`;
+  $('z-value').textContent = format(d/se,2);
+  $('p-value').textContent = format(twoTails(d/se),4);
+  $('ci-level').textContent = level+'% 置信区间';
+  $('interval').textContent = bounds;
+  $('decision').dataset.reject = String(rejects);
+  $('decision').innerHTML = rejects?'拒绝 H₀<span class="var">（统计显著）</span>':'不拒绝 H₀';
+  $('tail-label').textContent = `拒绝域（每尾 α/2 = ${Number(a)/2}）`;
+  $('estimate-value').value = format(d,3);
+  slider.setAttribute('aria-valuetext',format(d,3)+(atBoundary?'，恰为临界点':''));
+  slider.style.setProperty('--progress',100*Number(slider.value)/Number(slider.max)+'%');
+  $('chart-desc').textContent = `共同横轴为比例差。正态分布以 0 为中心，每尾面积为 ${Number(a)/2}。观测差 ${format(d,3)}，区间 ${bounds}，${atBoundary?'0 为端点':rejects?'不含 0':'包含 0'}。`;
+  draw(d,me,level,rejects,atBoundary);
 }
-slider.addEventListener('input', update);
-alphaInputs.forEach(input => input.addEventListener('change', update));
-for (const [id, sign] of [['neg', -1], ['pos', 1]]) {
-  byId(id).addEventListener('click', () => {
-    const alpha = alphaInputs.find(input => input.checked).value;
-    slider.value = differences.indexOf(sign * cutoffs[alpha] * se);
-    update();
+slider.addEventListener('input',render);
+radios.forEach(r => r.addEventListener('change',render));
+for (const [id,sign] of [['neg',-1],['pos',1]]) {
+  $(id).addEventListener('click',() => {
+    slider.value = stops.indexOf(sign*critical[alpha()]*se);
+    render();
   });
 }
-byId('reset').addEventListener('click', () => {
-  alphaInputs.find(input => input.defaultChecked).checked = true;
-  slider.value = differences.indexOf(defaultDifference);
-  update();
+$('reset').addEventListener('click',() => {
+  radios.find(r => r.defaultChecked).checked = true;
+  slider.value = stops.indexOf(defaultDifference);
+  render();
 });
-new ResizeObserver(update).observe(chart);
-update();
+new ResizeObserver(render).observe(svg);
+render();
 </script>
 </body>
 </html>
