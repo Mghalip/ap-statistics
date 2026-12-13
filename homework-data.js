@@ -42,10 +42,6 @@ window.MG_AP_HOMEWORK = {
       updatedLabel: "新作业 · 12/13",
       files: [
         { label: "作业", href: "materials/homework/1211-u3-significance-test-errors.pdf", download: "1211 U3 Significance Test + Errors.pdf" }
-      ],
-      lessons: [
-        { label: "L5", title: "显著性检验基础", href: "lessons/unit-3/lesson-5.html" },
-        { label: "L6", title: "单总体比例检验与检验功效", href: "lessons/unit-3/lesson-6.html" }
       ]
     },
     {

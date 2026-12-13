@@ -85,7 +85,7 @@
   </div>
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
-<script src="homework-data.js?v=20261213-1211"></script>
+<script src="homework-data.js?v=20261213-1211-paper"></script>
 <script>
 (() => {
   const data = window.MG_AP_HOMEWORK || { units: [], items: [] };
@@ -174,13 +174,6 @@
         return `<div class="hw-file-group${akClass}"><span class="hw-file-label">${esc(f.label)}</span><a class="btn-act btn-preview" href="${esc(href)}" target="_blank" rel="noopener" aria-label="预览 ${esc(ariaTitle)}（新窗口）">预览</a><a class="btn-act btn-download" href="${esc(href)}"${dlAttr} aria-label="下载 ${esc(ariaTitle)}">下载 <span aria-hidden="true">↓</span></a></div>`;
       }).join('');
 
-      const lessonLinks = (item.lessons || []).map(l =>
-        `<a class="btn-act btn-preview" href="${esc(l.href)}" target="_blank" rel="noopener" title="${esc(l.title)}" aria-label="课件 ${esc(l.label)} ${esc(l.title)}（新窗口）">${esc(l.label)} ↗</a>`
-      ).join('');
-      const lessonsHtml = lessonLinks
-        ? `<div class="hw-file-group"><span class="hw-file-label">配套课件</span>${lessonLinks}</div>`
-        : '';
-
       let simHtml = '';
       if (item.sim) {
         const s = item.sim;
@@ -207,7 +200,7 @@
             </div>
           </div>
           <div class="hw-actions">
-            ${filesHtml}${lessonsHtml}${simHtml}
+            ${filesHtml}${simHtml}
           </div>
         </li>`;
     }).join('');
