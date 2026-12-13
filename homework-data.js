@@ -12,7 +12,7 @@
  *   titleEn:      英文标题
  *   titleZh:      中文标题
  *   desc:         副标题/说明
- *   updated:      （可选）true 时显示橙色高亮卡片与「近期更新」筛选
+ *   updated:      仅最新一批设为 true。发布时清除旧批次的 updated 和 updatedLabel。
  *   updatedLabel: （可选）高亮徽章文案，如 "新作业 · 11/29" 或 "答案更新 · 12/01"
  *   files:        文件数组，每项 { label, href, download, isAk? }
  *                 - 作业/练习/试卷不写 isAk（或 isAk: false）
@@ -51,8 +51,6 @@ window.MG_AP_HOMEWORK = {
       titleEn: "Quiz 3",
       titleZh: "第三次小测",
       desc: "选择题与自由回答题",
-      updated: true,
-      updatedLabel: "新小测 · 12/04",
       files: [
         { label: "MCQ 试卷", href: "materials/homework/1204-quiz3-mcq.pdf", download: "AP_Stat_Quiz3_MC_Booklet_2026-12-04.pdf" },
         { label: "MCQ 答案", href: "materials/homework/1204-quiz3-mcq-key.pdf", download: "AP_Stat_Quiz3_MC_Answer_Key_2026-12-04.pdf", isAk: true },
@@ -67,8 +65,6 @@ window.MG_AP_HOMEWORK = {
       titleEn: "Significance Test for a Population Proportion",
       titleZh: "总体比例的显著性检验",
       desc: "单总体比例的假设检验",
-      updated: true,
-      updatedLabel: "新作业 · 12/02",
       files: [
         { label: "作业", href: "materials/homework/1202-u3-significance-test-for-population-proportion.pdf", download: "1202 U3 significance test for population proportion.pdf" },
         { label: "答案（AK）", href: "materials/homework/1202-u3-significance-test-for-population-proportion-ak.pdf", download: "1202 U3 significance test for population proportion_AK.pdf", isAk: true }
