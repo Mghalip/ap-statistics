@@ -134,7 +134,7 @@
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
 
-<script src="data.js?v=20261211-homework-3-4-ak"></script>
+<script src="data.js?v=20261215-regular51"></script>
 <script>
 (() => {
   const data = window.MG_REGULAR_STATS || { simulators: [], materials: [], syllabus: [] };
@@ -279,7 +279,7 @@
               const isReview = item.kind === 'review';
               const hwReady = hasUploadedHw(item);
               const cardKindClass = isCw || isReview ? 'hw-classwork' : 'hw-workbook';
-              const badgeHtml = isReview
+              const badgeHtml = item.kind === 'homework' ? '' : isReview
                 ? '<span class="badge badge-classwork">复习资料</span>'
                 : isCw
                 ? '<span class="badge badge-classwork">Classnotes</span>'
@@ -295,7 +295,7 @@
               const simBadge = linkedSim ? '<span class="badge badge-sim">含模拟器</span>' : '';
               const searchStr = [
                 item.date, item.titleEn, item.titleZh, item.desc, uk,
-                isReview ? '复习资料 review' : isCw ? '课堂练习 classnotes classwork' : '作业本答案 workbook ak',
+                item.kind === 'homework' ? '课后作业 homework' : isReview ? '复习资料 review' : isCw ? '课堂练习 classnotes classwork' : '作业本答案 workbook ak',
                 hwReady ? 'homework 课后作业 作业答案' : ''
               ].join(' ').toLowerCase();
 

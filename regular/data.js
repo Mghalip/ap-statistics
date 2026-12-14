@@ -176,6 +176,32 @@ window.MG_REGULAR_STATS = {
    * 3. 留空（href: ''）会自动显示「待上传」占位；填入路径后自动切换为「预览 / 下载」并点亮 Homework 标识。
    */
   materials: [
+    {
+      id: 'u5-1-homework',
+      unit: 'unit-5',
+      unitNum: 5,
+      date: '5.1',
+      kind: 'homework',
+      titleEn: 'Introducing Probability',
+      titleZh: '概率入门 · 课后作业',
+      uploadedOn: '2026-12-15',
+      files: [
+        { label: 'Homework', href: 'materials/homework-5-1.pdf', version: '8d33b7e684ea', download: 'Homework 5.1 Introducing Probability.pdf', isHw: true, isAk: false }
+      ]
+    },
+    {
+      id: 'u5-1-classwork',
+      unit: 'unit-5',
+      unitNum: 5,
+      date: '5.1',
+      kind: 'classwork',
+      titleEn: 'Introducing Probability',
+      titleZh: '概率入门 · 课堂笔记',
+      uploadedOn: '2026-12-15',
+      files: [
+        { label: 'Classnotes', href: 'materials/classnote-5-1.pdf', version: '7e8093f28ef7', download: 'Classnotes 5.1 Introducing Probability.pdf', isHw: false, isAk: false }
+      ]
+    },
     // Unit 3（当前进度：3.4）
     {
       id: 'u3-review',
