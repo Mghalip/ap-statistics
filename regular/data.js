@@ -18,8 +18,7 @@ window.MG_REGULAR_STATS = {
       desc: '30 瓶汽水只中 2 瓶，算倒霉吗？亲手开瓶、转动九格转盘，再模拟上千轮，用点图判断结果有多罕见。',
       tags: ['Unit 5 概率', 'Simulation', '点图 Dotplot', 'Classnote 5.2'],
       path: 'simulators/simulation.html',
-      isNew: true,
-      updatedLabel: '新上线 · 12/16',
+      isNew: false,
       symbol: 'P',
       svg: `<svg viewBox="0 0 260 112" aria-hidden="true" fill="none" stroke="#192339" stroke-width="3">
         <g transform="rotate(-12 68 55)">
@@ -199,6 +198,32 @@ window.MG_REGULAR_STATS = {
    * 3. 留空（href: ''）会自动显示「待上传」占位；填入路径后自动切换为「预览 / 下载」并点亮 Homework 标识。
    */
   materials: [
+    {
+      id: 'u5-2-homework',
+      unit: 'unit-5',
+      unitNum: 5,
+      date: '5.2',
+      kind: 'homework',
+      titleEn: 'Simulation',
+      titleZh: '用模拟实验估计概率 · 课后作业',
+      uploadedOn: '2026-12-17',
+      files: [
+        { label: 'Homework', href: 'materials/homework-5-2.pdf', version: '6daa30afd508', download: 'Homework 5.2 Simulation.pdf', isHw: true, isAk: false }
+      ]
+    },
+    {
+      id: 'u5-2-classwork',
+      unit: 'unit-5',
+      unitNum: 5,
+      date: '5.2',
+      kind: 'classwork',
+      titleEn: 'Simulation',
+      titleZh: '用模拟实验估计概率 · 课堂笔记',
+      uploadedOn: '2026-12-17',
+      files: [
+        { label: 'Classnotes', href: 'materials/classnote-5-2.pdf', version: '21ce5fba6b22', download: 'Classnotes 5.2 Simulation.pdf', isHw: false, isAk: false }
+      ]
+    },
     {
       id: 'u5-1-homework',
       unit: 'unit-5',
