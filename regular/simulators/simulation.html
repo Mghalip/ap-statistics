@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chance Arcade · 5.2 Simulation | MG Statistics</title>
+<style>
+@font-face{font-family:Mont;src:url('../../fonts/Montserrat-Variable.woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#17253b;--yellow:#ffda54;--red:#ff6254;--aqua:#86e4d2;--paper:#fffdf5;--border:2.5px solid var(--ink);--shadow:4px 5px var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:550 15px/1.45 Mont,'PingFang SC',system-ui,sans-serif;background:radial-gradient(#e4dcc6 1px,transparent 1.3px) 0 0/16px 16px,#fff8e7}
+button,a{color:inherit;touch-action:manipulation}
+button{cursor:pointer;font:inherit;font-weight:800;background:transparent;border:none;padding:0;transition:transform .13s,box-shadow .13s}
+button:disabled{cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid #3457e2;outline-offset:3px}
+svg{vertical-align:middle}
+h1,h2,p{margin:0}
+.wrap{width:min(1160px,93%);margin:auto}
+header{background:var(--paper);border-bottom:var(--border)}
+nav,.row,.brand,.switch,.gameTabs, .actions,.top{display:flex;align-items:center;gap:12px}
+nav,.row,.top{justify-content:space-between}
+nav{min-height:78px}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1.3px;line-height:1;font-style:italic;gap:9px}
+.brand small{display:block;font-size:10px;letter-spacing:1.85px;font-style:normal;margin-top:5px}
+.gameTabs,.switch{gap:0;border:2px solid var(--ink);border-radius:12px;padding:4px;background:#efece2}
+.gameTabs button,.switch button{padding:8px 17px;border-radius:7px;font-size:14px;white-space:nowrap}
+.gameTabs button[aria-pressed=true],.switch button[aria-pressed=true]{background:var(--ink);color:white}
+.gameTabs svg{width:23px;margin-right:7px}
+.tools{display:flex;align-items:center;gap:9px}
+.tools a,.tools button{border:2px solid var(--ink);background:var(--paper);height:37px;min-width:38px;padding:0 9px;border-radius:10px;display:grid;place-items:center;font-size:14px;text-decoration:none}
+.tools a:hover,.tools button:hover{background:var(--yellow)}
+.top{margin:29px 0 23px;gap:22px}
+.micro{font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:1.2px}
+.case{display:flex;align-items:center;gap:10px}
+.case b{background:var(--yellow);padding:3px 9px;border:2px solid;border-radius:6px;transform:rotate(-2deg)}
+h1{font-size:clamp(30px,3.45vw,49px);letter-spacing:-.052em;font-weight:900;line-height:1.1;margin:10px 0 8px}
+h1 em{color:#d3392e;white-space:nowrap}
+:lang(zh-CN) h1{letter-spacing:-.02em}
+#story{font-size:16px;font-weight:600}
+.guess{flex:none;text-align:center}
+.guess p{margin-bottom:9px}
+.btn{border:var(--border);border-radius:12px;padding:11px 16px;background:var(--paper);box-shadow:2px 3px var(--ink)}
+.btn:hover:not(:disabled),.cap:hover{transform:translateY(-2px)}
+.btn:active:not(:disabled),.btn[aria-pressed=true]{transform:translate(2px,3px);box-shadow:none;background:var(--yellow)}
+.guess button{font-size:14px;padding:9px 13px}
+main{padding-bottom:28px}
+.board{display:grid;grid-template-columns:1.08fr 1fr;gap:23px}
+.panel,dialog{min-width:0;background:var(--paper);border:var(--border);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.play{display:flex;flex-direction:column}
+.stage{position:relative;isolation:isolate;background:repeating-conic-gradient(from 0deg at 25% 53%,#ffffff29 0 12deg,transparent 12deg 24deg),var(--aqua);border-bottom:var(--border);display:flex;flex-direction:column;flex:1;padding:18px 22px 12px}
+.stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#136b6924 1.2px,transparent 1.4px) 0 0/6px 6px;mask-image:linear-gradient(35deg,#000,transparent 52%,#000)}
+.wheel .stage{background-color:#c3b5ff;background-position:24%}
+.counter{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:850;text-transform:uppercase}
+.counter b{background:var(--ink);color:white;font-size:17px;min-width:42px;padding:3px 11px;border-radius:8px;text-align:center}
+#hits{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);padding:1px 10px}
+.art{display:flex;align-items:center;justify-content:space-between;gap:1%;flex:1;margin:11px 0}
+#pop{width:40%;position:relative;transform:rotate(-8deg)}
+#pop svg,#disk svg{width:100%}
+#caps{width:57%;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(3px,.47vw,7px)}
+.cap{aspect-ratio:1;filter:drop-shadow(0 2px #18253b);display:block;line-height:1}
+.cap svg{width:100%;height:100%}
+.cap.open{animation:flip .32s ease-out;filter:drop-shadow(0 1px #18253b)}
+@keyframes flip{0%{transform:scale(.75) rotateY(90deg)}65%{transform:scale(1.16)}}
+@keyframes pop{50%{transform:translateY(-10px) rotate(3deg)}}
+.cheer{animation:pop .32s}
+#message{text-align:center;font-size:14px;font-weight:800;min-height:22px}
+#disk{width:53%;position:relative;margin-left:-2%}
+#disk .arrow{position:absolute;width:12%;top:-1%;left:44%;filter:drop-shadow(0 2px #17253b)}
+#spins{width:48%;min-width:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#spins i{min-width:0;line-height:1;aspect-ratio:1;border-radius:5px;border:1.5px solid;background:#ffffff50;display:grid;place-items:center;font-size:clamp(9px,1.12vw,13px);font-weight:850;font-style:normal}
+#spins i.done{background:var(--paper)}
+#spins i.hit{background:var(--ink);color:var(--yellow)}
+.controls{padding:18px 22px 21px}
+.actions button{flex:1;white-space:nowrap}
+#single{background:var(--yellow)}
+#finish{background:var(--red)}
+.bulk{display:flex;align-items:center;gap:8px;margin-top:17px}
+.bulk button{flex:1;border:2px solid;border-radius:9px;padding:6px 2px;font-size:14px}
+.bulk button:hover{background:#e1f8ef}
+.bulk span{font-size:13px;font-weight:750;margin-right:3px}
+.results{display:flex;flex-direction:column;padding:20px 23px;gap:12px}
+h2{font-size:22px;letter-spacing:-.7px;font-weight:850}
+.switch{padding:3px;border-radius:10px;border-width:1.8px}
+.switch button{padding:6px 11px;font-size:13px;border-radius:6px}
+#reset{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.meta{font-size:13px;font-weight:650}
+#plot{position:relative;display:flex;align-items:stretch;min-height:180px;flex:1;background:repeating-linear-gradient(0deg,transparent 0 34px,#e9e5d9 34px 35px);border-bottom:2px solid;margin-bottom:21px}
+.col{position:relative;flex:1;display:flex;align-items:center;flex-direction:column-reverse;justify-content:flex-start;padding-bottom:3px;gap:var(--gap)}
+.col.tail{background:#ff625417}
+.col.edge{border-right:2px dashed #cb392e}
+.wheel .col.edge{border-left:2px dashed #cb392e;border-right:none}
+.col:after{content:attr(data-x);position:absolute;top:calc(100% + 4px);font-size:12px;font-weight:700}
+.col.tail:after{color:#bf3229;font-weight:900}
+.col i{width:var(--size);height:var(--size);background:#36b7a4;border:1.4px solid var(--ink);border-radius:50%;pointer-events:none}
+.tail i,.tail .bar{background:var(--red)}
+.bar{width:68%;background:#37bca7;border:1.5px solid var(--ink);border-radius:5px 5px 0 0}
+.col:hover,.col.pick{background:#ffdb586e}
+.col.pick:before{content:attr(data-count);position:absolute;bottom:100%;border-radius:6px;line-height:1.5;padding:0 5px;background:var(--ink);color:white;font-size:12px}
+#plotInfo{font-size:13px;text-align:center;font-weight:650;min-height:20px}
+#estimate{background:#fff0bd;border:2px solid;border-radius:13px;display:flex;align-items:center;justify-content:space-between;padding:11px 15px;gap:5px}
+#estimate strong{display:block;font-size:16px;font-weight:850}
+#ratio{font-size:13px}
+#percent{font-weight:900;font-size:clamp(26px,3vw,40px);letter-spacing:-1.6px;line-height:1}
+#quiz{background:var(--ink);box-shadow:none;color:white;border:2px solid var(--ink);font-size:16px}
+#quiz:hover{color:var(--ink);background:var(--yellow)}
+details{margin-top:23px;border:2px solid;border-radius:14px;background:var(--paper);padding:13px 19px;font-size:14px}
+summary{font-weight:800;cursor:pointer}
+details p{margin-top:10px;max-width:88ch}
+dialog{width:min(92%,490px);padding:27px;color:inherit;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#14233cb3}
+dialog h2{margin:17px 0 15px;font-size:24px;line-height:1.25}
+#answers{display:grid;gap:12px}
+#answers button{text-align:left;font-size:15px}
+#answers button.good{background:var(--aqua)}
+#answers button.bad{background:#ffc2b6}
+#feedback{margin-top:18px;font-weight:600;line-height:1.55}
+#next{background:var(--yellow);width:100%;margin:17px 0 4px}
+#close{font-size:24px;line-height:1}
+[hidden]{display:none!important}
+@media(max-width:1020px){
+ .wrap{width:95%}.board{gap:16px}.results,.stage,.controls{padding:15px}.controls{padding-bottom:19px}
+ .gameTabs button{padding:8px 11px}.brand{font-size:21px}.guess .actions{gap:7px}.guess button{padding:8px}
+ .bulk{gap:5px}.bulk button{font-size:13px}.actions button{font-size:14px}.top{margin:22px 0}
+}
+@media(max-width:840px){
+ .wrap{width:min(94%,610px)}nav,.top{flex-wrap:wrap;gap:13px}nav{padding:12px 0}
+ .board{grid-template-columns:1fr;gap:20px}.gameTabs{order:3;width:100%}.gameTabs button{flex:1;padding:6px}
+ .guess{display:flex;gap:12px;align-items:center}.guess p{margin:0}.guess button{padding:6px 11px}
+ .top{margin:18px 0}.results{padding:18px;gap:15px}.art{margin:14px 0}#caps{gap:5px}#plot{min-height:210px}
+}
+@media(max-width:480px){
+ .wrap{width:92%}.brand{font-size:18px;gap:4px}.brand small{font-size:8px;letter-spacing:1px}.brand svg{width:33px}
+ .tools{gap:5px}.tools a,.tools button{height:33px;min-width:32px;padding:0 6px;font-size:12px}
+ .gameTabs button{font-size:13px}.gameTabs svg{width:19px;margin-right:4px}
+ .guess{gap:8px}.guess button,.micro{font-size:11px}.guess button{padding:7px 8px}.guess p{letter-spacing:.4px}
+ h1{font-size:clamp(25px,7.5vw,34px)}#story{font-size:14px}.panel{border-radius:17px}
+ .counter{font-size:11px;gap:5px}.counter b{font-size:14px;padding:4px 7px;min-width:30px}
+ .stage,.controls,.results{padding:13px}.controls{padding-bottom:16px}
+ #message,.bulk span,.bulk button,.meta,.switch button,#plotInfo{font-size:12px}
+ #caps{gap:3px}.cap{filter:drop-shadow(0 1px #18253b)}#spins{gap:2px}#spins i{border-radius:3px;font-size:2.2vw;border-width:1px}
+ h2{font-size:18px}.switch button{padding:5px 7px}.btn{padding:10px 6px}.bulk{margin-top:14px}
+ .actions button{font-size:13px}.guess .actions button{font-size:12px}.bulk span{max-width:68px}
+ .row{gap:4px}#estimate{padding:10px}#estimate strong{font-size:14px}#ratio{font-size:12px}
+ .col:after{font-size:10px}.results{gap:13px}
+}
+@media(max-width:365px){
+ .tools{gap:3px}.tools a,.tools button{min-width:28px;padding:0 4px}
+ .brand{font-size:16px}.brand small{font-size:7px}.brand svg{width:29px}
+ .guess{flex-wrap:wrap}.guess .actions button,.bulk button{font-size:11px}
+ .gameTabs button{font-size:12px}.bulk span{max-width:40px}.bulk{gap:4px}
+ .meta,.switch button{font-size:11px}.results .row{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap">
+<div class="brand">
+<svg width="47" viewBox="0 0 54 54" aria-hidden="true">
+<g transform="rotate(-15 27 27)" fill="#17253b">
+<rect x="6" y="9" width="43" height="43" rx="11"/>
+<rect x="5" y="4" width="42" height="42" rx="10" fill="#ffda54" stroke="#17253b" stroke-width="3"/>
+<circle cx="16" cy="15" r="4"/><circle cx="36" cy="15" r="4"/><circle cx="26" cy="25" r="4"/><circle cx="16" cy="35" r="4"/><circle cx="36" cy="35" r="4"/>
+</g></svg>
+<div>Chance Arcade<small>MG STATS · 5.2 SIMULATION</small></div>
+</div>
+<div class="gameTabs">
+<button id="soda"><svg viewBox="0 0 24 24"><path d="M8 2h8v8l3 4v8H5v-8l3-4Z" fill="#ff6254" stroke="currentColor" stroke-width="1.8"/><path d="M6 16h12M7 2h10" stroke="currentColor" stroke-width="3"/></svg><span></span></button>
+<button id="wheel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="#86e4d2"/><path d="M12 12 5 5a10 10 0 0 1 14 0Z" fill="#ff6254"/><path d="M12 12 5 19a10 10 0 0 0 14 0Z" fill="#ffda54"/><circle cx="12" cy="12" r="3" fill="#17253b"/></svg><span></span></button>
+</div>
+<div class="tools">
+<button id="sound"><svg width="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves"/></svg></button>
+<button id="lang">中文</button>
+<a href="../#simulators" id="back"><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h17M11 5l-7 7 7 7"/></svg></a>
+</div>
+</nav>
+</header>
+<main class="wrap">
+<div class="top">
+<div><div class="case micro"><b id="number"></b><span id="name"></span></div>
+<h1 id="title"></h1><p id="story"></p></div>
+<div class="guess"><p class="micro" id="guess"></p><div class="actions"><button class="btn" id="chance"></button><button class="btn" id="suspect"></button></div></div>
+</div>
+<div class="board">
+<section class="panel play">
+<div class="stage">
+<div class="row">
+<div class="counter"><span id="played"></span><b id="progress"></b></div>
+<div class="counter"><span id="label"></span><b id="hits"></b></div>
+</div>
+<div class="art" id="art"></div>
+<p id="message" aria-live="polite"></p>
+</div>
+<div class="controls">
+<div class="actions"><button class="btn" id="single"></button><button class="btn" id="finish"></button></div>
+<div class="bulk"><span id="fast"></span><button data-run="10">+10</button><button data-run="100">+100</button><button data-run="1000">+1,000</button><button data-run="10000">+10,000</button></div>
+</div>
+</section>
+<section class="panel results">
+<div class="row"><h2 id="heading"></h2><div class="switch"><button id="class"></button><button id="mine"></button></div></div>
+<div class="row meta"><span id="legend"></span><button id="reset"></button></div>
+<div id="plot"></div>
+<p id="plotInfo"></p>
+<div id="estimate"><div><strong id="tail"></strong><span id="ratio"></span></div><b id="percent"></b></div>
+<p id="readout" class="meta" aria-live="polite" hidden></p>
+<button class="btn" id="quiz"></button>
+</section>
+</div>
+<details><summary id="help"></summary><p id="model"></p><p id="detail"></p><p id="exact"></p></details>
+</main>
+<dialog id="modal" aria-labelledby="question">
+<div class="row"><span id="step" class="micro"></span><button id="close">×</button></div>
+<h2 id="question"></h2><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="next" class="btn"></button>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const text = (id,value) => $(id).textContent=value;
+const pressed = (id,on) => $(id).setAttribute('aria-pressed',String(on));
+const fmt = value => value.toLocaleString('en-US');
+const cases = [
+  {n:30,d:6,k:2,example:[0,2,4,6,11,10,7,8,2]},
+  {n:50,d:9,k:10,example:[0,2,5,7,18,18,22,13,6,5,3,0,1]}
+];
+function fresh({n}){
+  return {outcomes:[],bins:Array(n+1).fill(0),mine:false,guess:null,solved:false,angle:0};
+}
+const records=cases.map(fresh);
+let index=0, zh=false, audible=false, audio, moving=false, timers=[];
+const t=(en,cn)=>zh?cn:en;
+const choose=(soda,wheel)=>index?wheel:soda;
+const config=()=>cases[index], state=()=>records[index];
+const extreme=x=>index ? x>=config().k : x<=config().k;
+const count=()=>state().outcomes.filter(x=>(index?x:x.roll)===1).length;
+const total=bins=>bins.reduce((a,b)=>a+b,0);
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function sound(hit){
+  if(!audible||!audio)return;
+  const now=audio.currentTime;
+  (hit?[523,659,784]:[300]).forEach((freq,i)=>{
+    const osc=audio.createOscillator(), gain=audio.createGain(), start=now+i*.065;
+    osc.frequency.value=freq;
+    osc.frequency.exponentialRampToValueAtTime(hit?freq*1.02:105,start+.1);
+    gain.gain.setValueAtTime(.07,start);
+    gain.gain.exponentialRampToValueAtTime(.001,start+.16);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(start);osc.stop(start+.17);
+  });
+}
+
+// Original soda mascot and dial. Sector 1 is centered under the pointer at zero degrees.
+const mascot=`<div id="pop" aria-hidden="true"><svg viewBox="0 0 234 280" stroke="#17253b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="113" cy="256" rx="87" ry="12" stroke="none" fill="#329c8c" opacity=".48"/>
+<g fill="#fffdf5" stroke-width="3">
+<circle cx="36" cy="81" r="7"/><circle cx="48" cy="58" r="3"/><circle cx="167" cy="55" r="5"/><circle cx="203" cy="33" r="9"/>
+<path fill="#ffda54" d="m51 7 5 18 15 6-16 5-6 17-4-17-16-6 16-5ZM184 169l4 14 14 5-14 4-6 16-4-16-12-5 14-5Z"/>
+</g>
+<path d="M92 201q-23 28-38 7m74-3q23 11 14 33M62 121q-35-2-31 42m120-47q37 29 44-17" fill="none" stroke-width="11"/>
+<path fill="#fffdf5" d="M50 200q-1-19-14-19-17 0-24 39l31 16 19-22Z M130 234l30-6q27-18 37 5 4 9-2 19l-65 1Z"/>
+<path fill="#ff6254" d="m12 212 36 18-6 11-34-19ZM128 245l70-4-1 12-68 3Z"/>
+<path d="m41 196 7-4m-3 12 8-4m117 30-6-6m-3 8-6-6" fill="none" stroke-width="3"/>
+<path fill="#fffdf5" d="M13 153q15 5 32 0l-2 10q10 6 4 16l-8 4q-7 10-17 2-13 1-12-13l6-10ZM175 103l6-11q-11-14 2-22l5 2 4-19q6-11 12 0l-1 20q17-4 19 10 3 13-13 20l-2 10Z"/>
+<path d="m183 94 24 9m-17-29q13 6 6 15m7-16-1 9m9-8-1 8M16 162h25" fill="none" stroke-width="3"/>
+<path id="glass" d="M84 34h45l4 34q3 12 15 23 11 10 11 31v72q0 24-21 24H76q-21 0-21-24v-72q0-21 11-31 12-11 15-23Z" fill="#fffdf5"/>
+<path d="M85 76h43q4 10 16 22 8 8 8 25v70q0 17-15 17H77q-15 0-15-17v-70q0-17 8-25Z" stroke="none" fill="#80362e"/>
+<path fill="#ff6254" d="M55 110q51 8 104 0v77q-51 12-104 0Z"/>
+<path fill="#ffda54" d="M55 173q36 15 104-12v14q-53 19-104 10Z" stroke-width="2.5"/>
+<path d="M75 98q5-8 12-12m7-34-1 10m-23 61v18m0 56v2" stroke="#fffdf5" stroke-width="6" opacity=".85"/>
+<path d="M79 39q-5-9 0-17l5-5h44q9 0 10 20Z" fill="#ff6254"/>
+<path d="m90 26-1 7m12-7v7m12-7v7m11-7 1 7" stroke-width="3"/>
+<g fill="#17253b">
+<ellipse cx="100" cy="135" rx="3.5" ry="8"/><ellipse cx="133" cy="132" rx="3.5" ry="8"/>
+<path d="M95 151q20 5 40-7-15 35-40 7Z"/>
+</g>
+<path d="M86 144h4m51-5h4" stroke="#fffdf5"/>
+</svg></div><div id="caps"></div>`;
+function dial(){
+  let sectors='';
+  const colors=['#17253b','#ffda54','#ff7161','#80e1cf','#fff5cc','#ff7161','#ffda54','#80e1cf','#fff5cc'];
+  colors.forEach((fill,i)=>{
+    sectors+=`<g transform="rotate(${40*i} 120 120)"><path d="M120 120 85.8 26.03A100 100 0 0 1 154.2 26.03Z" fill="${fill}" stroke="#17253b" stroke-width="2"/>
+    <text x="120" y="57" text-anchor="middle" font-size="${i?21:14}" font-weight="900" fill="${i?'#17253b':'#ffda54'}">${i?i+1:'B'}</text>
+    <circle cx="120" cy="13" r="4" fill="#fffdf5" stroke="#17253b" stroke-width="2"/></g>`;
+  });
+  return `<div id="disk" aria-hidden="true"><svg viewBox="0 0 240 240" id="rotor"><circle cx="120" cy="120" r="114" fill="#ffda54" stroke="#17253b" stroke-width="5"/>${sectors}
+    <circle cx="120" cy="120" r="30" fill="#fffdf5" stroke="#17253b" stroke-width="4"/><path d="M120 100 126 113 141 114 130 124 132 139 120 132 107 139 110 124 99 114 114 113Z" fill="#ffda54" stroke="#17253b" stroke-width="3"/></svg>
+    <svg class="arrow" viewBox="0 0 30 42"><path d="M2 3h26L15 39Z" fill="#ff6254" stroke="#17253b" stroke-width="3" stroke-linejoin="round"/></svg></div><div id="spins"></div>`;
+}
+function crown(value){
+  const win=value===1;
+  const mark=value?(win?'★':value):'★';
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${value?(win?'#ffda54':'#fffdf5'):'#ff6254'}" stroke="#17253b" stroke-width="2.5"/>
+    <circle cx="24" cy="24" r="19.5" stroke="#17253b" stroke-width="4" stroke-dasharray="1.6 6.05" fill="none"/>
+    <circle cx="24" cy="24" r="15.5" stroke="#17253b" stroke-width="1.6" fill="none"/>
+    <text x="24" y="31" font-size="21" font-weight="850" text-anchor="middle" fill="${value?'#17253b':'#fffdf5'}">${mark}</text></svg>`;
+}
+function drawArt(){
+  const s=state();
+  $('art').innerHTML=index?dial():mascot;
+  if(index) $('rotor').style.transform='rotate('+s.angle+'deg)';
+  else {
+    for(let i=0;i<30;i++){
+      const b=document.createElement('button');
+      b.className='cap';
+      b.onclick=()=>play(1,i);
+      $('caps').append(b);
+    }
+  }
+  refresh();
+}
+function refresh(){
+  const s=state(), values=s.outcomes, done=values.length, n=config().n;
+  const full=done===n;
+  text('progress',done+' / '+n);
+  text('hits',count());
+  if(index){
+    $('spins').innerHTML=Array.from({length:n},(_,i)=>`<i class="${values[i]===1?'hit':values[i]?'done':''}">${values[i]===1?'B':values[i]||''}</i>`).join('');
+  }else{
+    [...$('caps').children].forEach((b,i)=>{
+      const v=values.find(v=>v.slot===i)?.roll;
+      if(b.dataset.value!==String(v)){
+        b.innerHTML=crown(v);
+        b.dataset.value=String(v);
+        b.classList.toggle('open',!!v);
+      }
+      b.disabled=moving||!!v;
+      b.setAttribute('aria-label',t('Bottle ','第 ')+(i+1)+t('',' 瓶')+(v?' · '+v:''));
+    });
+  }
+  const last=values.at(-1);
+  const face=index?last:last?.roll;
+  let msg=choose(t('Pick a cap! Roll a 1 to win.','点个瓶盖试试！掷出 1 就中奖。'),t('Spin the wheel! B means Bankrupt.','转动转盘！B 代表破产。'));
+  if(done) msg=face===1?choose(t('★ Rolled a 1. Free soda!','★ 掷到 1，再来一瓶！'),t('B! Bankrupt!','转到 B，破产了！')):choose(t('Rolled a '+face+'. Try the next cap!','掷到 '+face+'，再开一瓶！'),t('Landed on '+face+'. Safe!','转到 '+face+'，安全！'));
+  if(full)msg=t('Trial complete! ','本轮结束！')+count()+choose(t(' winners out of 30',' 人中奖，共 30 人'),t(' bankrupts in 50 spins',' 次破产，共 50 转'));
+  text('message',msg);
+  $('reset').hidden=!done&&!total(s.bins);
+  text('single',choose(t('Open one','开一瓶'),t('Spin once','转一次')));
+  text('finish',done&&!full?t('Finish trial','完成本轮'):choose(t('Open all 30','开 30 瓶'),t('Spin 50 times','转 50 次')));
+  document.querySelectorAll('.controls button, .gameTabs button, #quiz, #lang').forEach(b=>b.disabled=moving);
+}
+function resetTrial(){
+  state().outcomes=[];
+}
+function draw(){
+  return 1+Math.floor(Math.random()*config().d);
+}
+function record(){
+  state().bins[count()]++;
+  state().mine=true;
+}
+function addOne(slot){
+  const s=state(), roll=draw();
+  if(index)s.outcomes.push(roll);
+  else {
+    if(slot===undefined){
+      slot=0;
+      while(s.outcomes.some(v=>v.slot===slot))slot++;
+    }
+    s.outcomes.push({roll,slot});
+  }
+  return roll;
+}
+function play(amount,slot){
+  if(moving)return;
+  const s=state(), {n}=config();
+  if(s.outcomes.length===n)resetTrial();
+  moving=true;
+  let left=Math.min(amount,n-s.outcomes.length);
+  function advance(){
+    const face=addOne(slot);
+    left--;
+    if(index){
+      const rotor=$('rotor');
+      const target=(360-(face-1)*40)%360;
+      s.angle+=((target-s.angle%360+360)%360)+(amount===1?720:0);
+      rotor.style.transition=reduceMotion.matches?'none':amount===1?'transform .85s cubic-bezier(.18,.65,.22,1)':'transform .04s linear';
+      rotor.style.transform='rotate('+s.angle+'deg)';
+    }
+    function reveal(){
+      if(amount===1||face===1)sound(face===1);
+      if(!index&&face===1){
+        $('pop').classList.remove('cheer');
+        void $('pop').offsetWidth;
+        $('pop').classList.add('cheer');
+      }
+      if(!left){
+        moving=false;
+        if(s.outcomes.length===n){record();plot()}
+      }
+      refresh();
+
+    }
+    if(index&&amount===1&&!reduceMotion.matches)timers.push(setTimeout(reveal,850));
+    else reveal();
+  }
+  refresh();
+  timers=[];
+  // Schedule against the same start time so background timer throttling cannot
+  // stretch one short round into dozens of seconds.
+  for(let i=1;i<left;i++)timers.push(setTimeout(advance,reduceMotion.matches?0:i*choose(54,42)));
+  advance();
+}
+function batch(amount){
+  if(moving)return;
+  const s=state(),{n}=config();
+  // Finish any partial trial first. Only complete trials are counted.
+  for(let i=0;i<amount;i++){
+    if(s.outcomes.length===n)resetTrial();
+    if(!s.outcomes.length && i<amount-1){
+      let hits=0;
+      for(let j=0;j<n;j++)hits+=Number(draw()===1);
+      s.bins[hits]++;
+    }else{
+      while(s.outcomes.length<n)addOne();
+      record();
+    }
+  }
+  if(index)s.angle=360-(s.outcomes.at(-1)-1)*40;
+  sound(true);
+  drawArt();
+  plot();
+}
+
+function plot(){
+  const s=state(),{example,k,n}=config();
+  const bins=s.mine?s.bins:example;
+  const trials=total(bins),rare=total(bins.filter((_,x)=>extreme(x)));
+  const bars=trials>110;
+  const max=Math.max(1,...bins);
+  const end=Math.max(12,bins.findLastIndex(x=>x>0));
+  const chart=$('plot');
+  pressed('mine',s.mine);pressed('class',!s.mine);
+  text('legend',fmt(trials)+t(' trials',' 轮')+' · '+(bars?t('Bar height = trials','柱高为轮数'):t('1 dot = 1 trial','每点代表一轮')));
+  $('reset').hidden=!s.outcomes.length&&!total(s.bins);
+  text('reset',t('↺ Reset mine','↺ 清空我的数据'));
+  const xLabel=choose(t('Winners per 30 bottles','每 30 瓶的中奖数'),t('Bankrupts per 50 spins','每 50 转的破产次数'));
+  text('plotInfo',xLabel+t(' · Tap a column',' · 点列看频数'));
+  chart.replaceChildren();
+  const size=Math.min(15,Math.floor(chart.clientWidth/(end+1)-4),Math.max(3,Math.floor(165/max)-1));
+  chart.style.setProperty('--size',size+'px');
+  chart.style.setProperty('--gap',(max<14?2:1)+'px');
+  for(let x=0;x<=end;x++){
+    const c=document.createElement('button'), y=bins[x]||0;
+    c.className='col'+(extreme(x)?' tail':'')+(x===k?' edge':'');
+    c.dataset.x=x;c.dataset.count=fmt(y);
+    const title=fmt(y)+t(y===1?' trial with ':' trials with ',' 轮出现了 ')+x+choose(t(x===1?' winner':' winners',' 人中奖'),t(x===1?' bankrupt':' bankrupts',' 次破产'));
+    c.setAttribute('aria-label',title);
+    if(bars&&y)c.innerHTML='<span class="bar" style="height:'+Math.max(2,y/max*155)+'px"></span>';
+    if(!bars)c.innerHTML='<i></i>'.repeat(y);
+    c.onclick=()=>{
+      chart.querySelector('.pick')?.classList.remove('pick');
+      c.classList.add('pick');text('plotInfo',title);
+    };
+    chart.append(c);
+  }
+  text('tail',choose(t('2 or fewer winners','最多 2 人中奖'),t('10 or more bankrupts','至少 10 次破产')));
+  text('ratio',trials?fmt(rare)+' / '+fmt(trials)+t(' trials',' 轮'):t('Finish a trial to get a dot.','完成一轮就会出现一个点。'));
+  text('percent',trials?(rare/trials*100).toFixed(trials<=100&&100*rare%trials===0?0:2)+'%':'—');
+  $('readout').hidden=!s.mine||!trials;
+  if(s.mine&&trials){
+    let note=trials<100
+      ? t('Still a small sample. Try 100 more trials.','目前轮数还少。再模拟 100 轮，看看比例怎么变。')
+      : rare/trials<.05
+        ? t('Below 5%. This estimate suggests evidence against the claim.','低于 5%。按本次估计，有较强证据质疑原说法。')
+        : t('At least 5%. This estimate gives insufficient evidence against the claim.','达到或高于 5%。按本次估计，证据不足以质疑原说法。');
+    if(trials>=100 && (index||rare/trials<.05))
+      note+=t(' Estimates fluctuate. Compare with the exact probability below.','估计会波动，可与下方精确概率比较。');
+    text('readout',note);
+  }
+  text('quiz',(s.solved?'✓ ':'')+t(s.solved?'Replay challenge  →':'Take the challenge  →',s.solved?'再挑战一次  →':'闯关挑战  →'));
+}
+function prediction(){
+  const g=state().guess;
+  pressed('chance',g===0);pressed('suspect',g===1);
+  text('guess',g===null?t('Your prediction?','先猜一猜'):t('Prediction saved','已选好，可以改'));
+}
+function audioLabel(){
+  pressed('sound',audible);
+  $('waves').setAttribute('d',audible?'M16 8q4 4 0 8m3-11q7 7 0 14':'m16 9 6 6m-6 0 6-6');
+  $('sound').title=audible?t('Mute','静音'):t('Enable sound','开启音效');
+  $('sound').setAttribute('aria-label',$('sound').title);
+}
+function render(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.body.classList.toggle('wheel',!!index);
+  $('soda').querySelector('span').textContent=t('Soda Pop','汽水开盖');
+  $('wheel').querySelector('span').textContent=t('Lucky Wheel','幸运转盘');
+  pressed('soda',!index);pressed('wheel',!!index);
+  text('lang',t('中文','EN'));audioLabel();
+  $('back').title=t('Back to MG Statistics','返回普通统计');
+  $('back').setAttribute('aria-label',$('back').title);
+  text('number',t('Case 0','案件 0')+(1+index));
+  text('name',choose(t('The soda contest','汽水抽奖'),t('The prize wheel','转盘调查')));
+  $('title').innerHTML=choose(t('Only 2 winners. <em>Bad luck?</em>','只中了 2 瓶，<em>运气差吗？</em>'),t('10 bankrupts. <em>Fair wheel?</em>','破产了 10 次，<em>转盘公平吗？</em>'));
+  text('story',choose(t('The ad says 1 in 6 wins. Of 30 students, only 2 won a free soda.','广告说每瓶有 1/6 的中奖机会。全班 30 人各买一瓶，只有 2 人中奖。'),t('A fair wheel lands on Bankrupt 1 in 9 times. It came up 10 times in 50 spins.','公平转盘有 9 个等大的格子，只有一格是破产。转了 50 次，破产了 10 次。')));
+  text('chance',t('Just chance','只是运气'));text('suspect',t('Suspicious','值得怀疑'));
+  prediction();
+  text('played',choose(t('Bottles','已开'),t('Spins','已转')));
+  text('label',choose(t('Winners','中奖'),t('Bankrupts','破产')));
+  text('fast',t('Fast trials','批量模拟'));
+  text('heading',t('Trial results','模拟结果'));
+  text('class',t('Class data','讲义数据'));text('mine',t('My trials','我的模拟'));
+  text('close','×');$('close').setAttribute('aria-label',t('Close','关闭'));
+  text('help',t('How does the simulation work?  ·  Model & exact probability','模拟是怎么做的？查看模型与精确概率'));
+  text('model',choose(t('Assume the ad is true. Roll a fair die independently for each bottle. A 1 wins, and 2–6 lose. Count the winners in 30 rolls to make one dot. The long-run average is 30 × 1/6 = 5 winners. Individual classes can differ.','先假设广告属实。每瓶独立掷一次公平骰子，1 中奖，2 至 6 未中。掷 30 次，数一数有几人中奖，就得到一个点。长期平均每班有 30 × 1/6 = 5 人中奖，各班的中奖人数会有波动。'),t('Assume the wheel is fair. Each independent spin picks one of nine equal sectors. Only B means Bankrupt. Count the bankrupts in 50 spins to make one dot. The long-run average is 50 × 1/9 ≈ 5.56 per trial.','假设转盘公平，每次独立随机选中九个等大格子中的一个，只有 B 表示破产。转 50 次，记录破产次数，得到一个点。长期平均每轮破产 50 × 1/9 ≈ 5.56 次。')));
+  text('detail',t('Class data reproduces the lesson dotplot. My trials uses fresh random draws. Fast trials finish any partial trial first and show the last round in the game. Above 110 trials, bars replace dots. Red marks results at least as extreme in the direction we are testing.','讲义数据来自课上的点图。我的模拟每次都重新随机抽取。批量模拟会先补完已开始的一轮，游戏区展示最后一轮。超过 110 轮后改用柱形图。红色表示沿所检验方向与观察结果一样或更极端的情况。'));
+  text('exact',choose(t('If the ad is true, P(X ≤ 2) ≈ 10.28% for X ~ Binomial(30, 1/6).','广告属实时，X 服从二项分布 B(30, 1/6)，P(X ≤ 2) ≈ 10.28%。'),t('If the wheel is fair, P(X ≥ 10) ≈ 4.60% for X ~ Binomial(50, 1/9).','转盘公平时，X 服从二项分布 B(50, 1/9)，P(X ≥ 10) ≈ 4.60%。'))+t(' Estimates vary. Compare with 5% only after choosing the direction and sample size.','模拟估计有波动。应预先确定检验方向和样本量，再与 5% 比较。'));
+  drawArt();plot();
+}
+function questions(){
+  return [
+    [choose(t('How many winners would you expect in 30 bottles?','30 瓶汽水，期望有几人中奖？'),t('How many bankrupts would you expect in 50 spins?','转 50 次，期望破产几次？')),
+     choose(['2',t('5 on average','平均 5 人'),t('Exactly 5 every time','每次一定有 5 人')],['10',t('Exactly 5 every time','每次一定有 5 次'),t('About 5.56 on average','平均约 5.56 次')]),choose(1,2),
+     choose(t('Multiply 30 by 1/6. The expected count is a long-run average.','30 乘以 1/6 得到 5。期望值是长期平均数。'),t('50 × 1/9 ≈ 5.56. A long-run average can be a fraction.','50 × 1/9 ≈ 5.56。单轮次数是整数，长期平均值可以是小数。'))],
+    [choose(t('Which trials count as evidence that the win rate is lower?','要检验中奖率偏低，应该数哪些轮次？'),t('Which trials count as evidence that Bankrupt is too frequent?','要检验破产率偏高，应该数哪些轮次？')),
+     choose(['X ≤ 2','X = 2','X ≥ 2'],['X > 10','X ≥ 10','X ≤ 10']),choose(0,1),
+     choose(t('Include 2 and every smaller count. All three outcomes point in the same direction.','包括 2，也包括更少的 1 和 0。它们都指向中奖率偏低。'),t('Include the observed 10 as well as all larger counts, even 12.','观察到的 10 次要计入，更多的次数也要计入，例如 12 次。'))],
+    [choose(t('Class data gives 6/50 = 12%. At 5%, what can we say?','讲义数据为 6/50 = 12%。用 5% 标准，如何判断？'),t('Class data gives 4/100 = 4%. At 5%, what can we say?','讲义数据为 4/100 = 4%。用 5% 标准，如何判断？')),
+     choose([t('The ad must be true.','广告一定属实。'),t('The ad must be false.','广告一定是假的。'),t('Too little evidence for a lower win rate.','证据不足，不能认定中奖率偏低。')],[t('There is evidence of too many bankrupts.','有较强证据表明破产率偏高。'),t('There is a 4% chance the wheel is fair.','转盘公平的概率为 4%。'),t('Fair wheels can never do this.','公平转盘绝不可能出现这种结果。')]),choose(2,0),
+     choose(t('12% is above 5%. Two wins or fewer is plausible even if the ad is true.','12% 高于 5%。即使广告属实，最多 2 人中奖也不算罕见。'),t('4% is below 5%. It estimates how often a fair wheel would give at least 10 bankrupts. The exact value is about 4.60%, close enough to 5% for simulations to vary across the cutoff.','4% 低于 5%。它估计的是公平转盘出现至少 10 次破产的概率。精确值约 4.60%，靠近 5%，模拟结果可能在分界线两侧波动。'))]
+  ];
+}
+function challenge(i){
+  const [question,options,answer,why]=questions()[i];
+  text('step',t('Challenge ','挑战 ')+(i+1)+' / 3');
+  text('question',question);
+  $('answers').replaceChildren();
+  text('feedback','');$('next').hidden=true;
+  options.forEach((option,j)=>{
+    const button=document.createElement('button');
+    button.className='btn';button.textContent=option;
+    button.onclick=()=>{
+      const correct=j===answer;
+      sound(correct);
+      button.classList.add(correct?'good':'bad');
+      if(!correct){
+        text('feedback',[
+          t('Try n × p. Is an average guaranteed?','试试 n × p。平均值每次都能达到吗？'),
+          t('Count the observation and anything more extreme in the suspected direction.','把观察值也算进去，再沿怀疑的方向找更极端的结果。'),
+          t('Compare the tail percentage with 5%. Start by assuming the claim is true.','先假设说法属实，再把尾部比例和 5% 比较。')
+        ][i]);
+        return;
+      }
+      [...$('answers').children].forEach(b=>b.disabled=true);
+      const last=i===2;
+      let feedback=t('Correct! ','答对了！')+why;
+      if(last){
+        state().solved=true;plot();
+        if(state().guess!==null)feedback+=state().guess===index?t(' Your prediction matched the class evidence.','最初的判断与讲义证据一致。'):t(' The class data challenges your first prediction.','讲义证据和最初的判断不同。');
+        text('step',records.every(s=>s.solved)?t('★ Both cases solved!','★ 两关全部通过！'):t('★ Case solved!','★ 本关通过！'));
+      }
+      text('feedback',feedback);
+      $('next').hidden=false;
+      const other=last&&!records[1-index].solved;
+      text('next',last?(other?t('Try the other case →','去另一关 →'):t('Back to the arcade','返回游戏厅')):t('Next →','下一题 →'));
+      $('next').onclick=()=>{
+        if(!last)return challenge(i+1);
+        $('modal').close();
+        if(other)switchCase(1-index);
+      };
+      $('next').focus();
+    };
+    $('answers').append(button);
+  });
+  if(!$('modal').open)$('modal').showModal();
+  $('answers').firstChild.focus();
+}
+function switchCase(which){
+  if(moving||index===which)return;
+  index=which;render();
+}
+$('close').onclick=()=>$('modal').close();
+$('quiz').onclick=()=>challenge(0);
+$('soda').onclick=()=>switchCase(0);
+$('wheel').onclick=()=>switchCase(1);
+$('lang').onclick=()=>{zh=!zh;render()};
+$('sound').onclick=()=>{
+  if(!audio&&window.AudioContext)audio=new AudioContext();
+  audible=!!audio&&!audible;
+  if(audible)audio.resume();
+  audioLabel();sound(true);
+};
+$('chance').onclick=()=>{state().guess=0;prediction()};
+$('suspect').onclick=()=>{state().guess=1;prediction()};
+$('class').onclick=()=>{state().mine=false;plot()};
+$('mine').onclick=()=>{state().mine=true;plot()};
+$('reset').onclick=()=>{
+  timers.forEach(clearTimeout);
+  moving=false;
+  Object.assign(state(),{bins:Array(config().n+1).fill(0),outcomes:[],mine:true,angle:0});
+  drawArt();plot();
+};
+$('single').onclick=()=>play(1);
+$('finish').onclick=()=>play(config().n);
+document.querySelectorAll('[data-run]').forEach(button=>button.onclick=()=>batch(Number(button.dataset.run)));
+render();
+window.addEventListener('resize',plot);
+</script>
+</body>
+</html>

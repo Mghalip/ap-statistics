@@ -2,12 +2,36 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-08',
+  updatedAt: '2026-12-16',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
    */
   simulators: [
+    {
+      id: 'chance-arcade',
+      unit: 'unit-5',
+      unitNum: 5,
+      unitLabel: 'Unit 5 · Lesson 5.2',
+      titleZh: '概率游戏厅 · 开汽水与转盘挑战',
+      titleEn: 'Chance Arcade — Simulation',
+      desc: '30 瓶汽水只中 2 瓶，算倒霉吗？亲手开瓶、转动九格转盘，再模拟上千轮，用点图判断结果有多罕见。',
+      tags: ['Unit 5 概率', 'Simulation', '点图 Dotplot', 'Classnote 5.2'],
+      path: 'simulators/simulation.html',
+      isNew: true,
+      updatedLabel: '新上线 · 12/16',
+      symbol: 'P',
+      svg: `<svg viewBox="0 0 260 112" aria-hidden="true" fill="none" stroke="#192339" stroke-width="3">
+        <g transform="rotate(-12 68 55)">
+          <rect x="36" y="23" width="64" height="64" rx="13" fill="#ffdb57"/>
+          <path stroke-width="11" stroke-linecap="round" d="M52 39h0m32 0h0M68 55h0M52 71h0m32 0h0"/>
+        </g>
+        <circle cx="178" cy="56" r="43" fill="#78dfce"/>
+        <path d="M178 56l-16-40a43 43 0 0 1 32 0Z" fill="#ff6660"/>
+        <path d="M135 56h86M178 56l-30 30m30-30v43m0-43 30 30M170 6h16l-8 22Z" fill="#ffdb57"/>
+        <circle cx="178" cy="56" r="10" fill="#fff"/>
+      </svg>`
+    },
     {
       id: 'lsrl-residual-plots',
       unit: 'unit-3',
@@ -18,8 +42,7 @@ window.MG_REGULAR_STATS = {
       desc: 'Lesson 3.4 互动模拟器：用 Monster Energy 股价数据计算预测值与残差、动态生成残差图，动手体验最小二乘平方和，并结合 Fuel Economy 练习判断线性模型是否合适。',
       tags: ['Unit 3 双变量数据', '最小二乘 LSRL', '残差图 Residual Plot', 'Classnote 3.4', '含 Fuel Economy 练习'],
       path: 'simulators/lsrl-residual-plots.html?v=20261208-2',
-      isNew: true,
-      updatedLabel: '新上线 · 12/08',
+      isNew: false,
       symbol: 'e',
       svg: `<svg viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="24" y1="56" x2="236" y2="56" stroke="#21242C" stroke-width="1.6" stroke-opacity="0.45"/>
@@ -639,7 +662,7 @@ window.MG_REGULAR_STATS = {
       sub: '随机现象、模拟与概率运算规则',
       lessons: [
         { code: '5.1', en: 'Introducing Probability', zh: '随机性与概率入门' },
-        { code: '5.2', en: 'Simulation', zh: '用模拟实验估计概率' },
+        { code: '5.2', en: 'Simulation', zh: '用模拟实验估计概率', simulatorId: 'chance-arcade' },
         { code: '5.3', en: 'Rules for Probability', zh: '概率基本法则' },
         { code: '5.4', en: 'The Addition Rule', zh: '概率加法公式与互斥事件' },
         { code: '5.5', en: 'Conditional Probability and Independence', zh: '条件概率与事件独立性' },
