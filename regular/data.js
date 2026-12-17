@@ -2,7 +2,7 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-17',
+  updatedAt: '2026-12-18',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
@@ -18,7 +18,7 @@ window.MG_REGULAR_STATS = {
       desc: '4 颗红糖、2 颗黄糖，放回再抽，两次同色就赢。先玩 10 局，再用 6 × 6 样本空间找出所有赢法，最后挑战家庭规模概率模型。',
       tags: ['Unit 5 概率', '样本空间', '补集与加法', 'Classnote 5.3'],
       path: 'simulators/rules-for-probability.html',
-      isNew: true,
+      isNew: false,
       symbol: '∩',
       svg: `<svg viewBox="0 0 260 112" aria-hidden="true" stroke="#18243d" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
         <g transform="rotate(-17 72 55)">
@@ -227,6 +227,20 @@ window.MG_REGULAR_STATS = {
    * 3. 留空（href: ''）会自动显示「待上传」占位；填入路径后自动切换为「预览 / 下载」并点亮 Homework 标识。
    */
   materials: [
+    {
+      id: 'u5-3-homework',
+      unit: 'unit-5',
+      unitNum: 5,
+      date: '5.3',
+      kind: 'homework',
+      titleEn: 'Rules for Probability',
+      titleZh: '概率基本法则',
+      desc: '课后作业 · 样本空间、概率模型与补集',
+      uploadedOn: '2026-12-18',
+      files: [
+        { label: 'Homework', href: 'materials/homework-5-3.pdf', version: '68c42e9817e6', download: 'Homework 5.3 Rules for Probability.pdf', isHw: true, isAk: false }
+      ]
+    },
     {
       id: 'u5-2-classwork',
       unit: 'unit-5',
