@@ -217,6 +217,7 @@ window.MG_REGULAR_STATS = {
   /**
    * 课程资料清单（每节课 2×2 网格：Classnotes + 课堂答案 + Homework + 作业答案）
    *
+   * 同一课号只建一张 classwork 卡。Classnotes 和 Homework 分行，未发布的答案不添加。
    * 【如何上传 Homework 作业与答案】
    * 上传时将该课 uploadedOn 更新为 YYYY-MM-DD。只有最近上传日期的课程标新。
    * 1. 将 PDF 放入 regular/materials/（建议命名：homework-3-1.pdf、homework-3-1-ak.pdf）
@@ -227,42 +228,19 @@ window.MG_REGULAR_STATS = {
    */
   materials: [
     {
-      id: 'u5-2-homework',
-      unit: 'unit-5',
-      unitNum: 5,
-      date: '5.2',
-      kind: 'homework',
-      titleEn: 'Simulation',
-      titleZh: '用模拟实验估计概率 · 课后作业',
-      uploadedOn: '2026-12-17',
-      files: [
-        { label: 'Homework', href: 'materials/homework-5-2.pdf', version: '6daa30afd508', download: 'Homework 5.2 Simulation.pdf', isHw: true, isAk: false }
-      ]
-    },
-    {
       id: 'u5-2-classwork',
       unit: 'unit-5',
       unitNum: 5,
       date: '5.2',
       kind: 'classwork',
       titleEn: 'Simulation',
-      titleZh: '用模拟实验估计概率 · 课堂笔记',
+      titleZh: '用模拟实验估计概率',
+      desc: '课堂笔记与练习 · 含配套模拟器',
       uploadedOn: '2026-12-17',
+      simulatorId: 'chance-arcade',
       files: [
-        { label: 'Classnotes', href: 'materials/classnote-5-2.pdf', version: '21ce5fba6b22', download: 'Classnotes 5.2 Simulation.pdf', isHw: false, isAk: false }
-      ]
-    },
-    {
-      id: 'u5-1-homework',
-      unit: 'unit-5',
-      unitNum: 5,
-      date: '5.1',
-      kind: 'homework',
-      titleEn: 'Introducing Probability',
-      titleZh: '概率入门 · 课后作业',
-      uploadedOn: '2026-12-15',
-      files: [
-        { label: 'Homework', href: 'materials/homework-5-1.pdf', version: '8d33b7e684ea', download: 'Homework 5.1 Introducing Probability.pdf', isHw: true, isAk: false }
+        { label: 'Classnotes', href: 'materials/classnote-5-2.pdf', version: '21ce5fba6b22', download: 'Classnotes 5.2 Simulation.pdf', isHw: false, isAk: false },
+        { label: 'Homework', href: 'materials/homework-5-2.pdf', version: '6daa30afd508', download: 'Homework 5.2 Simulation.pdf', isHw: true, isAk: false }
       ]
     },
     {
@@ -272,10 +250,12 @@ window.MG_REGULAR_STATS = {
       date: '5.1',
       kind: 'classwork',
       titleEn: 'Introducing Probability',
-      titleZh: '概率入门 · 课堂笔记',
+      titleZh: '概率入门',
+      desc: '课堂笔记与练习',
       uploadedOn: '2026-12-15',
       files: [
-        { label: 'Classnotes', href: 'materials/classnote-5-1.pdf', version: '7e8093f28ef7', download: 'Classnotes 5.1 Introducing Probability.pdf', isHw: false, isAk: false }
+        { label: 'Classnotes', href: 'materials/classnote-5-1.pdf', version: '7e8093f28ef7', download: 'Classnotes 5.1 Introducing Probability.pdf', isHw: false, isAk: false },
+        { label: 'Homework', href: 'materials/homework-5-1.pdf', version: '8d33b7e684ea', download: 'Homework 5.1 Introducing Probability.pdf', isHw: true, isAk: false }
       ]
     },
     // Unit 3（当前进度：3.4）
