@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candy Match · 5.3 Rules for Probability | MG Statistics</title>
+<style>
+@font-face{font-family:Mont;src:url('../../fonts/Montserrat-Variable.woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#18243d;--paper:#fffdf7;--pink:#ffb8cf;--red:#ff4560;--gold:#ffda4d;--mint:#82e4cf;--teal:#007462;--muted:#515c70;--line:2px solid var(--ink);--shadow:4px 5px 0 var(--ink)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:radial-gradient(#e8dfcb 1px,transparent 1.4px) 0 0/16px 16px,#fff8e8;font:550 15px/1.5 Mont,"PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+button,input,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;transition:transform .13s,box-shadow .13s}
+a{text-decoration:none}
+button{font-weight:800;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #355cdc;outline-offset:4px}
+button:disabled{cursor:default;opacity:.62}
+svg{vertical-align:middle}
+.icon{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row,.brand,.tabs,nav,.tools,.btn,.cap,.badge,.plain,.event{display:flex;align-items:center;gap:9px}
+.row,nav{justify-content:space-between}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--paper);border-bottom:var(--line)}
+nav{min-height:80px;padding:12px 0;gap:14px}
+.brand{font-size:24px;font-weight:950;letter-spacing:-1.15px;line-height:1;font-style:italic}
+.brand small{display:block;font-size:10px;letter-spacing:1.6px;font-style:normal;margin-top:6px}
+.dice{width:46px}
+.tabs{gap:3px;border:var(--line);background:#f2ecdf;padding:4px;border-radius:14px}
+.tabs button{display:flex;justify-content:center;align-items:center;gap:7px;font-size:14px;padding:9px 14px;border-radius:9px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white}
+.tabs button:hover:not([aria-pressed=true]){background:white}
+.tabs .icon{width:21px;height:21px}
+.tools>*{border:var(--line);display:grid;place-items:center;background:white;height:39px;min-width:39px;padding:0 8px;border-radius:11px;font-size:14px;font-weight:800}
+.tools>*:hover,.tools [aria-pressed=true]{background:var(--gold)}
+main{padding:30px 0 44px}
+.intro{margin-bottom:24px;gap:22px}
+h1{font-size:clamp(38px,4.6vw,58px);font-weight:950;line-height:1.09;letter-spacing:-.04em}
+h1 span{position:relative;display:inline-block;z-index:0}
+h1 span:after{content:"";position:absolute;left:1%;right:-2%;height:24%;bottom:6%;background:var(--pink);border-radius:55% 30% 45% 32%;transform:rotate(-2.2deg);z-index:-1}
+html[lang=zh-CN] h1{letter-spacing:-.025em}
+.intro p{margin-top:9px;font-size:clamp(15px,1.4vw,17px);font-weight:600}
+.mix{flex:none;display:flex;align-items:center;gap:14px;font-size:15px;border:var(--line);background:var(--paper);border-radius:14px;box-shadow:2px 3px var(--ink);padding:12px 15px}
+.mix .icon{border-left:1px solid #c5bda9;box-sizing:content-box;padding-left:12px}
+.swatch{display:inline-flex;gap:7px;align-items:center;font-weight:800}
+.dot{display:inline-block;width:16px;height:16px;border:var(--line);border-radius:50%;background:var(--red);flex:none}
+.dot.y{background:var(--gold)}
+.board{display:grid;grid-template-columns:1.09fr 1fr;gap:24px;align-items:stretch}
+.panel,dialog{border:2.5px solid var(--ink);border-radius:23px;box-shadow:var(--shadow);background:var(--paper);min-width:0}
+.panel{padding:24px}
+.game{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.stage{position:relative;isolation:isolate;display:grid;grid-template-columns:49% 51%;align-items:center;min-height:322px;flex:1;padding:12px 22px 14px 12px;background:#ffb7ce;border-bottom:var(--line);overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 4deg at 24% 54%,#fff3df44 0deg 11deg,transparent 11deg 24deg);mask-image:linear-gradient(100deg,#000 10%,#0003 97%)}
+#jar{width:100%;max-height:305px;overflow:visible;transform-origin:50% 83%}
+.draws{text-align:center;position:relative;margin-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.cap{justify-content:center;text-transform:uppercase;letter-spacing:1.5px;font-weight:850;font-size:12px;margin-bottom:9px}
+.slot{display:grid;place-items:center;aspect-ratio:.88;border-radius:18px;background:#fff7f0b8;border:2.5px dashed #aa637a;font-weight:950;font-size:clamp(45px,5vw,63px);color:#c3768f}
+.slot.filled{color:var(--ink);border:var(--line);box-shadow:2px 3px var(--ink);background:#fffdf7}
+.slot svg{width:91%;transform:rotate(-14deg)}
+#status{font-weight:850;font-size:clamp(14px,1.35vw,17px);margin:20px auto 0;line-height:1.3;min-height:2.6em;display:flex;justify-content:center;align-items:center}
+#status.win{background:var(--mint);border:var(--line);border-radius:12px;box-shadow:2px 2px var(--ink);transform:rotate(-2deg)}
+.playback{padding:22px 24px}
+.btn{border:var(--line);border-radius:12px;padding:11px 16px;justify-content:center;box-shadow:2px 3px var(--ink);background:white;font-size:15px;font-weight:850;line-height:1.35;min-height:45px}
+.dark{background:var(--ink);color:white;box-shadow:2px 3px #0a1020}
+.gold{background:var(--gold)}
+.mint{background:var(--mint)}
+.btn.dark .icon{color:var(--gold)}
+.actions{gap:15px}
+.actions .btn{flex:1;font-size:clamp(15px,1.53vw,19px);padding:15px 6px;white-space:nowrap}
+.fast{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:750}
+.fast .btn{flex:1;padding:7px 4px;min-height:38px;border-radius:10px;font-size:14px;box-shadow:1px 2px var(--ink)}
+@media(hover:hover){
+.btn:enabled:hover,.mix:hover{transform:translateY(-2px);box-shadow:3px 5px var(--ink)}
+.btn:not(.dark,.mint,.gold):enabled:hover{background:#ffeeae}
+.cell:hover{background:#d3f7f1}
+.plain:hover{text-decoration:underline}
+}
+.btn:enabled:active,.mix:active{transform:translate(2px,2px);box-shadow:none}
+h2{display:flex;gap:9px;align-items:center;letter-spacing:-.028em;font-size:clamp(21px,2.1vw,26px);font-weight:900;line-height:1.24}
+h2 .icon{width:1.15em;height:1.15em}
+h3{font-size:16px;letter-spacing:-.025em;font-weight:800}
+.plain{font-size:13px;gap:5px;min-height:32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0;border:var(--line);border-radius:15px;background:var(--mint);overflow:hidden}
+.stats div{text-align:center;padding:14px 2px 13px}
+.stats div+div{border-left:var(--line)}
+.stats div:last-child{background:var(--gold)}
+.stats strong{display:block;line-height:1.12;font-weight:900;font-size:clamp(24px,2.65vw,34px);letter-spacing:-.045em}
+.stats span{font-size:13px;font-weight:750}
+.stats .long{font-size:clamp(17px,2.1vw,26px)}
+#pool{color:var(--teal)}
+#strip{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:7px 0 6px}
+.tile{display:grid;place-items:center;height:39px;font-size:13px;color:#716b64;border:1.5px dashed #aba493;border-radius:9px;background:#f6f1e7;font-weight:750}
+.tile.done{border:1.7px solid var(--ink);color:var(--ink);font-size:12px;background:#fff}
+.tile.rr{background:#ff8d9e}.tile.yy{background:var(--gold)}
+.hint{font-size:13px;color:var(--muted);font-weight:600;line-height:1.55}
+#groupInfo{min-height:21px}
+.chartTitle{margin:17px 0 5px;border-top:1.5px solid #d4cdbd;padding-top:14px;flex-wrap:wrap}
+.chartTitle h3{display:flex;gap:6px;align-items:center}
+.chartTitle h3:before{content:"";width:18px;height:4px;background:var(--teal);border-radius:4px}
+#theory{font-size:12px;padding:6px 9px;border:1.7px solid var(--ink);border-radius:8px}
+#theory[aria-pressed=true]{background:#ffe0e6;color:#a3193d;border-color:#bb2244}
+#chart{width:100%;display:block;overflow:visible}
+#empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#empty span{font-weight:700;background:var(--paper);color:var(--muted);font-size:13px;padding:4px 8px}
+.next{display:flex;align-items:center;justify-content:space-between;width:100%;gap:14px;margin-top:24px;padding:18px 23px;box-shadow:3px 4px var(--ink);border:var(--line);border-radius:17px;background:#e3f8f1;text-align:left}
+.next .prompt{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:-.02em}
+.next .prompt .icon{width:30px;height:30px}
+.next b{display:flex;align-items:center;gap:8px;font-size:14px}
+.next:hover{background:#b7f3e5}
+dialog{position:fixed;max-height:90dvh;max-width:min(92vw,485px);color:var(--ink);padding:24px}
+dialog::backdrop{background:#19263e80}
+dialog p,dialog label{display:block;margin:15px auto;font-weight:600}
+dialog .actions{margin-top:18px}
+dialog .actions button{font-size:15px;padding:11px}
+.close{border:var(--line);border-radius:50%;height:34px;width:34px;flex:none;font-size:21px;line-height:1}
+input{padding:11px;border:var(--line);border-radius:9px;background:white;font-weight:700;max-width:100%;min-width:0}
+input[type=range]{width:100%;padding:0;margin:15px auto;accent-color:#c7244b}
+#mixArt{display:grid;grid-template-columns:repeat(6,1fr)}
+#mixArt svg{width:100%}
+#scores{width:100%}
+#pooled{padding:15px;background:#e3f8f1;border:var(--line);border-radius:13px;font-weight:750}
+#pooled strong{font-size:22px;display:block}
+.bad{color:#ac1c3e}.good{color:var(--teal)}
+@keyframes wobble{25%{transform:rotate(6deg)}70%{transform:rotate(-6deg)}}
+@keyframes arrive{0%{transform:translate(-40%,-30%) rotate(-25deg) scale(.65)}70%{transform:translate(2%,3%) rotate(6deg)}}
+@keyframes sparkle{0%,100%{transform:scale(1)}50%{transform:scale(.68) rotate(8deg)}}
+@media(prefers-reduced-motion:no-preference){
+.mixing{animation:wobble .33s ease-in-out}
+.arrive{animation:arrive .3s ease-out}
+.glint{transform-box:fill-box;transform-origin:center;animation:sparkle 2.6s infinite}
+}
+
+.lesson{display:grid;gap:18px;align-content:start}
+.lesson p{line-height:1.65}
+.figure-head{display:flex;justify-content:center;align-items:center;gap:9px;font-size:13px;font-weight:800;margin:14px 0 8px}
+#grid{display:grid;grid-template-columns:.8fr repeat(6,1fr);gap:6px}
+#grid>*{display:grid;place-items:center;min-width:0;font-size:clamp(13px,1.4vw,17px);font-weight:850;border-radius:10px}
+#grid .axis{background:#ff8498;border:var(--line);padding:7px 0}
+#grid .yellow{background:var(--gold)}
+#grid .corner{font-size:12px}
+.cell{background:#f7f1e6;border:1.5px solid #c5b9a4;min-height:clamp(40px,4vw,52px)}
+.cell[aria-pressed=true]{background:var(--mint);border:var(--line)}
+.cell[aria-pressed=true].rr{background:#ff9ca9}
+.cell[aria-pressed=true].yy{background:#ffdf64}
+.cell.last{outline:3px solid #6646b9;outline-offset:-5px}
+#pairInfo{margin-top:13px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.event{flex-direction:column;gap:3px;background:white;border:var(--line);border-radius:12px;justify-content:center;min-height:64px;padding:7px;font-size:14px}
+.event small{font-size:13px;font-weight:650}
+.event[aria-pressed=true]{background:var(--ink);color:white}
+.event:hover:not([aria-pressed=true]){background:#fff0bd}
+.explain{background:#e4f8f1;border:var(--line);border-radius:14px;padding:15px;display:grid;gap:7px;font-size:14px}
+.explain strong{font-size:18px;font-weight:850}
+.explain.bad{background:#ffeced}
+.count{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+#selected{font-size:24px}
+#family .intro p{max-width:100%;text-wrap:pretty}
+.model{display:grid;grid-template-columns:repeat(4,1fr);border:var(--line);border-radius:12px;overflow:hidden;text-align:center}
+.model>div+div{border-left:var(--line)}
+.model b,.model strong{display:block;padding:12px 0}
+.model strong{border-top:var(--line);font-size:20px;font-weight:850}
+.model b{font-size:14px;display:grid;place-items:center;height:55px;padding:0 2px}
+.c0{background:#ff9eae}.c1{background:var(--gold)}.c2{background:var(--mint)}.c3{background:#c8b8ff}
+#solve input{flex:1;width:80px}
+#samples{display:grid;gap:14px}
+#samples .row{flex-wrap:wrap}
+#freq{display:flex;gap:12px;flex-direction:column}
+#freq>div{display:grid;grid-template-columns:30px 1fr 65px;gap:8px;align-items:center;font-size:14px;font-weight:800;text-align:right}
+.bar{height:24px;border:1.5px solid var(--ink);background:#f1ebde;position:relative;border-radius:7px;overflow:hidden}
+.bar b{display:block;height:100%}
+.bar i{position:absolute;inset:0 auto 0 0;border-left:2px dashed var(--ink)}
+#familypicks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#familypicks button{border:var(--line);border-radius:12px;font-size:18px;min-height:60px;opacity:.6}
+#familypicks [aria-pressed=true]{opacity:1;box-shadow:2px 3px var(--ink)}
+#familypicks [aria-pressed=true]:before{content:"✓ "}
+#familypicks button:disabled{opacity:.45}
+#questions{grid-template-columns:repeat(3,1fr)}
+#questions .event{font-size:13px}
+#takeaway{margin:12px 0 0;color:var(--teal)}
+@media(min-width:871px) and (max-height:805px){
+nav{min-height:68px;padding:8px 0}main{padding-top:17px}.intro{margin-bottom:16px}
+h1{font-size:44px}.intro p{margin-top:6px;font-size:15px}.panel:not(.game){padding:18px 22px}
+.stage{min-height:275px;padding-top:5px;padding-bottom:6px}#jar{max-height:268px}
+.stats{margin:12px 0}.stats div{padding:9px 0}.chartTitle{margin-top:11px;padding-top:10px}.playback{padding:18px}
+.next{margin-top:18px;padding:12px 20px}
+}
+@media(max-width:410px){#questions{gap:5px}#questions .event{font-size:11px;padding:6px 2px}#questions .event small{font-size:11px}}
+@media(max-width:1030px){
+.wrap{width:94%}nav{gap:8px}.brand{font-size:20px;gap:5px}.dice{width:38px}.brand small{font-size:9px;letter-spacing:1px}.tabs button{padding:8px 10px;font-size:13px}.tools{gap:6px}
+.panel:not(.game){padding:19px}.board{gap:17px}.stage{padding:14px 16px 14px 3px;min-height:276px}.playback{padding:18px 16px}
+#strip{gap:4px}.tile{height:33px;font-size:11px}.tile.done{font-size:11px}
+.fast{gap:7px}.fast .btn{font-size:13px}.pair{gap:9px}
+}
+@media(max-width:870px){
+.wrap{width:min(94%,680px)}nav{flex-wrap:wrap;row-gap:12px}.tabs{order:3;width:100%}.tabs button{flex:1;white-space:nowrap}
+.intro{flex-direction:column;align-items:start;gap:13px;margin-bottom:16px}
+.mix{padding:9px 13px;font-size:14px}.board{grid-template-columns:1fr;gap:20px}
+#jar{max-height:285px}.stage{padding:8px 22px 8px 10px;min-height:0}
+.slot{max-height:166px}.slot svg{max-height:140px}
+#status{font-size:17px}.stats strong{font-size:31px}.stats .long{font-size:24px}#strip{gap:6px}.tile.done{font-size:13px}
+.fast .btn{font-size:15px}.actions .btn{font-size:17px}
+main{padding-top:22px}.next{padding:17px;flex-wrap:wrap;gap:9px}
+.next .prompt{font-size:15px}.next .prompt .icon{width:24px}.next b{font-size:14px}
+#grid>*{font-size:16px}.cell{min-height:47px}
+}
+/* On smaller screens, put the event above the table and the checks below it. */
+@media(max-width:870px){
+#space .board{gap:13px}
+#space .lesson{display:contents}
+#space .lesson h2{display:none}
+#events{order:-2}
+#instruction{order:-1}
+#space .count{padding:0 4px}
+#space .explain{margin-top:4px}
+}
+@media(max-width:540px){
+.wrap{width:92%}nav{row-gap:11px}.brand small{font-size:8px}.tools>*{height:35px;min-width:35px;padding:0 6px}
+.tabs{padding:3px;gap:2px}.tabs button{font-size:12px;padding:9px 3px;gap:4px}.tabs .icon{display:none}
+h1{font-size:37px}.intro p{font-size:14px;margin-top:6px}.mix{font-size:13px;padding:7px 11px}
+.panel,dialog{border-radius:18px;box-shadow:3px 4px var(--ink)}.panel:not(.game),dialog{padding:16px}
+.stage{padding:10px 13px 10px 3px}.draws{margin-top:8px}.cap{font-size:10px;margin-bottom:5px;letter-spacing:1px}
+.slot{font-size:36px;border-radius:12px}.pair{gap:8px}#status{font-size:13px;margin-top:10px}
+.playback{padding:15px 14px 17px}.actions{gap:10px}.actions .btn{font-size:14px;gap:6px;padding:12px 4px}
+.fast{font-size:11px;margin-top:14px;gap:6px}.fast .btn{font-size:12px;padding:7px 2px}
+.stats{margin:15px 0 12px}.stats strong{font-size:24px}.stats .long{font-size:18px}.stats span{font-size:12px}
+.stats div{padding:10px 2px}#strip{gap:3px}.tile,.tile.done{font-size:10px;height:31px;border-radius:6px}
+h3{font-size:14px}.plain{font-size:12px}#empty span,.hint{font-size:12px}
+#grid{gap:4px}#grid>*{font-size:13px;border-radius:7px}.cell{min-height:39px}
+.event{font-size:13px}.event small{font-size:12px}.btn{padding:10px;font-size:14px}
+.lesson{gap:14px}.lesson p{font-size:14px}.model b{font-size:12px}
+#samples .row{gap:6px}
+}
+@media(max-width:380px){
+.brand{font-size:17px}.dice{width:31px}.brand small{font-size:7px}.tools{gap:4px}.tools>*{min-width:31px;padding:0 5px;font-size:12px}
+.tabs button{font-size:10px}.dot{width:13px;height:13px}.pair{gap:6px}
+.stage{padding-right:10px}.cap{font-size:9px}.playback{padding:13px 10px}.actions .btn{font-size:12px}.fast{font-size:10px}.fast .btn{font-size:11px}
+.stats strong{font-size:21px}.stats .long{font-size:16px}.plain{font-size:11px}
+#strip{gap:2px}.tile.done{font-size:9px}#grid>*{font-size:11px}.cell{min-height:34px}
+#theory{font-size:10px}.chartTitle h3{font-size:13px}.next .prompt{font-size:14px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="candy" viewBox="0 0 24 24"><g transform="rotate(-32 12 12)"><path fill="#ff8095" stroke="#18243d" d="M8 10 2 6v12l6-4m8-4 6-4v12l-6-4"/><circle cx="12" cy="12" r="6.2" fill="#ff5067" stroke="#18243d"/><path stroke="#fffdf7" d="M9 11q0-2 2-2"/></g></symbol>
+<symbol id="matrix" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 6 0 0 1 14 0v1m0-17a4 4 0 0 1 0 8m3 3q3 1 3 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 .5 6"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1zm9-9 5 5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="fast" viewBox="0 0 24 24"><path d="M3 5v14l9-7zM13 5v14l9-7z" fill="currentColor"/></symbol>
+<symbol id="chartIcon" viewBox="0 0 24 24"><rect x="2" y="11" width="6" height="10" rx="1" fill="#ff83a0"/><rect x="9" y="4" width="6" height="17" rx="1" fill="#ffda4d"/><rect x="16" y="8" width="6" height="13" rx="1" fill="#82e4cf"/></symbol>
+</defs>
+</svg>
+<header>
+<nav class="wrap">
+<div class="brand">
+<svg class="dice" viewBox="0 0 52 52" fill="#18243d" aria-hidden="true"><g transform="rotate(-12 26 26)">
+<rect x="5" y="5" width="42" height="42" rx="10" fill="#ffda4d" stroke="#18243d" stroke-width="3"/>
+<circle cx="16" cy="16" r="4"/><circle cx="36" cy="16" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></g></svg>
+<div>Chance Arcade<small>MG STATS · LESSON 5.3</small></div>
+</div>
+<div class="tabs">
+<button data-tab="match" aria-pressed="true"><svg class="icon"><use href="#candy"/></svg><span data-cn="糖果配对">Candy Match</span></button>
+<button data-tab="space" aria-pressed="false"><svg class="icon"><use href="#matrix"/></svg><span data-cn="样本空间">Sample Space</span></button>
+<button data-tab="family" aria-pressed="false"><svg class="icon"><use href="#people"/></svg><span data-cn="家庭规模">Family Size</span></button>
+</div>
+<div class="tools">
+<button id="sound" aria-pressed="false"><svg class="icon"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves"/></svg></button>
+<button id="lang">中文</button>
+<a href="../#simulators" id="back"><svg class="icon" style="transform:rotate(180deg)"><use href="#arrow"/></svg></a>
+</div>
+</nav>
+</header>
+<main class="wrap">
+<section id="match">
+<div class="intro row">
+<div><h1><span data-cn="糖果配对">Candy Match</span></h1>
+<p data-cn="抽一颗糖，放回摇匀，再抽一颗。两次同色就赢！">Draw a candy, put it back, then draw again. Same color wins!</p></div>
+<button class="mix"><span class="swatch"><i class="dot"></i><span class="redCount"></span></span><span class="swatch"><i class="dot y"></i><span class="yellowCount"></span></span><svg class="icon"><use href="#edit"/></svg></button>
+</div>
+<div class="board">
+<section class="panel game">
+<div class="stage">
+<svg id="jar" role="img" viewBox="0 0 294 324" stroke="#18243d" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<ellipse cx="146" cy="299" rx="114" ry="14" fill="#d97899" stroke="none"/>
+<g transform="rotate(-7 145 175)">
+<path d="M68 80V52h154v28q0 9 14 17 19 11 19 35v124q0 39-39 39H74q-39 0-39-39V132q0-24 19-35 14-8 14-17Z" fill="#fffdf7"/>
+<path d="M79 79h132q0 16 19 27 15 8 15 30v117q0 31-31 31H76q-31 0-31-31V136q0-22 15-30 19-11 19-27Z" fill="#d5f5f4" stroke="#91ced8" stroke-width="2.6"/>
+<path d="M48 248q13 22 45 22h111q28 0 38-26v14q-2 24-28 24H75q-24 0-27-22Z" fill="#8dd0db" stroke="none"/>
+<path d="M67 69h156v12H67z" fill="#85c6d8"/>
+<rect x="50" y="31" width="190" height="39" rx="12" fill="#fa4b6c"/>
+<path d="M53 47q-1-14 12-13h158q12 0 14 12z" stroke="none" fill="#ff95a4"/>
+<path d="M54 56v4q2 7 10 7h162q10-1 11-11Z" stroke="none" fill="#c7254a"/>
+<path d="M66 41v16m16-16v16m16-16v16m16-16v16m16-16v16m16-16v16m16-16v16m16-16v16m16-16v16m16-16v16m16-16v16" stroke-width="3"/>
+<path d="M80 36h46m9 0h6" stroke="#fff" stroke-width="5"/>
+<g id="sweets"></g>
+<path d="M56 174v-39q0-16 13-22M56 190v11m173 28v22q0 13-12 18" stroke="white" opacity=".83" stroke-width="9" fill="none"/>
+</g>
+<g fill="#fffdf7" stroke-width="3">
+<path class="glint" d="m24 68 5 17 13 5-13 5-5 18-5-18-14-5 14-5Z"/>
+<path class="glint" d="m248 18 6 22 19 7-19 6-6 23-6-23-18-6 18-7Z" fill="#ffda4d"/>
+<path d="m271 178 4 16 14 4-14 5-4 16-5-16-13-5 13-4Z"/>
+<path d="m29 234 3 10 9 3-9 3-3 12-3-12-10-3 10-3Z" fill="#ffda4d"/>
+</g>
+<path d="m13 35 13 12M32 21l4 15m224 65 14-10m-9 25 15-1" stroke-width="4.5"/>
+</svg>
+<div class="draws">
+<div class="pair">
+<div><div class="cap" data-cn="第一次">Draw 1</div><div class="slot" id="first">?</div></div>
+<div><div class="cap" data-cn="第二次">Draw 2</div><div class="slot" id="second">?</div></div>
+</div>
+<div id="status" role="status"></div>
+</div>
+</div>
+<div class="playback">
+<div class="row actions">
+<button class="btn dark" id="single"><svg class="icon"><use href="#play"/></svg><span data-cn="玩 1 局">Play 1 round</span></button>
+<button class="btn gold" id="ten"><svg class="icon"><use href="#fast"/></svg><span id="tenLabel"></span></button>
+</div>
+<div class="fast"><span data-cn="快速模拟">Fast forward</span><button class="btn" data-run="100">+100</button><button class="btn" data-run="1000">+1,000</button><button class="btn" data-run="10000">+10,000</button></div>
+</div>
+</section>
+<section class="panel results">
+<div class="row">
+<h2><svg class="icon"><use href="#chartIcon"/></svg><span data-cn="计分板">Scoreboard</span></h2>
+<button class="plain" id="reset"><svg class="icon"><use href="#resetIcon"/></svg><span data-cn="重置">Reset</span></button>
+</div>
+<div class="stats">
+<div><strong id="n">0</strong><span data-cn="总局数">Rounds</span></div>
+<div><strong id="wins">0</strong><span data-cn="获胜局数">Wins</span></div>
+<div><strong id="rate">—</strong><span data-cn="胜率">Win rate</span></div>
+</div>
+<div class="row"><h3 data-cn="本组前 10 局">Your first 10</h3><button class="plain" id="pool"><svg class="icon"><use href="#people"/></svg><span data-cn="全班汇总">Pool class results</span></button></div>
+<div id="strip"></div><p class="hint" id="groupInfo"></p>
+<div class="row chartTitle"><h3 data-cn="累计胜率">Running win rate</h3><button id="theory" aria-pressed="false"></button></div>
+<figure style="position:relative"><svg id="chart" role="img"></svg><div id="empty"><span data-cn="玩一局，看看胜率如何变化">Play a round to start the graph</span></div></figure>
+<p class="hint" id="takeaway" data-cn="根据大数定律，局数越多，累计胜率通常越接近理论值，但中途仍会波动。">The law of large numbers predicts that the win rate will settle near the theoretical probability over many rounds. It can still fluctuate.</p>
+</section>
+</div>
+<button class="next" data-go="space"><span class="prompt"><svg class="icon"><use href="#matrix"/></svg><span data-cn="36 种可能结果中，哪些能赢？">Which of the 36 pairs win?</span></span><b><span data-cn="探索样本空间">Explore the sample space</span><svg class="icon"><use href="#arrow"/></svg></b></button>
+</section>
+<section id="space" hidden>
+<div class="intro row">
+<div><h1><span data-cn="样本空间">Sample Space</span></h1>
+<p data-cn="每颗糖都有编号。抽后放回，所以同一颗糖可以连续抽到两次。">Each candy has an ID. With replacement, you can draw the same candy twice.</p></div>
+<button class="mix"><span class="swatch"><i class="dot"></i><span class="redCount"></span></span><span class="swatch"><i class="dot y"></i><span class="yellowCount"></span></span><svg class="icon"><use href="#edit"/></svg></button>
+</div>
+<div class="board">
+<section class="panel">
+<div class="row"><h2 data-cn="36 个等可能结果">36 equally likely pairs</h2><button id="clear" class="plain" data-cn="清空选择">Clear</button></div>
+<div class="figure-head" data-cn="第二次抽取 →">Second draw →</div>
+<div id="grid"></div>
+<p class="hint" id="pairInfo"></p>
+</section>
+<section class="panel lesson">
+<h2 data-cn="圈出一个事件">Select an event</h2>
+<div class="choices" id="events"></div>
+<p id="instruction"></p>
+<div class="count"><span data-cn="已选格数">Pairs selected</span><span id="selected"></span></div>
+<div class="row actions"><button id="checkGrid" class="btn dark" data-cn="检查选择">Check pairs</button><button id="showGrid" class="btn gold" data-cn="演示解法">Show me</button></div>
+<div id="reason" class="explain" role="status"></div>
+</section>
+</div>
+<button class="next" data-go="family"><span class="prompt"><svg class="icon"><use href="#people"/></svg><span data-cn="四个类别就一定各占四分之一吗？">Do four categories mean four equal chances?</span></span><b><span data-cn="试试家庭规模模型">Try Family Size</span><svg class="icon"><use href="#arrow"/></svg></b></button>
+</section>
+<section id="family" hidden>
+<div class="intro"><h1><span data-cn="家庭规模">Family Size</span></h1>
+<p data-cn="随机选一位母亲，记她的孩子数为 X。有四个类别，恰好有两个孩子的概率就是 1/4 吗？">Let X be the number of children of a randomly chosen mother. Do four categories mean P(X = 2) is ¼?</p></div>
+<div class="board">
+<section class="panel lesson">
+<div class="row"><h2 data-cn="概率模型">Probability model</h2><button class="plain" id="familyReset"><svg class="icon"><use href="#resetIcon"/></svg><span data-cn="重置">Reset</span></button></div>
+<div class="model" id="model"></div>
+<form id="solve" class="row">
+<label for="missing"><b>P(X = 2) =</b></label><input id="missing" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="?"><button class="btn gold" data-cn="检查">Check</button>
+</form>
+<div id="modelInfo" role="status" class="explain"></div>
+<div id="samples" hidden>
+<div class="row"><h3 id="sampleCount"></h3><button class="plain" id="sampleReset" data-cn="清空样本">Clear sample</button></div>
+<div id="freq"></div>
+<p class="hint" data-cn="色条表示样本频率，虚线表示模型概率。每次都从同一个模型独立抽取。">Bars show observed frequencies. Dashed lines show model probabilities. Each pick is independent.</p>
+<div class="row actions"><button class="btn dark" data-pick="1" data-cn="抽 1 人">Pick 1</button><button class="btn gold" data-pick="100">+100</button><button class="btn gold" data-pick="1000">+1,000</button></div>
+</div>
+</section>
+<section class="panel lesson">
+<h2 data-cn="哪些人数符合条件？">Which counts belong?</h2>
+<div class="choices" id="questions"></div>
+<p id="familyTask"></p>
+<div id="familypicks"></div>
+<div class="row actions"><button class="btn dark" id="familyCheck" data-cn="检查选择">Check event</button><button class="btn gold" id="familyShow" data-cn="演示解法">Show me</button></div>
+<div class="explain" role="status" id="familyInfo"></div>
+</section>
+</div>
+<button class="next" data-go="match"><span class="prompt"><svg class="icon"><use href="#candy"/></svg><span data-cn="换一种糖果配比，胜率会怎样？">What if you change the candy mix?</span></span><b><span data-cn="回到糖果配对">Back to Candy Match</span><svg class="icon"><use href="#arrow"/></svg></b></button>
+</section>
+</main>
+<dialog id="bag" aria-labelledby="bagTitle">
+<div class="row"><h2 id="bagTitle" data-cn="调整糖果配比">Change the mix</h2><button class="close">×</button></div>
+<p data-cn="一共 6 颗糖。拖动滑块改变红糖的数量。">Keep six candies in the jar. Slide to change how many are red.</p>
+<div id="mixArt"></div>
+<input type="range" id="range" min="0" max="6" step="1" value="4">
+<div class="row"><b id="preview"></b><button class="plain" id="original" data-cn="恢复 4 红 2 黄">Use 4 red, 2 yellow</button></div>
+<p class="hint" data-cn="更改配比会清空本次抽糖记录、全班数据和样本空间选择。">Changing the mix clears rounds, class scores and selected pairs.</p>
+<div class="row actions"><button class="btn" id="cancel" data-cn="取消">Cancel</button><button class="btn gold" id="apply" data-cn="使用新配比">Use new mix</button></div>
+</dialog>
+<dialog id="classroom" aria-labelledby="classTitle">
+<div class="row"><h2 id="classTitle" data-cn="全班汇总">Pool class results</h2><button class="close">×</button></div>
+<p id="mine"></p>
+<label for="scores" data-cn="填写其他各组在 10 局中的获胜局数，用逗号分开。只合并配比相同的小组。">Enter wins out of 10 for each other group, separated by commas. Use only groups with the same candy mix.</label>
+<input id="scores" type="text" placeholder="6, 4, 7, 5" autocomplete="off" maxlength="500">
+<p role="status" id="pooled"></p>
+<p class="hint" data-cn="这里只汇总各组前 10 局。数据仅留在当前页面，重置或刷新会清空。">Only the first 10 rounds per group count. Scores stay on this page until reset or reload.</p>
+<button class="btn dark closePool" style="width:100%" data-cn="返回游戏">Back to game</button>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const text = (id, value) => $(id).textContent = value;
+const fmt = value => value.toLocaleString('en-US');
+const pct = (x, digits=1) => (x*100).toFixed(digits).replace(/\.0+$/, '')+'%';
+const pressed = (el,on) => el.setAttribute('aria-pressed',String(on));
+function label(el,value){
+  el.setAttribute('aria-label',value);
+  el.title=value;
+}
+let zh=false, red=4, sound=false, audio;
+const t = (en,cn) => zh ? cn : en;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const code = i => i<red?'R':'Y';
+const candyID = i => code(i)+(i<red?i+1:i-red+1);
+const pair = k => code(Math.floor(k/6))+code(k%6);
+const ids = k => candyID(Math.floor(k/6))+' → '+candyID(k%6);
+const win = k => pair(k)==='RR'||pair(k)==='YY';
+const numerator = () => red**2+(6-red)**2;
+
+function beep(hit){
+  if(!sound||!audio) return;
+  [hit?523:349,hit?784:262].forEach((hz,i)=>{
+    const start=audio.currentTime+i*.085, osc=audio.createOscillator(), gain=audio.createGain();
+    osc.frequency.value=hz;
+    gain.gain.setValueAtTime(.055,start);
+    gain.gain.exponentialRampToValueAtTime(.001,start+.14);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(start);osc.stop(start+.15);
+  });
+}
+function updateSound(){
+  pressed($('sound'),sound);
+  label($('sound'),sound?t('Mute','静音'):t('Turn on sound','开启音效'));
+  $('waves').setAttribute('d',sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'m16 9 6 6m0-6-6 6');
+}
+$('sound').onclick=()=>{
+  sound=!sound;
+  if(sound){audio ||= new AudioContext();audio.resume();beep(true)}
+  updateSound();
+};
+
+// The six wrappers have unique IDs even when their colors match.
+function sweet(r,id=''){
+  const fill=r?'#ff425b':'#ffda34', dark=r?'#be2140':'#f39515', light=r?'#ff9caf':'#fff3a1';
+  return `<g stroke="#18243d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M33 25 7 14l3 10-7 5 6 6-5 11 25-5m46-17 26-11-3 10 7 5-6 7 5 10-28-5" fill="${fill}"/>
+    <path d="m13 28 14 4-13 5m81-10-14 5 13 4" fill="none" stroke-width="2.3"/>
+    <rect x="24" y="5" width="60" height="54" rx="17" fill="${dark}"/>
+    <rect x="26" y="7" width="55" height="45" rx="15" fill="${fill}" stroke="none"/>
+    <path d="M30 28q1-17 16-17h16q8 0 12 6-23-3-44 11Z" stroke="none" fill="${light}"/>
+    <path d="M35 19q3-5 10-5m5 0h2" fill="none" stroke="white" stroke-width="4"/>
+    ${id?`<text x="54" y="41" font-size="23" text-anchor="middle" font-weight="900" stroke="none" fill="#18243d">${id}</text>`:
+    `<g fill="#18243d" stroke="none"><ellipse cx="43" cy="31" rx="2.8" ry="4.6"/><ellipse cx="65" cy="31" rx="2.8" ry="4.6"/></g>
+    <path d="M49 37q5 7 10 0" stroke-width="2.6" fill="none"/>`}
+    </g>`;
+}
+const wrapper = (r,id) => `<svg viewBox="0 0 108 64" aria-hidden="true">${sweet(r,id)}</svg>`;
+function drawJar(){
+  const positions=[[100,132,-15],[191,129,12],[192,182,-12],[99,237,10],[98,184,9],[191,237,-11]];
+  $('sweets').innerHTML=positions.map(([x,y,angle],i)=>
+    `<g transform="translate(${x} ${y}) rotate(${angle}) scale(.86) translate(-54 -32)">${sweet(i<red)}</g>`).join('');
+  label($('jar'),t(`Jar with ${red} red and ${6-red} yellow candies`,`糖罐里有 ${red} 颗红糖、${6-red} 颗黄糖`));
+  all('.redCount').forEach(el=>el.textContent=t(red+' red',red+' 红'));
+  all('.yellowCount').forEach(el=>el.textContent=t((6-red)+' yellow',(6-red)+' 黄'));
+  all('.mix').forEach(el=>label(el,t(`Change mix, ${red} red and ${6-red} yellow`,`修改配比，${red} 红 ${6-red} 黄`)));
+}
+function preview(){
+  const r=Number($('range').value);
+  $('mixArt').innerHTML=Array.from({length:6},(_,i)=>wrapper(i<r)).join('');
+  text('preview',t(`${r} red · ${6-r} yellow`,`${r} 红 · ${6-r} 黄`));
+  $('apply').disabled=r===red;
+}
+$('range').oninput=preview;
+$('original').onclick=()=>{$('range').value=4;preview()};
+all('.mix').forEach(btn=>btn.onclick=()=>{$('range').value=red;preview();$('bag').showModal()});
+$('cancel').onclick=()=>$('bag').close();
+$('apply').onclick=()=>{
+  red=Number($('range').value);
+  $('bag').close();drawJar();resetGame();
+};
+all('dialog .close,.closePool').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+// One round draws two independent, equally likely candy IDs.
+// Save the first ten plus a bounded running-rate series for the graph.
+function freshGame(){
+  return {n:0,wins:0,first:[],last:null,points:[],stride:1,reveal:false};
+}
+let game=freshGame(), pending=null, timer;
+const pick = n => Math.floor(Math.random()*n);
+const groupWins = () => game.first.filter(win).length;
+function record(k){
+  game.n++;
+  if(win(k))game.wins++;
+  if(game.n<=10)game.first.push(k);
+  game.last=k;
+  if(game.n%game.stride===0)game.points.push([game.n,game.wins/game.n]);
+  if(game.points.length>1800){
+    game.stride*=2;
+    game.points=game.points.filter(([n])=>n===1||n%game.stride===0);
+  }
+}
+function graph(){
+  if($('match').hidden)return;
+  const w=Math.max(220,$('chart').clientWidth), h=w<350?120:140;
+  const left=43, width=w-left-14, top=10, bottom=h-24;
+  const max=Math.max(10,game.n);
+  const x=n=>left+width*n/max, y=r=>bottom-(bottom-top)*r;
+  let html='';
+  for(const p of [0,.25,.5,.75,1]){
+    html+=`<path d="M${left} ${y(p)}h${width}" stroke="#d5cebf" stroke-dasharray="${p? '4 3':'none'}"/>
+      <text x="${left-6}" y="${y(p)+4}" text-anchor="end">${pct(p)}</text>`;
+  }
+  for(const n of [0,Math.floor(max/2),max]){
+    html+=`<text x="${x(n)}" y="${h-4}" text-anchor="${n===max?'end':'middle'}">${fmt(n)}</text>`;
+  }
+  if(game.reveal){
+    html+=`<path d="M${left} ${y(numerator()/36)}h${width}" stroke="#c2244d" stroke-dasharray="6 4" stroke-width="2.5"/>`;
+  }
+  if(game.n){
+    const points=[...game.points,[game.n,game.wins/game.n]];
+    html+=`<polyline points="${points.map(([n,r])=>x(n).toFixed(1)+','+y(r).toFixed(1)).join(' ')}" stroke="#007462" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+    <circle cx="${x(game.n)}" cy="${y(game.wins/game.n)}" r="4.5" fill="#007462" stroke="#fffdf7" stroke-width="1.5"/>`;
+  }
+  $('chart').setAttribute('viewBox',`0 0 ${w} ${h}`);
+  $('chart').innerHTML=`<g font-size="11" font-weight="650" fill="#515c70">${html}</g>`;
+  label($('chart'),t('Rounds on the horizontal axis, running win rate on the vertical axis','横轴为总局数，纵轴为累计胜率'));
+  $('empty').hidden=game.n>0||game.reveal;
+  $('takeaway').hidden=!game.reveal||game.n<10;
+}
+new ResizeObserver(graph).observe($('chart'));
+function slot(id,i,animate){
+  const el=$(id);
+  el.className='slot'+(i==null?'':' filled')+(animate?' arrive':'');
+  if(i==null){el.textContent='?';el.removeAttribute('aria-label');return}
+  el.innerHTML=wrapper(i<red,candyID(i));
+  el.setAttribute('aria-label',candyID(i));
+}
+function stage(animate=false){
+  const k=game.last;
+  slot('first',pending!==null?pending:k===null?null:Math.floor(k/6),animate&&pending!==null);
+  slot('second',pending!==null||k===null?null:k%6,animate&&pending===null);
+  if(animate){
+    // A projector or a background browser can suspend CSS animations.
+    clearTimeout(stage.cleanup);
+    stage.cleanup=setTimeout(()=>all('.arrive').forEach(el=>el.classList.remove('arrive')),340);
+  }
+  $('status').classList.toggle('win',pending===null&&k!==null&&win(k));
+  if(pending!==null)text('status',t('Put it back & mix…','放回糖果，摇匀…'));
+  else if(k===null)text('status',t('Will they match?','会抽到同色吗？'));
+  else text('status',pair(k)+' · '+(win(k)?t('Match! You win!','同色，赢了！'):t('No match','不同色')));
+  all('.playback button,.mix,[data-tab],[data-go],#pool').forEach(btn=>btn.disabled=pending!==null);
+}
+function scoreboard(){
+  const {n,wins,first,reveal}=game;
+  for(const [id,value] of [['n',fmt(n)],['wins',fmt(wins)],['rate',n?pct(wins/n):'—']]){
+    text(id,value);$(id).classList.toggle('long',value.length>6);
+  }
+  text('tenLabel',n>0&&n<10?t('Finish 10','补满 10 局'):t('Play 10','玩 10 局'));
+  $('strip').innerHTML=Array.from({length:10},(_,i)=>{
+    if(i>=first.length)return `<span class="tile">${i+1}</span>`;
+    const k=first[i], result=pair(k);
+    return `<span class="tile done ${result.toLowerCase()}" title="${i+1} · ${ids(k)}">${result}</span>`;
+  }).join('');
+  text('groupInfo',first.length===0?t('R = red, Y = yellow. Keep track of your first 10 rounds.','R 代表红色，Y 代表黄色。这里保留本组前 10 局。'):
+    t(`${groupWins()} win${groupWins()===1?'':'s'} in ${first.length} round${first.length===1?'':'s'} · ${pct(groupWins()/first.length)}${first.length<10?' so far':''}`,
+      `本组已记录 ${first.length} 局，赢了 ${groupWins()} 局 · 胜率 ${pct(groupWins()/first.length)}`));
+  pressed($('theory'),reveal);
+  text('theory',reveal?t('Theory ','理论值 ')+pct(numerator()/36,2):t('Show theory','显示理论值'));
+  label($('theory'),reveal?t('Hide theoretical probability','隐藏理论概率'):t('Show theoretical probability','显示理论概率'));
+  graph();
+}
+function play(n){
+  if(pending!==null)return;
+  if(n===1&&!reduced.matches){
+    pending=pick(6);
+    stage(true);
+    $('jar').classList.add('mixing');
+    timer=setTimeout(()=>{
+      $('jar').classList.remove('mixing');
+      record(6*pending+pick(6));pending=null;
+      stage(true);scoreboard();beep(win(game.last));
+    },780);
+    return;
+  }
+  for(let j=0;j<n;j++)record(6*pick(6)+pick(6));
+  stage(true);scoreboard();beep(win(game.last));
+}
+function resetGame(){
+  clearTimeout(timer);pending=null;$('jar').classList.remove('mixing');
+  game=freshGame();$('scores').value='';
+  stage();scoreboard();resetGrid();
+}
+$('single').onclick=()=>play(1);
+$('ten').onclick=()=>play(game.n<10?10-game.n:10);
+all('[data-run]').forEach(btn=>btn.onclick=()=>play(Number(btn.dataset.run)));
+$('reset').onclick=resetGame;
+$('theory').onclick=()=>{game.reveal=!game.reveal;scoreboard()};
+function pool(){
+  const complete=game.n>=10;
+  text('mine',complete?t(`Your group is included once (${groupWins()}/10).`,`已计入本组成绩（${groupWins()}/10），无需重复填写。`):
+    t(`Your group will be included after 10 rounds. You have played ${game.n}.`,`本组已玩 ${game.n} 局，完成 10 局后会自动计入。`));
+  const raw=$('scores').value.trim(), entries=raw?raw.split(/[\s,，、;；]+/).filter(Boolean):[];
+  const invalid=(raw&&!entries.length)||entries.some(s=>!/^([0-9]|10)$/.test(s));
+  $('pooled').classList.toggle('bad',!!invalid);
+  if(invalid){text('pooled',t('Use whole numbers from 0 to 10.','请填写 0 到 10 之间的整数。'));return}
+  const groups=entries.length+Number(complete);
+  const wins=entries.reduce((sum,s)=>sum+Number(s),complete?groupWins():0);
+  if(!groups){text('pooled',t('No complete groups yet.','还没有完整的 10 局成绩。'));return}
+  $('pooled').innerHTML=t(`${groups} group${groups===1?'':'s'} · class win rate`,`共 ${groups} 组 · 全班胜率`)+
+    `<strong>${wins} / ${10*groups} ${(wins*10000)%(10*groups)===0?'=':'≈'} ${pct(wins/(10*groups),2)}</strong>`;
+}
+$('pool').onclick=()=>{pool();$('classroom').showModal()};
+$('scores').oninput=pool;
+
+// Each cell is a distinct ordered pair. A color pattern can span many cells.
+let eventIndex=0, selected=new Set(), gridResult='';
+const eventTests=[k=>pair(k)==='RR',k=>pair(k)==='YY',win,k=>!win(k)];
+const keys=Array.from({length:36},(_,i)=>i);
+function eventNames(){
+  return [[t('Both red','都是红色'),'P(RR)'],[t('Both yellow','都是黄色'),'P(YY)'],
+          [t('Match','同色'),'P(RR ∪ YY)'],[t('No match','不同色'),t('P(Matchᶜ)','P(同色ᶜ)')]];
+}
+function choices(id,items,index,onSelect){
+  $(id).innerHTML=items.map(([title,sub],i)=>`<button class="event" aria-pressed="${i===index}">${title}<small>${sub}</small></button>`).join('');
+  Array.from($(id).children).forEach((btn,i)=>btn.onclick=()=>onSelect(i));
+}
+function gridFeedback(){
+  const y=6-red, rr=red*red, yy=y*y, total=rr+yy;
+  const names=eventNames();
+  text('instruction',t(`Tap every cell for “${names[eventIndex][0]}”, then check your selection.`,`点选所有符合“${names[eventIndex][0]}”的格子，再检查选择。`));
+  text('selected',selected.size+' / 36');
+  $('reason').className='explain';
+  if(!gridResult){
+    $('reason').innerHTML=t('Read the first draw by row and the second by column. Each cell has probability 1/36. Letters show colors and numbers identify individual candies.','行表示第一次抽取，列表示第二次。每格的概率是 1/36。字母代表颜色，数字区分同色糖果。');
+    return;
+  }
+  if(gridResult==='wrong'){
+    const extra=[...selected].filter(k=>!eventTests[eventIndex](k)).length;
+    $('reason').classList.add('bad');
+    text('reason',extra?t(`${extra} selected pairs do not fit. Check the row and column colors.`,`有 ${extra} 格不符合条件，再看看行和列的颜色。`):
+      t('Every selected pair fits, but some are missing. Remember that a candy can pair with itself.','还有符合条件的格子没选。放回后，同一颗糖可以再次被抽到。'));
+    return;
+  }
+  const value=[rr,yy,total,36-total][eventIndex];
+  const equation=[`P(RR) = (${red}/6) × (${red}/6)`,`P(YY) = (${y}/6) × (${y}/6)`,
+    `P(RR ∪ YY) = ${rr}/36 + ${yy}/36`,`P(${t('no match','不同色')}) = 1 − ${total}/36`][eventIndex];
+  const note=eventIndex<2?t('AND (∩) means both draws must be the specified color. With replacement the draws are independent, so multiply.','交集（∩）要求两次都符合条件。放回使两次抽取独立，因此概率相乘。'):
+    eventIndex===2?t('OR (∪) accepts either color match. RR and YY cannot happen together, so add their probabilities.','并集（∪）包含红红和黄黄。两者互斥，概率可以直接相加。'):
+    t('A mismatch is the complement of a match. Together their probabilities add up to 1.','不同色与同色互为补集，两个事件的概率之和为 1。');
+  $('reason').innerHTML=`<b>${gridResult==='right'?t('Correct! ','答对了！') : ''}${equation}</b><strong>= ${value}/36 ${value*100%36?'≈':'='} ${pct(value/36,2)}</strong>${note}`;
+}
+function paintGrid(){
+  all('.cell').forEach((btn,k)=>pressed(btn,selected.has(k)));
+  gridFeedback();
+}
+function renderGrid(){
+  choices('events',eventNames(),eventIndex,i=>{
+    eventIndex=i;selected.clear();gridResult='';renderGrid();
+    $('events').children[i].focus({preventScroll:true});
+  });
+  const axis=i=>`<span class="axis ${i<red?'':'yellow'}">${candyID(i)}</span>`;
+  let html=`<span class="corner">${t('1st ↓','首次 ↓')}</span>`;
+  for(let i=0;i<6;i++)html+=axis(i);
+  for(const k of keys){
+    if(k%6===0)html+=axis(k/6);
+    html+=`<button class="cell ${pair(k).toLowerCase()} ${k===game.last?'last':''}" title="${ids(k)}" aria-label="${ids(k)}">${pair(k)}</button>`;
+  }
+  $('grid').innerHTML=html;
+  all('.cell').forEach((btn,k)=>btn.onclick=()=>{
+    if(selected.has(k))selected.delete(k);else selected.add(k);
+    gridResult='';paintGrid();
+  });
+  text('pairInfo',game.last===null?t('R = red · Y = yellow. RY means red first, then yellow.','R 为红色，Y 为黄色。RY 表示先红后黄。'):
+    t('Purple outline · last round ','紫色边框表示上一局 ')+ids(game.last));
+  paintGrid();
+}
+function resetGrid(){eventIndex=0;selected.clear();gridResult='';renderGrid()}
+$('clear').onclick=()=>{selected.clear();gridResult='';paintGrid()};
+$('checkGrid').onclick=()=>{
+  gridResult=keys.every(k=>selected.has(k)===eventTests[eventIndex](k))?'right':'wrong';
+  gridFeedback();
+};
+$('showGrid').onclick=()=>{
+  selected=new Set(keys.filter(eventTests[eventIndex]));gridResult='show';paintGrid();
+};
+
+// Family size has unequal category probabilities. Use 100 equiprobable tickets.
+const weights=[22,41,24,13], sizes=['1','2','3','4+'];
+let solved=false, attempted=false, counts=[0,0,0,0], question=0, answers=new Set(), verdict='';
+const targets=[[0],[0,1],[0,1,2]];
+function familyQuestions(){
+  return [[t('Fewer than 2','少于 2 个'),'P(X < 2)'],[t('1 or 2','1 个或 2 个'),'P(X ∈ {1, 2})'],
+    [t('Not 4 or more','不满 4 个'),'P(X < 4)']];
+}
+function model(){
+  $('model').innerHTML=weights.map((p,i)=>`<div><b class="c${i}">${sizes[i]} ${t(i?'children':'child','个孩子')}</b><strong>${i===1&&!solved?'?':(p/100).toFixed(2)}</strong></div>`).join('');
+  $('solve').hidden=solved;
+  $('samples').hidden=!solved;
+  $('modelInfo').className='explain';
+  if(solved){
+    $('modelInfo').innerHTML=`<strong>1 − (0.22 + 0.24 + 0.13) = 0.41</strong>${t('The four categories have different probabilities. A quarter each would require equally likely categories. Try sampling from this model.','四个类别的概率不同。只有等可能时，每类才各占四分之一。试着按这个模型抽样。')}`;
+  }else if(attempted){
+    $('modelInfo').classList.add('bad');
+    text('modelInfo',t('These categories are not equally likely. The known probabilities add to 0.59. What is left out of 1?','四类并不等可能。已知三项之和为 0.59，离 1 还差多少？'));
+  }else{
+    text('modelInfo',t('The probabilities must add to 1. Enter the missing probability as a decimal or percentage.','各类概率之和为 1。请用小数或百分数填入缺失的概率。'));
+  }
+}
+function frequencies(){
+  const n=counts.reduce((a,b)=>a+b,0);
+  text('sampleCount',t('Sample size ','样本量 ')+fmt(n));
+  $('freq').innerHTML=counts.map((c,i)=>{
+    const percent=n?pct(c/n):'0%';
+    return `<div title="${fmt(c)} / ${fmt(n)}"><span>${sizes[i]}</span><div class="bar"><b class="c${i}" style="width:${percent}"></b><i style="left:${weights[i]}%"></i></div><span>${n?percent:'—'}</span></div>`;
+  }).join('');
+}
+function familyFeedback(){
+  const el=$('familyInfo');
+  el.className='explain';
+  if(!solved){
+    el.textContent=t('Complete the probability model first.','请先补全概率模型。');return;
+  }
+  if(!verdict){
+    el.textContent=t('Select all counts that fit the event. Each category can be counted only once.','选择所有符合条件的人数。每个类别只能计入一次。');return;
+  }
+  if(verdict==='wrong'){
+    el.classList.add('bad');
+    el.textContent=[
+      t('Is 2 strictly less than 2? Start with the smallest count.','2 严格小于 2 吗？从最小的人数开始看。'),
+      t('OR includes either of the two counts.','“或”包括两种可能的人数。'),
+      t('Exclude the entire 4+ category. Which counts remain?','排除整个 4+ 类别，还剩哪些人数？')
+    ][question];
+    return;
+  }
+  const formula=['P(X < 2) = P(X = 1) = 0.22','P(X ∈ {1, 2}) = 0.22 + 0.41 = 0.63','P(X < 4) = 1 − P(X ≥ 4) = 0.87'][question];
+  const tip=[
+    t('The only possible count below 2 in this model is 1.','模型中小于 2 的人数只有 1。'),
+    t('The events X = 1 and X = 2 are disjoint. Add their probabilities.','恰好 1 个和恰好 2 个孩子是互斥事件，概率直接相加。'),
+    t('Use the complement rule. Subtract 0.13 for the 4+ category from 1.','使用补集法则，从 1 减去 4 个及以上的概率 0.13。')
+  ][question];
+  el.innerHTML=`<b>${verdict==='right'?t('Correct!','答对了！'):t('Solution','解法')}</b><strong>${formula}</strong>${tip}`;
+}
+function markFamily(){
+  all('#familypicks button').forEach((btn,i)=>pressed(btn,answers.has(i)));
+  familyFeedback();
+}
+function familyEvent(){
+  const tasks=familyQuestions();
+  choices('questions',tasks,question,i=>{
+    question=i;answers.clear();verdict='';familyEvent();
+    $('questions').children[i].focus({preventScroll:true});
+  });
+  $('familyCheck').disabled=$('familyShow').disabled=!solved;
+  text('familyTask',t('Select counts for ','请选择对应的孩子数 · ')+tasks[question][1]);
+  $('familypicks').innerHTML=sizes.map((v,i)=>`<button class="c${i}" ${solved?'':'disabled'}>${v}</button>`).join('');
+  all('#familypicks button').forEach((btn,i)=>btn.onclick=()=>{
+    if(answers.has(i))answers.delete(i);else answers.add(i);
+    verdict='';markFamily();
+  });
+  markFamily();
+}
+function renderFamily(){model();frequencies();familyEvent()}
+$('solve').onsubmit=e=>{
+  e.preventDefault();
+  const raw=$('missing').value.normalize('NFKC').trim().replace(',','.');
+  solved=/^(?:0?\.410*|41(?:\.0+)?\s*%)$/.test(raw);
+  attempted=true;
+  renderFamily();
+  if(!solved)$('missing').select();
+};
+all('[data-pick]').forEach(btn=>btn.onclick=()=>{
+  for(let i=0;i<Number(btn.dataset.pick);i++){
+    let ticket=pick(100), bin=0;
+    while(ticket>=weights[bin])ticket-=weights[bin++];
+    counts[bin]++;
+  }
+  frequencies();
+});
+$('sampleReset').onclick=()=>{counts.fill(0);frequencies()};
+$('familyReset').onclick=()=>{
+  attempted=solved=false;question=0;answers.clear();verdict='';counts.fill(0);
+  $('missing').value='';renderFamily();
+};
+$('familyCheck').onclick=()=>{
+  verdict=targets[question].length===answers.size&&targets[question].every(v=>answers.has(v))?'right':'wrong';
+  familyFeedback();
+};
+$('familyShow').onclick=()=>{answers=new Set(targets[question]);verdict='show';markFamily()};
+
+function navigate(id){
+  all('[data-tab]').forEach(btn=>{
+    const on=btn.dataset.tab===id;
+    pressed(btn,on);
+    $(btn.dataset.tab).hidden=!on;
+  });
+  if(id==='match')graph();
+  if(id==='space')renderGrid();
+  window.scrollTo(0,0);
+}
+all('[data-tab],[data-go]').forEach(btn=>btn.onclick=()=>navigate(btn.dataset.tab||btn.dataset.go));
+const copy=all('[data-cn]').map(el=>[el,el.textContent]);
+function translate(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  copy.forEach(([el,en])=>el.textContent=t(en,el.dataset.cn));
+  text('lang',t('中文','EN'));
+  label($('back'),t('Back to simulators','返回模拟器列表'));
+  label($('range'),t('Red candies','红糖数量'));
+  all('.close').forEach(btn=>label(btn,t('Close','关闭')));
+  updateSound();drawJar();stage();scoreboard();renderGrid();renderFamily();
+}
+$('lang').onclick=()=>{zh=!zh;translate()};
+translate();
+</script>
+</body>
+</html>

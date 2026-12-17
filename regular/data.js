@@ -2,12 +2,40 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-16',
+  updatedAt: '2026-12-17',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
    */
   simulators: [
+    {
+      id: 'candy-match',
+      unit: 'unit-5',
+      unitNum: 5,
+      unitLabel: 'Unit 5 · Lesson 5.3',
+      titleZh: '糖果配对 · 概率基本法则',
+      titleEn: 'Candy Match — Rules for Probability',
+      desc: '4 颗红糖、2 颗黄糖，放回再抽，两次同色就赢。先玩 10 局，再用 6 × 6 样本空间找出所有赢法，最后挑战家庭规模概率模型。',
+      tags: ['Unit 5 概率', '样本空间', '补集与加法', 'Classnote 5.3'],
+      path: 'simulators/rules-for-probability.html',
+      isNew: true,
+      symbol: '∩',
+      svg: `<svg viewBox="0 0 260 112" aria-hidden="true" stroke="#18243d" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+        <g transform="rotate(-17 72 55)">
+          <path d="M50 47 14 32l6 16-9 8 9 9-5 14 35-13m45-20 35-15-7 17 9 7-8 9 5 14-35-12" fill="#ff4765"/>
+          <rect x="39" y="24" width="66" height="64" rx="19" fill="#ff4765"/>
+          <path d="M48 44q2-12 15-12" fill="none" stroke="white" stroke-width="5"/>
+          <path d="M59 51v7m25-7v7m-19 6q6 8 13 0" fill="none" stroke-width="4"/>
+        </g>
+        <g transform="rotate(14 191 59)">
+          <path d="M171 51 138 38l5 14-8 8 8 8-5 13 34-12m40-18 33-14-4 14 7 8-7 9 5 13-33-12" fill="#ffda4d"/>
+          <rect x="161" y="30" width="60" height="59" rx="18" fill="#ffda4d"/>
+          <path d="M169 47q2-9 14-10" fill="none" stroke="white" stroke-width="5"/>
+          <path d="M180 55v6m23-6v6m-18 6q6 7 12 0" fill="none" stroke-width="4"/>
+        </g>
+        <path d="m139 6 4 13 12 4-12 4-4 13-4-13-12-4 12-4Z" fill="#82e4cf"/>
+      </svg>`
+    },
     {
       id: 'chance-arcade',
       unit: 'unit-5',
@@ -688,7 +716,7 @@ window.MG_REGULAR_STATS = {
       lessons: [
         { code: '5.1', en: 'Introducing Probability', zh: '随机性与概率入门' },
         { code: '5.2', en: 'Simulation', zh: '用模拟实验估计概率', simulatorId: 'chance-arcade' },
-        { code: '5.3', en: 'Rules for Probability', zh: '概率基本法则' },
+        { code: '5.3', en: 'Rules for Probability', zh: '概率基本法则', simulatorId: 'candy-match' },
         { code: '5.4', en: 'The Addition Rule', zh: '概率加法公式与互斥事件' },
         { code: '5.5', en: 'Conditional Probability and Independence', zh: '条件概率与事件独立性' },
         { code: '5.6', en: 'Tree Diagrams', zh: '树状图与多阶段概率计算' }
