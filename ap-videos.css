@@ -1,0 +1,36 @@
+.ap-links { flex-wrap: wrap; justify-content: center; }
+@media (max-width: 960px) {
+  .site-header:has(.ap-links) .header-inner { flex-direction: column; gap: 9px; padding-block: 10px; }
+  .site-nav.ap-links { display: flex; gap: 2px 6px; }
+  .ap-links a { padding: 7px 6px; }
+}
+@media (max-width: 480px) {
+  .site-nav.ap-links { display: grid; grid-template-columns: repeat(6,1fr); gap: 2px; }
+  .ap-links a { grid-column: span 2; padding: 5px 0; }
+  .ap-links a:nth-child(n+4) { grid-column: span 3; }
+}
+.video-shortcut { position: relative; z-index: 2; color: var(--navy); font-size: 13px; font-weight: 700; padding: 6px; }
+.video-shortcut:hover, .movies .foot a:hover { text-decoration: underline; }
+.movies { width: 100%; }
+.movies h1 { margin: 5px 0; font-size: clamp(26px,3vw,36px); }
+.movies .intro { margin: 0 0 24px; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.film-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.film-grid article { display: flex; flex-direction: column; scroll-margin-top: 158px; background: white; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.film-grid article:target { outline: 2px solid var(--navy); outline-offset: 2px; }
+.film-grid video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #faf8ee; }
+.movies .detail { flex: 1; display: flex; flex-direction: column; padding: 18px; }
+.movies .edition { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 10px; }
+.movies .edition a { flex: 1; padding: 10px 0; font-size: 13px; font-weight: 700; text-align: center; border-radius: 7px; }
+.movies .edition span { font-variant-numeric: tabular-nums; font-size: 12px; margin-left: 3px; }
+.movies .edition [aria-pressed=true] { background: white; color: var(--navy-2); box-shadow: 0 1px 4px #0a2a6620; }
+.movies h2 { margin: 21px 0 4px; font-size: 21px; }
+.movies .en { font-size: 13px; color: var(--ink-3); margin: 0; line-height: 1.5; }
+.movies .summary { font-size: 15px; color: var(--ink-2); line-height: 1.7; margin: 14px 0 20px; }
+.movies .foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-soft); color: var(--navy-2); font-weight: 700; font-size: 13px; }
+@media (max-width: 1060px) {
+  .film-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 735px) {
+  .film-grid { grid-template-columns: minmax(0,1fr); }
+  .movies .detail { padding: 14px; }
+}
