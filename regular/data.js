@@ -2,12 +2,38 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-20',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
    */
   simulators: [
+    {
+      id: 'introducing-probability',
+      unit: 'unit-5',
+      unitNum: 5,
+      unitLabel: 'Unit 5 · Lesson 5.1',
+      titleZh: '概率初探',
+      titleEn: 'Introducing Probability',
+      desc: '连续 5 次正面，第 6 次更可能是哪一面？抛硬币观察频率，再数一数两枚骰子掷出点数和 7 的组合。',
+      tags: ['Unit 5 概率', '相对频率', '样本空间', 'Classnote 5.1'],
+      path: 'simulators/introducing-probability.html',
+      isNew: true,
+      symbol: '½',
+      svg: `<svg viewBox="0 0 260 112" aria-hidden="true" fill="none" stroke="#192339" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+        <circle cx="75" cy="60" r="43" fill="#eea13d"/>
+        <circle cx="75" cy="54" r="43" fill="#ffdb64"/>
+        <circle cx="75" cy="54" r="34" stroke="#c68628" stroke-width="2"/>
+        <circle cx="75" cy="54" r="12" fill="#ed953b"/>
+        <path d="M75 30v5m0 38v5M51 54h5m38 0h5M58 37l4 4m26 26 4 4m0-34-4 4M62 67l-4 4"/>
+        <g transform="rotate(13 182 58)">
+          <rect x="146" y="24" width="72" height="72" rx="15" fill="#78dfce"/>
+          <rect x="146" y="18" width="72" height="72" rx="15" fill="#fff"/>
+          <path stroke-width="11" d="M163 35h0m38 0h0m-19 19h0m-19 19h0m38 0h0"/>
+        </g>
+        <path d="m133 7 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#78dfce"/>
+      </svg>`
+    },
     {
       id: 'candy-match',
       unit: 'unit-5',
@@ -267,6 +293,7 @@ window.MG_REGULAR_STATS = {
       titleZh: '概率入门',
       desc: '课堂笔记与练习',
       uploadedOn: '2026-12-15',
+      simulatorId: 'introducing-probability',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-5-1.pdf', version: '7e8093f28ef7', download: 'Classnotes 5.1 Introducing Probability.pdf', isHw: false, isAk: false },
         { label: 'Homework', href: 'materials/homework-5-1.pdf', version: '8d33b7e684ea', download: 'Homework 5.1 Introducing Probability.pdf', isHw: true, isAk: false }
@@ -708,7 +735,7 @@ window.MG_REGULAR_STATS = {
       title: 'Unit 5 · Probability',
       sub: '随机现象、模拟与概率运算规则',
       lessons: [
-        { code: '5.1', en: 'Introducing Probability', zh: '随机性与概率入门' },
+        { code: '5.1', en: 'Introducing Probability', zh: '随机性与概率入门', simulatorId: 'introducing-probability' },
         { code: '5.2', en: 'Simulation', zh: '用模拟实验估计概率', simulatorId: 'chance-arcade' },
         { code: '5.3', en: 'Rules for Probability', zh: '概率基本法则', simulatorId: 'candy-match' },
         { code: '5.4', en: 'The Addition Rule', zh: '概率加法公式与互斥事件' },
