@@ -42,7 +42,7 @@ window.MG_AP_HOMEWORK = {
       updatedLabel: "答案更新 · 12/21",
       files: [
         { label: "作业", href: "materials/homework/1218-u3-test-summary.pdf", download: "1218 U3 Test Summary.pdf" },
-        { label: "答案（AK）", href: "materials/homework/1218-u3-test-summary-ak.pdf", download: "1218 U3 Test Summary_AK.pdf", isAk: true }
+        { label: "答案（AK）", href: "materials/homework/1218-u3-test-summary-ak.pdf?v=50a39946", download: "1218 U3 Test Summary_AK.pdf", isAk: true }
       ]
     },
     {
