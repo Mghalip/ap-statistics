@@ -2,7 +2,7 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-20',
+  updatedAt: '2026-12-21',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
@@ -262,9 +262,10 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Rules for Probability',
       titleZh: '概率基本法则',
       desc: '课后作业 · 样本空间、概率模型与补集',
-      uploadedOn: '2026-12-18',
+      uploadedOn: '2026-12-21',
       files: [
-        { label: 'Homework', href: 'materials/homework-5-3.pdf', version: '68c42e9817e6', download: 'Homework 5.3 Rules for Probability.pdf', isHw: true, isAk: false }
+        { label: 'Homework', href: 'materials/homework-5-3.pdf', version: '68c42e9817e6', download: 'Homework 5.3 Rules for Probability.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-5-3-ak.pdf', version: '9b94c68939db', download: 'Homework 5.3 Rules for Probability AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -276,11 +277,12 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Simulation',
       titleZh: '用模拟实验估计概率',
       desc: '课堂笔记与练习 · 含配套模拟器',
-      uploadedOn: '2026-12-17',
+      uploadedOn: '2026-12-21',
       simulatorId: 'chance-arcade',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-5-2.pdf', version: '21ce5fba6b22', download: 'Classnotes 5.2 Simulation.pdf', isHw: false, isAk: false },
-        { label: 'Homework', href: 'materials/homework-5-2.pdf', version: '6daa30afd508', download: 'Homework 5.2 Simulation.pdf', isHw: true, isAk: false }
+        { label: 'Homework', href: 'materials/homework-5-2.pdf', version: '6daa30afd508', download: 'Homework 5.2 Simulation.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-5-2-ak.pdf', version: '12b942a8a305', download: 'Homework 5.2 Simulation AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
@@ -292,11 +294,12 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Introducing Probability',
       titleZh: '概率入门',
       desc: '课堂笔记与练习',
-      uploadedOn: '2026-12-15',
+      uploadedOn: '2026-12-21',
       simulatorId: 'introducing-probability',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-5-1.pdf', version: '7e8093f28ef7', download: 'Classnotes 5.1 Introducing Probability.pdf', isHw: false, isAk: false },
-        { label: 'Homework', href: 'materials/homework-5-1.pdf', version: '8d33b7e684ea', download: 'Homework 5.1 Introducing Probability.pdf', isHw: true, isAk: false }
+        { label: 'Homework', href: 'materials/homework-5-1.pdf', version: '8d33b7e684ea', download: 'Homework 5.1 Introducing Probability.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-5-1-ak.pdf', version: '7aaecb7f76b1', download: 'Homework 5.1 Introducing Probability AK.pdf', isHw: true, isAk: true }
       ]
     },
     // Unit 3（当前进度：3.4）
