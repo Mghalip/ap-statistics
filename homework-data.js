@@ -21,7 +21,7 @@
  */
 
 window.MG_AP_HOMEWORK = {
-  updatedAt: "2026-12-19",
+  updatedAt: "2026-12-21",
 
   units: [
     { id: "unit-3", title: "Unit 3", sub: "抽样分布与比例推断" },
@@ -39,9 +39,10 @@ window.MG_AP_HOMEWORK = {
       titleZh: "比例假设检验综合练习",
       desc: "单总体与双总体比例检验、两类错误与检验功效 · 20 道选择题",
       updated: true,
-      updatedLabel: "新作业 · 12/18",
+      updatedLabel: "答案更新 · 12/21",
       files: [
-        { label: "作业", href: "materials/homework/1218-u3-test-summary.pdf", download: "1218 U3 Test Summary.pdf" }
+        { label: "作业", href: "materials/homework/1218-u3-test-summary.pdf", download: "1218 U3 Test Summary.pdf" },
+        { label: "答案（AK）", href: "materials/homework/1218-u3-test-summary-ak.pdf", download: "1218 U3 Test Summary_AK.pdf", isAk: true }
       ]
     },
     {
