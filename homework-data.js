@@ -21,7 +21,7 @@
  */
 
 window.MG_AP_HOMEWORK = {
-  updatedAt: "2026-12-21",
+  updatedAt: "2026-12-22",
 
   units: [
     { id: "unit-3", title: "Unit 3", sub: "抽样分布与比例推断" },
@@ -53,7 +53,8 @@ window.MG_AP_HOMEWORK = {
       titleZh: "显著性检验与两类错误",
       desc: "单总体比例检验、第一类与第二类错误、检验功效 · 20 道选择题",
       files: [
-        { label: "作业", href: "materials/homework/1211-u3-significance-test-errors.pdf", download: "1211 U3 Significance Test + Errors.pdf" }
+        { label: "作业", href: "materials/homework/1211-u3-significance-test-errors.pdf", download: "1211 U3 Significance Test + Errors.pdf" },
+        { label: "答案（AK）", href: "materials/homework/1211-u3-significance-test-errors-ak.pdf?v=1acb20b0", download: "1211 U3 Significance Test + Errors_AK.pdf", isAk: true }
       ]
     },
     {
