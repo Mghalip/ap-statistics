@@ -255,6 +255,20 @@ window.MG_REGULAR_STATS = {
    */
   materials: [
     {
+      id: 'u5-4-classnotes',
+      unit: 'unit-5',
+      unitNum: 5,
+      date: '5.4',
+      kind: 'classwork',
+      titleEn: 'The Addition Rule',
+      titleZh: '概率加法公式',
+      desc: '课堂笔记与练习 · 用双向表与维恩图计算并集概率',
+      uploadedOn: '2026-12-23',
+      files: [
+        { label: 'Classnotes', href: 'materials/classnote-5-4.pdf', version: 'df5a0388eb72', download: 'Classnote 5.4 The Addition Rule.pdf', isHw: false, isAk: false }
+      ]
+    },
+    {
       id: 'u5-3-homework',
       simulatorId: 'candy-match',
       unit: 'unit-5',
