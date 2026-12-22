@@ -700,6 +700,7 @@ header .score.drop{animation:scoreDrop .65s ease}
 #opening.op-hit .opHi{animation:opShake .28s .15s}@keyframes opShake{25%{transform:translate(5px,-4px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
 .opFull{position:absolute;right:26px;top:22px;font:750 17px/1 var(--body);color:#fff9ea;background:#15111fcc;border:2px solid #fff9ea88;border-radius:9px;padding:11px 15px;cursor:pointer}
 @media print{#opening{display:none}}
+.vCard .vWho{gap:4px;margin-left:4px;font-size:15.5px}.vCard .vWho .plus{padding:1px 5px!important;font-size:13px!important}.vCard .between>.mono{font-size:15px;letter-spacing:.02em}
 /* 12-22 podium finale */
 .finale .fTop{position:absolute;left:46px;right:40px;top:26px;display:flex;align-items:center;gap:26px;z-index:3}.finale .fTop .stamp{flex:none;margin:0}
 .cover.backcover.finale .h1end{font-size:51px!important;margin:0!important;white-space:nowrap;line-height:1.1!important}
@@ -915,10 +916,10 @@ const lensData=[null,
 ];
 
 /* ---------- State ---------- */
-const initial=()=>({p:1,names:['Team A','Team B','Team C'],scores:[0,0,0],votes:[-1,-1,-1],zone:0,qc:0,qshow:false,arrest:0,deal:null,rep:0,pins:[[],[],[]],key:false,real:0,toggles:[false,false],layer:0,published:false,times:{8:600,9:180},open:'',rv:[],evs:[false,false,false],awarded:[0,0,0],manual:[0,0,0],vr:[false,false,false],dust:[false,false,false],pen:[false,false,false],drawn:[-1,-1,-1]});
+const initial=()=>({p:1,names:['Dior 王子','Deepsleep','Bad Guy'],scores:[0,0,0],votes:[-1,-1,-1],zone:0,qc:0,qshow:false,arrest:0,deal:null,rep:0,pins:[[],[],[]],key:false,real:0,toggles:[false,false],layer:0,published:false,times:{8:600,9:180},open:'',rv:[],evs:[false,false,false],awarded:[0,0,0],manual:[0,0,0],vr:[false,false,false],dust:[false,false,false],pen:[false,false,false],drawn:[-1,-1,-1]});
 let s=initial(),modal='',end=0,mainAction='',lock=false;
-try{const saved=JSON.parse(sessionStorage.getItem('pdb_cases_v15'));if(saved&&saved.p>0&&saved.p<=N)s=Object.assign(initial(),saved)}catch{}
-const save=()=>{try{sessionStorage.setItem('pdb_cases_v15',JSON.stringify(s))}catch{}};
+try{const saved=JSON.parse(sessionStorage.getItem('pdb_cases_v16'));if(saved&&saved.p>0&&saved.p<=N)s=Object.assign(initial(),saved)}catch{}
+const save=()=>{try{sessionStorage.setItem('pdb_cases_v16',JSON.stringify(s))}catch{}};
 const nm=i=>esc(s.names[i]),btn=(label,doit,cls='btn',extra='')=>`<button class="${cls}" data-a="${doit}" ${extra}>${label}</button>`;
 const spot=(k,w)=>`<div aria-hidden="true" class="spot" style="width:${w}px;height:${w}px;background-position:${k%3*50}% ${Math.floor(k/3)*100}%"></div>`;
 const head=(q,sub='')=>`<h2>${q}</h2>${sub?`<p class="subtitle">${sub}</p>`:''}`;
@@ -1188,7 +1189,7 @@ function show(kind){
  $('shade').innerHTML=`<section role="dialog" aria-modal="true" aria-label="${esc(name)}" class="dialog ${kind.startsWith('ev')?'evid '+kind:kind}"><div class="between"><h3>${name}</h3>${btn('Close ×','cancel','ghost')}</div>${content}</section>`;
  $('shade').querySelector('button').focus({preventScroll:true})
 }
-function saveNames(){for(let i=0;i<3;i++){const el=$('name'+i);if(el)s.names[i]=el.value.trim().replace(/\s+/g,' ').slice(0,10)||'Team '+'ABC'[i]}save()}
+function saveNames(){for(let i=0;i<3;i++){const el=$('name'+i);if(el)s.names[i]=el.value.trim().replace(/\s+/g,' ').slice(0,10)||['Dior 王子','Deepsleep','Bad Guy'][i]}save()}
 
 function printSlips(){
  const box=n=>`<div class="arrestRow"><b>Arrest ${n}</b><div class="questionline">Suspect (tool) <span class="fill"></span> Zone: patient / researcher / society</div><div class="questionline">Evidence (quote) <span class="fill"></span></div><div class="questionline">Method (how it bent the data) <span class="fill"></span></div></div>`;
