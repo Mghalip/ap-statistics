@@ -703,8 +703,8 @@ header .score.drop{animation:scoreDrop .65s ease}
 /* 12-22 podium finale */
 .finale .fTop{position:absolute;left:46px;right:40px;top:26px;display:flex;align-items:center;gap:26px;z-index:3}.finale .fTop .stamp{flex:none;margin:0}
 .cover.backcover.finale .h1end{font-size:51px!important;margin:0!important;white-space:nowrap;line-height:1.1!important}
-.finale .fQ{position:absolute;left:46px;right:46px;top:520px;z-index:3}.finale .fTag{position:absolute;left:18px;top:-15px;background:var(--ink);color:#fff;font-size:15.5px;font-weight:800;line-height:1;padding:7px 12px;border-radius:7px;z-index:2}
-.finale .keep{width:auto;display:grid;grid-template-columns:1fr 1.06fr 1.1fr;overflow:visible;border-radius:12px}.finale .keep li{padding:15px 14px 9px;gap:12px;min-height:98px;box-sizing:border-box}.finale .keep li+li{border-top:0;border-left:2px solid var(--ink)}.finale .keep li:first-child{border-radius:9px 0 0 9px}.finale .keep li:last-child{border-radius:0 9px 9px 0}
+.finale .fQ{position:absolute;left:46px;right:46px;top:520px;z-index:3}
+.finale .keep{width:auto;display:grid;grid-template-columns:1fr 1.06fr 1.1fr;overflow:visible;border-radius:12px}.finale .keep li{padding:12px 14px;gap:12px;min-height:98px;box-sizing:border-box}.finale .keep li+li{border-top:0;border-left:2px solid var(--ink)}.finale .keep li:first-child{border-radius:9px 0 0 9px}.finale .keep li:last-child{border-radius:0 9px 9px 0}
 .finale .keep b{font-size:24px;line-height:1.08;letter-spacing:-.012em}.finale .keep small{font-size:16.5px;display:block;margin-top:3px}
 .finale .exitLine{position:absolute;left:0;right:0;top:633px;margin:0;text-align:center;font-size:26px;line-height:1.2;white-space:nowrap;z-index:3}.finale .exitLine u{width:230px}
 .podium{position:absolute;left:0;top:0;width:1280px;height:512px;z-index:1}
@@ -1148,7 +1148,7 @@ function podRain(el){const page=el.closest('.cover'),box=document.createElement(
 function ending(){
  return `<div class="cover backcover finale">${podiumHtml()}
  <div class="fTop"><span class="mono red stamp">Case closed</span><h1 class="h1ps h1end">Question the <em class="red">number</em>. Respect the <em>person</em>.</h1></div>
- <div class="fQ"><span class="fTag">Your take-away · 带走这三个问题</span><ol class="keep">${LEVELS.map((L,i)=>`<li class="${L.c}"><i>${i+1}</i><span><b>${L.q}</b><small>${L.qcn}</small></span></li>`).join('')}</ol></div>
+ <div class="fQ"><ol class="keep">${LEVELS.map((L,i)=>`<li class="${L.c}"><i>${i+1}</i><span><b>${L.q}</b><small>${L.qcn}</small></span></li>`).join('')}</ol></div>
  <div class="exitLine">“Next time I see a shocking number, I will ask <u></u>.”</div>
  <div class="shelf">${btn('← Back','back','')}<span class="care">Doubting a number is not doubting someone’s pain. Need support? Talk to the school counselor.</span>${btn(undoSnap?'Undo':'Reset','pgreset',undoSnap?'undo':'','id="pgreset" title="Start this page again"')}${btn('☰ &nbsp; Menu','menu','')}${btn('⛶ &nbsp; Full screen','full','')}</div></div>`
 }
