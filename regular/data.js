@@ -40,7 +40,8 @@ window.MG_REGULAR_STATS = {
       unitNum: 5,
       unitLabel: 'Unit 5 · Lesson 5.3',
       titleZh: '糖果配对 · 概率基本法则',
-      titleEn: 'Candy Match — Rules for Probability',
+      titleEn: 'Matching Starbursts',
+      useEnglishLinkTitle: true,
       desc: '4 颗红糖、2 颗黄糖，放回再抽，两次同色就赢。先玩 10 局，再用 6 × 6 样本空间找出所有赢法，最后挑战家庭规模概率模型。',
       tags: ['Unit 5 概率', '样本空间', '补集与加法', 'Classnote 5.3'],
       path: 'simulators/rules-for-probability.html',
@@ -255,6 +256,7 @@ window.MG_REGULAR_STATS = {
   materials: [
     {
       id: 'u5-3-homework',
+      simulatorId: 'candy-match',
       unit: 'unit-5',
       unitNum: 5,
       date: '5.3',

@@ -138,7 +138,7 @@
   <a class="back-top" href="#main">返回顶部 ↑</a>
 </footer>
 
-<script src="data.js?v=20261221-unit5-keys"></script>
+<script src="data.js?v=20261222-matching-starbursts"></script>
 <script>
 (() => {
   const data = window.MG_REGULAR_STATS || { simulators: [], materials: [], syllabus: [] };
@@ -146,6 +146,7 @@
   const materials = data.materials || [];
   const latestUpload = materials.reduce((latest, m) => m.uploadedOn > latest ? m.uploadedOn : latest, '');
   const syllabus = data.syllabus || [];
+  const simLinkTitle = sim => sim.useEnglishLinkTitle ? sim.titleEn : sim.titleZh;
   const simMap = new Map(simulators.map(s => [s.id, s]));
   const syllabusMap = new Map(syllabus.map(u => [u.unit, u]));
 
@@ -299,6 +300,7 @@
               const simBadge = linkedSim ? '<span class="badge badge-sim">含模拟器</span>' : '';
               const searchStr = [
                 item.date, item.titleEn, item.titleZh, item.desc, uk,
+                linkedSim?.titleEn, linkedSim?.titleZh,
                 item.kind === 'homework' ? '课后作业 homework' : isReview ? '复习资料 review' : isCw ? '课堂练习 classnotes classwork' : '作业本答案 workbook ak',
                 hwReady ? 'homework 课后作业 作业答案' : ''
               ].join(' ').toLowerCase();
@@ -339,7 +341,7 @@
 
               const simGroup = linkedSim ? `
                 <div class="hw-file-group is-sim">
-                  <span class="hw-file-label">配套模拟器 · ${esc(linkedSim.titleZh)}</span>
+                  <span class="hw-file-label">配套模拟器 · ${esc(simLinkTitle(linkedSim))}</span>
                   <a class="btn-act btn-sim-primary" href="${esc(linkedSim.path)}">打开 →</a>
                 </div>
               ` : '';
@@ -549,9 +551,9 @@
               const ids = Array.isArray(l.simulatorIds) ? l.simulatorIds : (l.simulatorId ? [l.simulatorId] : []);
               const sims = ids.map(id => simMap.get(id)).filter(Boolean);
               const simLinks = sims.length === 1
-                ? `<a class="syllabus-sim-link" href="${esc(sims[0].path)}">${esc(sims[0].titleZh)} →</a>`
+                ? `<a class="syllabus-sim-link" href="${esc(sims[0].path)}">${esc(simLinkTitle(sims[0]))} →</a>`
                 : (sims.length > 1
-                    ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${sims.map(sim => `<a class="syllabus-sim-link" style="margin-left:0" href="${esc(sim.path)}">${esc(sim.titleZh)} →</a>`).join('')}</div>`
+                    ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${sims.map(sim => `<a class="syllabus-sim-link" style="margin-left:0" href="${esc(sim.path)}">${esc(simLinkTitle(sim))} →</a>`).join('')}</div>`
                     : '');
               return `
                 <tr>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candy Match · 5.3 Rules for Probability | MG Statistics</title>
+<title>Matching Starbursts · 5.3 Rules for Probability | MG Statistics</title>
 <style>
 @font-face{font-family:Mont;src:url('../../fonts/Montserrat-Variable.woff2');font-weight:100 900;font-display:swap}
 :root{--ink:#18243d;--paper:#fffdf7;--pink:#ffb8cf;--red:#ff4560;--gold:#ffda4d;--mint:#82e4cf;--teal:#007462;--muted:#515c70;--line:2px solid var(--ink);--shadow:4px 5px 0 var(--ink)}
@@ -195,6 +195,7 @@ h1{font-size:44px}.intro p{margin-top:6px;font-size:15px}.panel:not(.game){paddi
 }
 @media(max-width:870px){
 .wrap{width:min(94%,680px)}nav{flex-wrap:wrap;row-gap:12px}.tabs{order:3;width:100%}.tabs button{flex:1;white-space:nowrap}
+.tabs button[data-tab="match"]{white-space:normal;text-wrap:balance}
 .intro{flex-direction:column;align-items:start;gap:13px;margin-bottom:16px}
 .mix{padding:9px 13px;font-size:14px}.board{grid-template-columns:1fr;gap:20px}
 #jar{max-height:285px}.stage{padding:8px 22px 8px 10px;min-height:0}
@@ -265,7 +266,7 @@ h3{font-size:14px}.plain{font-size:12px}#empty span,.hint{font-size:12px}
 <div>Chance Arcade<small>MG STATS · LESSON 5.3</small></div>
 </div>
 <div class="tabs">
-<button data-tab="match" aria-pressed="true"><svg class="icon"><use href="#candy"/></svg><span data-cn="糖果配对">Candy Match</span></button>
+<button data-tab="match" aria-pressed="true"><svg class="icon"><use href="#candy"/></svg><span data-cn="糖果配对">Matching Starbursts</span></button>
 <button data-tab="space" aria-pressed="false"><svg class="icon"><use href="#matrix"/></svg><span data-cn="样本空间">Sample Space</span></button>
 <button data-tab="family" aria-pressed="false"><svg class="icon"><use href="#people"/></svg><span data-cn="家庭规模">Family Size</span></button>
 </div>
@@ -279,7 +280,7 @@ h3{font-size:14px}.plain{font-size:12px}#empty span,.hint{font-size:12px}
 <main class="wrap">
 <section id="match">
 <div class="intro row">
-<div><h1><span data-cn="糖果配对">Candy Match</span></h1>
+<div><h1><span data-cn="糖果配对">Matching Starbursts</span></h1>
 <p data-cn="抽一颗糖，放回摇匀，再抽一颗。两次同色就赢！">Draw a candy, put it back, then draw again. Same color wins!</p></div>
 <button class="mix"><span class="swatch"><i class="dot"></i><span class="redCount"></span></span><span class="swatch"><i class="dot y"></i><span class="yellowCount"></span></span><svg class="icon"><use href="#edit"/></svg></button>
 </div>
@@ -395,7 +396,7 @@ h3{font-size:14px}.plain{font-size:12px}#empty span,.hint{font-size:12px}
 <div class="explain" role="status" id="familyInfo"></div>
 </section>
 </div>
-<button class="next" data-go="match"><span class="prompt"><svg class="icon"><use href="#candy"/></svg><span data-cn="换一种糖果配比，胜率会怎样？">What if you change the candy mix?</span></span><b><span data-cn="回到糖果配对">Back to Candy Match</span><svg class="icon"><use href="#arrow"/></svg></b></button>
+<button class="next" data-go="match"><span class="prompt"><svg class="icon"><use href="#candy"/></svg><span data-cn="换一种糖果配比，胜率会怎样？">What if you change the candy mix?</span></span><b><span data-cn="回到糖果配对">Back to Matching Starbursts</span><svg class="icon"><use href="#arrow"/></svg></b></button>
 </section>
 </main>
 <dialog id="bag" aria-labelledby="bagTitle">
