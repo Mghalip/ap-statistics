@@ -617,7 +617,98 @@ main:has(.cpTable)>h2:first-child::after{margin-top:3px;height:4px}main:has(.cpT
 .vChips .mchip{padding:1px 9px}.vChips{gap:5px}.vCard{gap:6px}.vText{font-size:15px}
 .mchip.doom{background:#c0251c!important;animation:shake .5s 1;text-decoration:line-through;text-decoration-thickness:2px}
 .mchip.doom::before{content:'✗ '}
+.mchip.alt{background:#1c6e60!important;color:#fff;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #1c6e60}
+.mchip.altmiss{background:#eaf7f4!important;color:#1c6e60!important;border:1.5px dashed #1c6e60!important;box-shadow:none!important}
+.vAlt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:2px;padding-top:4px;border-top:1px dashed #dfd5c0}
+.vAlt .altLbl{font-size:11px;font-weight:800;color:#1c6e60;letter-spacing:.03em;text-transform:uppercase;margin-right:2px}
+.vAlt .mchip{font-size:12px;padding:1px 7px;border-radius:6px;line-height:1.22}
+.vCard .plus.alt{background:#1c6e60}
+.vCard .plus.bad{background:#4c4657}
+@keyframes scoreDrop{0%{transform:scale(1)}25%{transform:scale(1.12) translateX(-3px);background:#fde3e0;border-color:#c0251c}55%{transform:scale(1.06) translateX(3px);background:#fde3e0;border-color:#c0251c}100%{transform:scale(1)}}
+header .score.drop{animation:scoreDrop .65s ease}
+.vCard{padding:9px 12px!important;gap:5px!important;overflow-y:auto!important}
+.vCard h3{font-size:24px!important;line-height:1.12}
+.vCard .vClaim{font-size:13.5px!important;padding:4px 8px!important;line-height:1.25}
+.vCard .vChips{gap:5px 6px!important}
+.vCard .vChips .mchip{font-size:12.5px;padding:2px 7px;border-radius:6px;line-height:1.22}
+.vCard .mchip.hit{box-shadow:0 0 0 1.5px #fff,0 0 0 3px #c0251c!important}
+.vCard .vText{font-size:13.8px!important;line-height:1.28!important;margin-top:2px}
+.vCard .whatcn{font-size:12.5px!important;line-height:1.34!important;margin:0}
+.vCard .plus{font-size:11.5px!important;padding:1px 6px!important}
+.finQuote{display:flex;flex-direction:column;gap:3px}
+.finQuote b{font-size:19px;line-height:1.25;color:var(--ink)}
+.finQuote .cn{font-size:15px;color:#5a4a2a;font-weight:700}
+.cover.backcover .coverTxt{top:56px;max-width:650px}
+.cover.backcover .h1end{font-size:74px!important;line-height:1.02!important;margin:28px 0 22px!important;letter-spacing:-.025em}
+.cover.backcover .h1end em{color:var(--blue);font-style:italic}
+.cover.backcover .h1end em.red{color:var(--red)}
+.cover.backcover .tag{font-size:24px;line-height:1.34;max-width:580px;color:var(--ink);font-weight:650}
+.cover.backcover .tagCn{display:block;margin-top:8px;font-size:17.5px;line-height:1.45;color:var(--mut);font-weight:600}
+.endScores{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.endPill{display:inline-flex;align-items:center;gap:8px;background:#fffdf6;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+.endPill.top{background:#fff3d0;border-color:var(--red)}
+.endPill .pts{font-family:var(--mono);font-size:15px;color:var(--mut)}
+.endPill.top .pts{color:var(--red)}
+.endPill .star{color:#b87400;font-size:15px}
+.cover.backcover .shelf .care{font-size:13.5px;color:var(--mut);margin-left:12px;font-family:var(--body);font-weight:600;text-transform:none;letter-spacing:0}
 
+
+/* ---- 12-22: closing pages + fixes ---- */
+.mCon{padding-right:12px}.mCon .lens{bottom:4px}.mCon .mean{font-size:15.5px}
+.poster.got{justify-content:flex-start;padding-top:22px}
+.vCard .between{flex-wrap:nowrap;white-space:nowrap}
+.vCard h3{font-size:26px!important}.vCard .vClaim{font-size:15px!important}
+.vCard .vChips{gap:4px 6px!important}.vCard .vChips .mchip{font-size:15.5px;padding:1px 8px}.vAlt .mchip{font-size:13px;padding:0 6px}.vAlt .altLbl{font-size:11.5px;letter-spacing:0}
+.vCard .vText{font-size:16px!important;line-height:1.2!important}.vCard .whatcn{font-size:14px!important}.vCard .plus{font-size:13.5px!important}
+.tqGrid{display:grid;grid-template-columns:128px repeat(3,1fr) 304px;grid-template-rows:auto repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;flex:1;min-height:0}
+.tqHead{display:flex;align-items:center;gap:8px;padding:0 6px;font-size:25px}.tqHead.ask{color:#a51f17}.tqHead.ask span{font-size:16px;font-weight:700}
+.tqLv{background:var(--z);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center}.tqLv b{font-size:23px;line-height:1.05}.tqLv span{font-size:17px;font-weight:700;color:#4b4060}.tqLv.dim{opacity:.55}
+.tqCell{border:1.5px dashed var(--line);border-radius:8px;padding:6px 12px;display:flex;flex-direction:column;justify-content:center;font-size:19.5px;line-height:1.2;font-weight:600;min-height:0}
+.tqCell.shown{border:2px solid var(--ink);background:#fffdf6}.tqCell.new{animation:pfcIn .35s both}.tqCell i{font-style:normal;font-size:14.5px;font-weight:850;color:#942340;margin-top:4px}
+.tqAsk{border:2px dashed #b3261e;border-radius:8px;display:flex;flex-direction:column;justify-content:center;padding:6px 14px;min-height:0}.tqAsk em{font:900 44px/1 var(--headline);color:#b3261e;text-align:center}
+.tqAsk.shown{border:3px solid #b3261e;background:#fff3d0}.tqAsk.new{animation:pfcIn .4s both}.tqAsk b{font-size:23px;line-height:1.14}.tqAsk span{font-size:15.5px;font-weight:700;color:#5a4a2a;margin-top:3px}
+.tqBig{margin-top:10px;min-height:56px;border-radius:8px;border:2px dashed var(--line);padding:6px 18px;display:flex;align-items:center;gap:16px}.tqBig b{font-size:25px;line-height:1.15}.tqBig span{font-size:18px;font-weight:700}.tqBig.shown span{white-space:nowrap}
+.tqBig.shown{border:2.5px solid var(--ink);background:var(--ink);color:#fff;animation:pfcIn .4s both}.tqBig.shown span{color:#ffe3a1}
+.cover.backcover .coverArt{width:560px;height:560px;right:6px;bottom:70px}
+.cover.backcover .coverTxt{top:44px;max-width:none;width:690px}
+.cover.backcover .h1end{font-size:62px!important;margin:18px 0 16px!important;max-width:none;letter-spacing:-.04em}
+.keep{list-style:none;margin:0;padding:0;width:600px;border:3px solid var(--ink);border-radius:12px;background:#fffdf6;box-shadow:var(--shadow);overflow:hidden}
+.keep li{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--z)}.keep li+li{border-top:2px solid var(--ink)}
+.keep li>i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:900 20px/36px var(--headline);text-align:center}.keep b{display:block;font-size:24px;line-height:1.12}.keep small{font-size:16px;font-weight:700;color:#4b4060}
+.exitLine{margin-top:18px;font:780 22px/1.3 var(--headline);white-space:nowrap}.exitLine u{display:inline-block;width:120px;border-bottom:3px solid #b3261e;text-decoration:none}
+.cover.backcover .endScores{margin-top:14px}.endPill{font-size:19px;padding:5px 15px}.endPill .pts{font-size:19px;font-weight:800}
+.cover.backcover .shelf{right:40px;bottom:22px;gap:18px;display:flex;align-items:center}.cover.backcover .shelf .care{font-size:15px;margin:0;flex:1;color:#4b4060;font-weight:650}
+/* 12-22 arrest limit */
+.cnt.full{color:#b3261e}.cnt.hitmax{display:inline-block;animation:shake .45s 1}
+/* 12-22 roles aligned */
+.roleBig h3{white-space:nowrap}
+/* 12-22 opening */
+.mCon .mean{font-size:17px;line-height:1.12;font-weight:650}
+.dialog .toc{grid-template-rows:repeat(6,1fr)}
+#opening{position:absolute;inset:0;z-index:60;cursor:pointer;overflow:hidden;color:#fff9ea;user-select:none}
+.opDark{position:absolute;inset:0;--x:900px;--y:330px;--r:170px;background:radial-gradient(circle var(--r) at var(--x) var(--y),#ffdf8a1f 0,#ffdf8a26 55%,#15111fb8 80%,var(--edge,#15111ffa) 100%)}#opening.op-play .opDark{--edge:#15111f}
+.opWait{position:absolute;left:0;right:0;bottom:62px;text-align:center;display:flex;flex-direction:column;gap:6px;text-shadow:0 2px 14px #000,0 0 4px #000}
+.opWait b{font:900 44px/1.1 var(--headline);letter-spacing:-.02em}.opWait span{font-size:21px;font-weight:700;color:#ffd977;animation:opPulse 1.8s ease-in-out infinite}
+@keyframes opPulse{50%{opacity:.45}}
+#opening.op-play .opWait,#opening.op-play .opFull{opacity:0;transition:opacity .25s;pointer-events:none}
+.opHi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0;pointer-events:none}
+#opening.op-play .opHi{opacity:1}#opening.op-out .opHi{opacity:0;transition:opacity .3s}
+.opType{font:900 104px/1.05 var(--headline);letter-spacing:-.035em;white-space:nowrap;min-height:110px}
+.opType i{display:inline-block;width:7px;height:.78em;background:#ffd977;margin-left:10px;vertical-align:-.08em;animation:opPulse .7s steps(2) infinite}
+.opStamp{font:900 40px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ff6b5e;border:5px solid #ff6b5e;border-radius:8px;padding:14px 24px;opacity:0;transform:rotate(-5deg) scale(3)}
+#opening.op-hit .opStamp{opacity:1;transform:rotate(-5deg) scale(1);transition:transform .16s cubic-bezier(.3,0,.9,.6),opacity .1s}
+#opening.op-hit .opHi{animation:opShake .28s .15s}@keyframes opShake{25%{transform:translate(5px,-4px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
+.opFull{position:absolute;right:26px;top:22px;font:750 17px/1 var(--body);color:#fff9ea;background:#15111fcc;border:2px solid #fff9ea88;border-radius:9px;padding:11px 15px;cursor:pointer}
+@media print{#opening{display:none}}
+/* 12-22 team C score visible in the dialog */
+.dialog .t2 b{background:none!important;color:#a86a00}
+/* 12-22 visual polish */
+.choice.t0.chosen,.choice.t0.chosen:hover:enabled{background:var(--red);border-color:var(--red);color:#fff}
+.choice.t1.chosen,.choice.t1.chosen:hover:enabled{background:var(--blue);border-color:var(--blue);color:#fff}
+.choice.t2.chosen,.choice.t2.chosen:hover:enabled{background:#a86a00;border-color:#a86a00;color:#fff}
+.poster.got{padding-top:27px}
+.vArt{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.vCard .vBtn{margin:0 auto 14px;padding:14px 22px}
+.dialog [data-a^="evstep"]{white-space:nowrap;flex:none}
 </style></head><body>
 <div id="stage"><div id="page"></div><canvas id="inkpad" width="2560" height="1440" aria-hidden="true"></canvas><div id="penTools"></div><aside id="shade"></aside><span id="announce" role="status" style="position:absolute;left:-5000px"></span></div>
 <div id="slips"></div>
@@ -653,7 +744,7 @@ function student(i,h,live=false){
 }
 const $=id=>document.getElementById(id), $$=q=>Array.from(document.querySelectorAll(q)), pad=n=>String(n).padStart(2,'0');
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const N=11;
+const N=12;
 
 /* ---------- Content ---------- */
 const CASES=[
@@ -667,7 +758,7 @@ const drafts=[
  ['2 : 1','Boys are twice as likely as girls to have ADHD.','Boys are <em class="blue">diagnosed</em> at least twice as often; quiet, inattentive girls are easier to miss.']
 ];
 const ROLES=[
- ['Psychology Consultant','心理学顾问','Find the symptoms. Name the psychology tools: who was thinking or acting differently?'],
+ ['Psych Consultant','心理学顾问','Find the symptoms. Name the psychology tools: who was thinking or acting differently?'],
  ['Data Analyst','数据分析师','Find every number. Who was counted, out of how many, and how was the study designed?'],
  ['Spokesperson','发言人','Build the arrest statements and report them. Keep each arrest to three parts.']
 ];
@@ -679,7 +770,7 @@ const CPS=[null,['When we ask','问的时候'],['When we count','数的时候'],
 const CPQ=[null,['Can the way we ask or record change the answer?','问法和记录方式，会不会改变答案？','Handbook: Checkpoint 1 · 怎么问、怎么记'],['Who is in the data, and who is missing?','数据里有谁？谁被漏掉了？','Handbook: Checkpoint 2 · 谁被计入'],['Does the evidence really support the claim?','证据真的撑得起这个结论吗？','Handbook: Checkpoint 3 · 能推出什么']];
 const SCEN={
  leading:'“You loved the movie, didn’t you?” Most people say yes.',
- response:'Asked how many vegetables they ate last week, most people just guess.',
+ response:'Students tell their teacher they study 3 hours a night. Really, it is 1.',
  confirm:'Tom thinks his brother is lazy, so he only remembers the days his brother sleeps late.',
  demand:'In a study, students guess what the teacher hopes to see and act that way.',
  desire:'Asked “Have you ever cheated on a test?”, almost everyone says no.',
@@ -720,11 +811,17 @@ const QUICK=[
  ['A coach who thinks tall players are lazy remembers every time they rest.','confirm'],
  ['Kids who sleep less get lower grades. Long commutes could cause both.','third']
 ];
-// Case-file key. DID follows the supplied case file. ASPD and ADHD are teacher drafts to check against those files.
+// Core culprits (KEY) and defensible arrests supported by a case quote (ACCEPT).
+// ACCEPT arrests stay highlighted in teal rather than turning to dust; teachers award points on the top scoreboard for balanced, complete 3-part arrests.
 const KEY=[
  ['leading','demand','desire','confirm','avail'],
  ['corr','third','volunteer','under'],
- ['detect','under']
+ ['detect','under','confirm','desire']
+];
+const ACCEPT=[
+ ['response','convenience'],
+ ['convenience','avail','detect'],
+ ['convenience','response','avail']
 ];
 
 const BRIEF=[
@@ -740,17 +837,18 @@ const REAL=[
 
 /* ---------- Notes ---------- */
 const entries=[null,
- ['The Psych × Stats Detective Bureau','Cover','00–02','Ms. Lu & MG','“Three cases. Three teams. Today you find the culprits.”','Introduce the bureau: 9 detectives, 3 teams of 3. Name the teams in Teams & scores (M menu).','Keep it brisk. Do not mention the three cases yet: teams meet them only at the draw.',''],
- ['Three cases have arrived','The cases','02–05','Ms. Lu','“Welcome, detectives. Three cases have arrived at the bureau.”','Introduce each case in one or two sentences and click a picture if useful. Do not mention any culprit: the point is the claim each case makes.','No spoilers: say what happened and what is claimed, not why.',''],
- ['Psychology review','Review · Psych','02–05','Ms. Lu','“Before the cases, let’s check our tools. Which example goes with which concept?”','Students call out a match; click the concept, then the example. A correct match slides into line and shows the meaning; a wrong one shakes. Keep each to one sentence.','These six concepts, plus the six statistics ones, are the only suspects on the wanted wall.','Toolbox · Psychology. AP Psychology 2.2, 4.2, Science Practice 2.'],
- ['Statistics review','Review · Stats','05–08','MG','“Now the statistics side. Same game: match concept to example.”','Spend longest on correlation ≠ causation and the third variable: they return in Case 02.','Psych + Stats concepts can be explained by either teacher.','Toolbox · Statistics. AP Statistics 1.10, 1.12, 5.2.'],
- ['Draw your case file','The draw','10–11','Ms. Lu','“Spokespeople, come and draw.”','Each spokesperson clicks their team’s sealed card (or press Space to draw for the next team). The names roll, then land on a random case still in the box. Hand out the matching printed case file.','Each team gets a different case.',''],
- ['Pick your roles','Team roles','11–13','Ms. Lu','“Every team has three jobs. You may invite one teacher as your mentor.”','Teams of three take one role each. A mentor is optional: the mentor may ask questions but may not give answers.','Spokespeople will report on pages 9 and 10. Data analysts handle every number. Psychology consultants handle symptoms and mental processes.',''],
- ['How to arrest a culprit','The rule','13–15','MG','“Naming a bias is not enough. Show me the evidence.”','An arrest needs three parts: a suspect from the toolbox, a quoted line from the case file and the method it used to bend the data or the conclusion.','Second suspect in the practice case: only music club members were asked (convenience sample). Let students find it.',''],
- ['Investigation','Case work','16–27','Ms. Lu & MG','“Ten minutes. Read, mark, then arrest.”','Start the timer. Teachers circulate as optional mentors. Prompt teams to finish Task 2: suspect, evidence, method.','Remind teams to use only the case file and their own reasoning.',''],
- ['Wanted: the culprits','Wanted wall','27–36','Ms. Lu & MG','“Spokesperson: suspect, evidence, method.”','Pick the reporting team, then click each suspect it arrests. Add one point per complete arrest on the scoreboard.','Push for the quoted line. If the method is missing, ask: how did it make the number bigger or the conclusion stronger?',''],
- ['The verdicts','Verdicts','36–40','Ms. Lu','“Let’s open each case file. Which culprits were really at work?”','Reveal one case at a time and read its one-sentence verdict. Points for correct arrests are added automatically.','Ask the team that worked the case first: what did you arrest, and why?','ASPD follows the teacher answer key; DID and ADHD are drafted from the case files.'],
- ['Case closed: one clue, many causes','Case closed','41–45','Ms. Lu & MG','“Across three cases, where did the culprits come from?”','Reveal one level at a time. For each level, ask the team that worked that case to read its example aloud. Then reveal the principle.','Land here: the data, the differences and the symptoms are real; the conclusion needs causes from all three levels. A culprit can enter at the patient, in the research process, or in society.','Biopsychosocial approach, AP Psychology 5.3.C.1. Science Practice 2: research design, sampling and causation. AP Statistics 1.10–1.13: sampling, observational studies, scope of inference.']
+ ['The Psych × Stats Detective Bureau','Cover','00–02','Ms. Lu & MG','“Three cases. Three teams. Today you find the culprits.”','Introduce the bureau: 9 detectives, 3 teams of 3. Name the teams in Teams & scores (M menu).','Keep it brisk. The three cases come on the next page: say what is claimed, not why.',''],
+ ['Three cases have arrived','The cases','02–05','Ms. Lu','“Welcome, detectives. Three cases have arrived at the bureau.”','Introduce each case in one or two sentences; open 1–2 quick visual hooks (e.g. DID dotplot + 5s ADHD classroom) to stay within 3 minutes.','No spoilers: say what happened and what is claimed, not why.',''],
+ ['Psychology review','Review · Psych','05–08','Ms. Lu','“Before the cases, let’s check our tools. Which example goes with which concept?”','Keep brisk (3 min): students call out matches; click a concept first to show its meaning, then the example. Clicking an example first shows no meaning.','These six concepts, plus the six statistics ones, are the only suspects on the wanted wall.','Toolbox · Psychology. AP Psychology 2.2, 4.2, Science Practice 2.'],
+ ['Statistics review','Review · Stats','08–11','MG','“Now the statistics side. Same game: match concept to example.”','Keep brisk (3 min); spend the most time on correlation ≠ causation and the third variable for Case 02.','Psych + Stats concepts can be explained by either teacher.','Toolbox · Statistics. AP Statistics 1.10, 1.12, 5.2.'],
+ ['Draw your case file','The draw','11–13','Ms. Lu','“Send one detective from each team to draw.”','One student from each team clicks the sealed card (or press Space to draw for the next team). Hand out the matching printed case file.','All three cards must be drawn so teams link to their cases on pages 9 and 10.',''],
+ ['Pick your roles','Team roles','13–14','Ms. Lu','“Every team has three jobs. You may invite one teacher as your mentor.”','Keep to 1 minute while teams unpack their file. Data analysts track every number and sample scope; psychology consultants track symptoms and mental processes.','Spokespeople report on pages 9 and 10. A mentor may ask questions but may not give answers.',''],
+ ['How to arrest a culprit','The rule','14–17','MG','“Naming a bias is not enough. Show me the evidence.”','An arrest needs three parts: a suspect from the toolbox, a quoted line from the case file and the method it used to bend the data or the conclusion.','Second suspect in the practice case: only music club members were asked (convenience sample). Let students find it.',''],
+ ['Investigation','Case work','17–27','Ms. Lu & MG','“Ten minutes. Read, mark, then arrest.”','Start the 10-minute timer. At minute 3, nudge teams to wrap up Task 1 (2–3 key symptoms) and move into Task 2.','Remind teams to use only the case file and their own reasoning. All three cases now have 4–5 core culprits across Psych and Stats.',''],
+ ['Wanted: the culprits','Wanted wall','27–36','Ms. Lu & MG','“Ready first? Come up. Five arrests at most, so choose your best.”','No rigid timer: click whichever team comes up first and pin each arrested suspect. Remind teams: at the verdict, core +1, defensible +1, wrong −1 (turns to dust, floor 0).','Keep the other two teams active as a jury: ask which level (patient / research / society) each arrest belongs to.',''],
+ ['The verdicts','Verdicts','36–40','Ms. Lu','“Let’s open each case file. Which culprits were really at work?”','Reveal one case at a time and read its one-sentence verdict. Core ✓ (+1) and Defensible ◎ (+1) score immediately; wrong arrests shake red, turn to dust and deduct −1 live on the top bar (min 0).','Ask the team that worked the case first: what did you arrest, and why? Click any team on the top bar to add bonus points for great reasoning.','Aligned keys across all 3 case files: DID (5 core + 2 defensible), ASPD (4 core + 3 defensible), ADHD (4 core + 3 defensible).'],
+ ['Three cases, three questions','Three questions','40–43','Ms. Lu & MG','“Look across the row. What do the three cases share?”','For each row: reveal it, let each team read its own cell, ask which one question would have caught all three, then click again to show that question.','This is the take-away of the lesson: person, method, society. The data are real; the conclusion still has to be checked.','AP Psychology 5.3.C.1; Science Practice 2. AP Statistics 1.10–1.13.'],
+ ['Question the number. Respect the person.','Take-away','43–45','Ms. Lu & MG','“Finish my sentence: next time I see a shocking number, I will ask…”','One student from each team finishes the sentence aloud. Then announce the scores and thank the guests.','Doubting a number is never doubting someone’s pain. Mention the counselor quietly.','']
 ];
 const lensData=[null,
  ['Mental processes · 心理过程','Biases change what people say, notice and believe.','Data · 数据','Biases change who is counted and what is concluded.','Find the culprit, not just the clue.'],
@@ -763,20 +861,22 @@ const lensData=[null,
  ['Symptoms · 症状','Task 1 lists what the patients experience.','Conclusion · 结论','Task 2 asks why the data or diagnosis looks this way.','Clues first, culprits second.'],
  ['Perspective · 视角','Whose thinking or behavior changed?','Sampling & design · 抽样与设计','Who was counted, and could the design support the claim?','Quote, then explain.'],
  ['Three ends · 三端','Patient, researcher and society can each bend a diagnosis.','Generalization · 推广','The same biases recur across very different data sets.','What do all three cases share?'],
- ['Distress is real · 痛苦是真实的','Questioning a number is not denying anyone’s suffering.','Measured differences · 测得的差异','The data are real. The explanation is open.','Separate what was observed from what was concluded.']
+ ['Distress is real · 痛苦是真实的','Questioning a number is not denying anyone’s suffering.','Measured differences · 测得的差异','The data are real. The explanation is open.','Separate what was observed from what was concluded.'],
+ ['Empathy · 同理与复杂性','Describe behavior with care; never reduce a person to a label.','Evidence · 理性与证据感','Ask who was counted, how it was measured, and what the study can prove.','Question the number; never dismiss the person.']
 ];
 
 /* ---------- State ---------- */
-const initial=()=>({p:1,names:['Team A','Team B','Team C'],scores:[0,0,0],votes:[-1,-1,-1],zone:0,qc:0,qshow:false,arrest:0,deal:null,rep:0,pins:[[],[],[]],key:false,real:0,toggles:[false,false],layer:0,published:false,times:{8:600,9:180},open:'',rv:[],evs:[false,false,false],awarded:[0,0,0],vr:[false,false,false],drawn:[-1,-1,-1]});
+const initial=()=>({p:1,names:['Team A','Team B','Team C'],scores:[0,0,0],votes:[-1,-1,-1],zone:0,qc:0,qshow:false,arrest:0,deal:null,rep:0,pins:[[],[],[]],key:false,real:0,toggles:[false,false],layer:0,published:false,times:{8:600,9:180},open:'',rv:[],evs:[false,false,false],awarded:[0,0,0],manual:[0,0,0],vr:[false,false,false],dust:[false,false,false],pen:[false,false,false],drawn:[-1,-1,-1]});
 let s=initial(),modal='',end=0,mainAction='',lock=false;
-try{const saved=JSON.parse(sessionStorage.getItem('pdb_cases_v13'));if(saved&&saved.p>0&&saved.p<=N)s=Object.assign(initial(),saved)}catch{}
-const save=()=>{try{sessionStorage.setItem('pdb_cases_v13',JSON.stringify(s))}catch{}};
+try{const saved=JSON.parse(sessionStorage.getItem('pdb_cases_v15'));if(saved&&saved.p>0&&saved.p<=N)s=Object.assign(initial(),saved)}catch{}
+const save=()=>{try{sessionStorage.setItem('pdb_cases_v15',JSON.stringify(s))}catch{}};
 const nm=i=>esc(s.names[i]),btn=(label,doit,cls='btn',extra='')=>`<button class="${cls}" data-a="${doit}" ${extra}>${label}</button>`;
 const spot=(k,w)=>`<div aria-hidden="true" class="spot" style="width:${w}px;height:${w}px;background-position:${k%3*50}% ${Math.floor(k/3)*100}%"></div>`;
 const head=(q,sub='')=>`<h2>${q}</h2>${sub?`<p class="subtitle">${sub}</p>`:''}`;
 const action=(label,doit='next',disabled=false)=>{mainAction=disabled?'':doit;return btn(label,doit,'primary',disabled?'disabled':'')};
-const caseArt=(c,w)=>c.art>=0?spot(c.art,w):`<div class="artPair" style="width:${Math.round(w*1.5)}px;height:${w}px"><div class="pbox">${student(2,w)}</div><div class="pbox">${student(5,w)}</div></div>`;
+const caseArt=(c,w)=>c.art>=0?spot(c.art,w):`<div class="artPair" style="width:${Math.round(w*1.5)}px;height:${w}px"><div class="pbox">${student(10,w)}</div><div class="pbox">${student(5,w)}</div></div>`;
 const caseOf=t=>s.deal?s.deal[t]:-1, teamOf=c=>s.deal?s.deal.indexOf(c):-1;
+const caseOfLive=t=>s.deal?s.deal[t]:(s.drawn[t]>=0?s.drawn[t]:t), teamOfLive=c=>s.deal?s.deal.indexOf(c):(s.drawn.includes(c)?s.drawn.indexOf(c):c);
 const dot=t=>`<span class="tdot t${t}" title="${nm(t)}"></span>`;
 
 const masthead=()=>`<div id="prog"><div style="width:${s.p*100/N}%"></div></div><header>
@@ -800,7 +900,7 @@ function cover(){return `<div class="cover"><div class="coverArt" role="img" ari
 <h1 class="h1ps">The Psych <span class="amp">×</span> Stats<br><em>Detective</em><br>Bureau</h1>
 <div class="tag">Welcome, detectives. Three cases have arrived. Your mission: crack them.</div>
 <div class="flex" style="margin-top:39px;gap:27px">${action('Open the bureau &nbsp; →')}${btn('Set up teams','teams','link')}</div>
-</div><div class="shelf"><span class="date">Dec 23, 2026 &nbsp; / &nbsp; K1-212</span>${btn('☰ &nbsp; Menu','menu','')}${btn('Notes','notes','')}${btn('⛶ &nbsp; Full screen','full','')}</div></div>`}
+</div><div class="shelf"><span class="date">Dec 22, 2026 &nbsp; / &nbsp; K1-212</span>${btn('☰ &nbsp; Menu','menu','')}${btn('Notes','notes','')}${btn('⛶ &nbsp; Full screen','full','')}</div></div>`}
 
 function team(){
  return frame(head('Pick your roles','Every team has its case. Now everyone takes one job.')+
@@ -812,17 +912,17 @@ function team(){
 }
 
 const LENSTXT={Psych:'Psych',Stats:'Stats',Both:'Psych + Stats'};
-const RVM={response:'Memory, lying or pleasing the asker pushes the answers one way.'};
+const RVM={demand:'People act the way they think is expected.',avail:'Vivid examples feel more common than they are.',confirm:'We keep what fits our theory and ignore the rest.',desire:'People say what wins approval.',leading:'The wording hints at the answer the asker wants.',response:'Memory, lying or pleasing pushes answers one way.',convenience:'Chosen because they are easy to reach.',corr:'Together does not mean one causes the other.',third:'Another factor pushes both sides.',under:'Part of the population is left out.'};
 const MIX=[['avail','leading','confirm','detect','desire','demand'],['third','convenience','corr','response','under','volunteer']];
 function review(k){
  const ORD=k?['response','under','volunteer','convenience','corr','third']:['confirm','demand','desire','avail','detect','leading'];
  const done=id=>s.rv.includes(id),all=ORD.every(done),pk=s.pick||{},bad=s.bad||[];
  const rest=MIX[k].filter(id=>!done(id)),slots=ORD.map(id=>done(id)?id:rest.shift());
- return frame(head(`<span class="cpNum">${k+1}</span>${k?'Statistics review':'Psychology review'} <span class="kcn">${k?'统计概念复习':'心理概念复习'}</span>`,'Match each concept to its example. Click a concept, then its example.')+
+ return frame(head(`<span class="cpNum">${k+1}</span>${k?'Statistics review':'Psychology review'} <span class="kcn">${k?'统计概念复习':'心理概念复习'}</span>`,'Click a concept to read its meaning, then click the example that fits.')+
  `<div class="cpSteps">${[0,1].map(j=>`<span class="${j===k?'now':j<k?'done':''}"><i class="cpb cp${j+1}">${j+1}</i>${j?'统计概念':'心理概念'}</span>`).join('<b>→</b>')}<span class="grow"></span><span class="hb">${ORD.filter(done).length} / 6 matched</span></div>
  <div class="mTable"><div class="mHead"><span>Concept · 概念</span><span></span><span>Example · 例子</span></div>
  ${ORD.map((id,r)=>{const t=TOOL[id],e=slots[r],ok=done(id),eok=done(e);
- return `<div class="mRow${ok?' ok':''}"><button data-a="mc:${id}" class="mCon${ok?' ok':''}${pk.side==='c'&&pk.id===id?' sel':''}${bad[0]===id?' bad':''}"><span class="lens ${t.lens}">${LENSTXT[t.lens]}</span><span class="mName"><b>${t.en}</b> <span class="tcn">${t.cn.split(' / ')[0].split('（')[0]}</span></span>${ok?`<span class="mean">${RVM[id]||t.m}</span>`:''}</button>
+ return `<div class="mRow${ok?' ok':''}"><button data-a="mc:${id}" class="mCon${ok?' ok':''}${pk.side==='c'&&pk.id===id?' sel':''}${bad[0]===id?' bad':''}">${ok?`<span class="lens ${t.lens}">${LENSTXT[t.lens]}</span>`:''}<span class="mName"><b>${t.en}</b> <span class="tcn">${t.cn.split(' / ')[0].split('（')[0]}</span></span>${ok||(pk.side==='c'&&pk.id===id)?`<span class="mean">${RVM[id]||t.m}</span>`:''}</button>
  <span class="mLink">${ok?'<svg viewBox="0 0 80 20" aria-hidden="true"><circle cx="5" cy="10" r="4.5"/><line x1="5" y1="10" x2="75" y2="10"/><circle cx="75" cy="10" r="4.5"/></svg>':''}</span>
  <button data-a="me:${e}" data-flip="ex-${e}" class="mEx${eok?' ok':''}${pk.side==='e'&&pk.id===e?' sel':''}${bad[1]===e?' bad':''}">${eok?'<span class="tick">✓</span>':''}${SCEN[e]}</button></div>`}).join('')}</div>`,
  k?'Draw your case file':'Statistics review','next','Psych + Stats = the concept appears in both courses.',btn(all?'Reset':'Match all',(all?'rvnone:':'rvall:')+k,'ghost'))
@@ -844,12 +944,12 @@ function rule(){
  return frame(head('How to arrest a culprit','Three parts, in order. You will write them in Task 2 of your case file.')+
  `<div class="pCase"><span class="pTag">Practice case · 练习案件</span><p>A school asked only music club members: <b>“How much does music help you focus?”</b></p><p class="pHead">Headline: “Music makes every student focus better.”</p></div>
  <div class="arrest">${parts.map((p,i)=>`<button data-a="arrest:${i+1}" class="arrestCard${s.arrest>i?' shown':''}"><span class="mono red">0${i+1}</span><h3>${p[0]}</h3><div class="tcn">${p[1]}</div><p>${p[2]}</p><div class="ex">${s.arrest>i?p[3]:'Click to arrest'}</div></button>`).join('')}</div>`,
- 'Start the investigation','next','One more suspect is hiding in this case. Who was asked?')
+ 'Start the investigation','next','One more suspect is hiding here. Remember: wrong arrests cost −1 pt at the verdict!')
 }
 
 function draw(){
  const d=s.drawn,done=d.every(x=>x>=0),next=d.indexOf(-1);
- return frame(head('Draw your case file','Spokespeople, come up and draw. Each team gets a different case.')+
+ return frame(head('Draw your case file','One detective from each team, come up and draw. Every team gets a different case.')+
  `<div class="deal">${[0,1,2].map(t=>{const c=d[t]>=0?CASES[d[t]]:null;return c?`<div class="dealCard t${t} flipped${justDrawn===t?' just':''}">${justDrawn===t?'<span class="openStamp">Case opened</span>':''}<div class="eyebrow">${nm(t)}</div>${caseArt(c,205)}<div class="mono red">Case ${c.no}</div><h3>${c.id}</h3><p>${c.name}<br><span class="tcn">${c.cn}</span></p></div>`:`<button data-a="drawone:${t}" id="deal${t}" class="dealCard sealed t${t}"><div class="eyebrow">${nm(t)}</div><span class="flap"></span><span class="conf">Confidential</span><div class="back">?</div><h3 class="roll">Sealed</h3><p class="mut">Click to open</p></button>`}).join('')}</div>`,
  done?'Pick your roles':'Draw for '+nm(next),done?'next':'drawone:'+next,done?'Hand out the printed case file that matches each card.':'Chance decides: each click draws from the cases still in the box.',d.some(x=>x>=0)?btn('Reset the draw','deal','ghost'):'')
 }
@@ -858,7 +958,8 @@ let actx=null,justDrawn=-1;
 function sfx(kind){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t0=actx.currentTime,out=actx.createGain();out.gain.value=.5;out.connect(actx.destination);
  const tone=(f,st,d,type='triangle',v=.35)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f,t0+st);g.gain.setValueAtTime(0,t0+st);g.gain.linearRampToValueAtTime(v,t0+st+.012);g.gain.exponentialRampToValueAtTime(.001,t0+st+d);o.connect(g);g.connect(out);o.start(t0+st);o.stop(t0+st+d+.05)};
  const noise=(st,d,v,f0,f1)=>{const n=actx.createBufferSource(),b=actx.createBuffer(1,Math.floor(actx.sampleRate*d),actx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;n.buffer=b;const bp=actx.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(f0,t0+st);bp.frequency.exponentialRampToValueAtTime(f1,t0+st+d);const g=actx.createGain();g.gain.setValueAtTime(v,t0+st);g.gain.exponentialRampToValueAtTime(.001,t0+st+d);n.connect(bp);bp.connect(g);g.connect(out);n.start(t0+st)};
- if(kind==='wrong'){tone(220,0,.18,'sawtooth',.25);tone(165,.16,.3,'sawtooth',.25)}
+ if(kind==='thud'){noise(0,.16,.9,420,80);tone(78,0,.32,'sine',.9)}
+ else if(kind==='wrong'){tone(220,0,.18,'sawtooth',.25);tone(165,.16,.3,'sawtooth',.25)}
  else if(kind==='dust'){noise(0,1.4,.35,3000,400);noise(.15,1.2,.2,6000,900)}
  else if(kind==='tick'){tone(900+Math.random()*500,0,.05,'square',.12)}
  else if(kind==='reveal'||kind==='final'){noise(0,.35,.5,600,4000);tone(110,0,.35,'sine',.6);[523,659,784,1047].forEach((f,i)=>tone(f,.12+i*.08,.5,'triangle',.3));if(kind==='final')[784,988,1175,1568].forEach((f,i)=>tone(f,.55+i*.09,.7,'triangle',.28))}
@@ -870,8 +971,8 @@ function burst(el,col){try{const r=el.getBoundingClientRect(),cx=r.left+r.width/
  setTimeout(()=>box.remove(),2300)}catch(e){}}
 
 function dustCards(list){
- s.dust=s.dust||[false,false,false];const chips=[...document.querySelectorAll('.mchip.wrong')].filter(c=>list.includes(+c.dataset.c)&&!c.dataset.dusting);
- list.forEach(i=>s.dust[i]=true);save();chips.forEach(c=>{c.dataset.dusting='1';c.classList.add('doom')});if(!chips.length)return;sfx('wrong');setTimeout(()=>{sfx('dust');ashes(chips)},750)}
+ s.dust=s.dust||[false,false,false];s.pen=s.pen||[false,false,false];const chips=[...document.querySelectorAll('.mchip.wrong')].filter(c=>list.includes(+c.dataset.c)&&!c.dataset.dusting);
+ list.forEach(i=>s.dust[i]=true);save();chips.forEach(c=>{c.dataset.dusting='1';c.classList.add('doom')});if(!chips.length)return;sfx('wrong');setTimeout(()=>{sfx('dust');ashes(chips);const dropped=[];list.forEach(i=>{if(s.vr[i]&&s.dust[i]&&!s.pen[i]){s.pen[i]=true;const t=teamOfLive(i);if(t>=0)dropped.push(t)}});syncScores(dropped)},750)}
 function ashes(chips){
  const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden';document.body.appendChild(box);
  chips.forEach((c,ci)=>{const r=c.getBoundingClientRect(),cs=getComputedStyle(c),cols=[cs.backgroundColor,cs.backgroundColor,cs.backgroundColor,cs.color,'#8b8398'],st=Math.max(3,Math.round(r.height/7)),d0=ci*180;
@@ -921,51 +1022,80 @@ function evidence(i){
 
 function report(){
  const t=s.rep,mine=s.pins[t];
- const ci=caseOf(t),cc=ci>=0?CASES[ci]:null,QS={DID:'2 cases → 20,000 cases: a real epidemic?',ASPD:'Does a different brain lead to crime?',ADHD:'Boys diagnosed 2× more: a real gap?'};
- return frame(head('Wanted: the culprits','Arrest: suspect, evidence, method.')+
+ const ci=caseOfLive(t),cc=ci>=0?CASES[ci]:null,QS={DID:'2 cases → 20,000 cases: a real epidemic?',ASPD:'Does a different brain lead to crime?',ADHD:'Boys diagnosed 2× more: a real gap?'};
+ return frame(head('Wanted: the culprits','Up to 5 arrests per team. Pin it, then prove it.')+
  (cc?`<div class="caseBanner cb${t}"><div class="cbArt">${caseArt(cc,96)}</div><div class="cbTxt"><span class="mono red">${nm(t)} · Case ${cc.no}</span><b>${cc.id} <span class="tcn">${cc.cn.split('：')[0]}</span></b><span class="cbQ">${QS[cc.id]}</span></div></div>`:'')+
- `<div class="between" style="margin-top:10px"><div class="flex" style="gap:9px">${[0,1,2].map(i=>btn(`${nm(i)} <span class="mut">${caseOf(i)>=0?'· '+CASES[caseOf(i)].id:''}</span>`,'rep:'+i,'choice t'+i+(i===t?' chosen':''),'aria-pressed="'+(i===t)+'"')).join('')}</div><div class="eyebrow">${nm(t)} &nbsp; / &nbsp; ${mine.length} arrest${mine.length===1?'':'s'}</div></div>
+ `<div class="between" style="margin-top:10px"><div class="flex" style="gap:9px">${[0,1,2].map(i=>btn(`${nm(i)} <span class="mut">· ${CASES[caseOfLive(i)].id}</span>`,'rep:'+i,'choice t'+i+(i===t?' chosen':''),'aria-pressed="'+(i===t)+'"')).join('')}</div><div class="eyebrow">${nm(t)} &nbsp; / &nbsp; <span class="cnt${mine.length>=MAXA?' full':''}${fullHit&&!(fullHit=0)?' hitmax':''}">${mine.length} of ${MAXA} arrests</span></div></div>
  <div class="cork">${TOOLS.filter(x=>ttype(x[0])==='bias').sort((u,v)=>u[4]-v[4]).map(x=>{const who=[0,1,2].filter(i=>s.pins[i].includes(x[0])),got=mine.includes(x[0]);return `<button data-a="pin:${x[5]}:${x[0]}" class="poster${got?' got':''}${ttype(x[0])==='acc'?' acc':''}" aria-pressed="${got}"><span class="pins">${who.length?who.map(i=>`<i class="pin t${i}"></i>`).join(''):'<i class="pin"></i>'}</span><span class="wanted">${ttype(x[0])==='acc'?'Accomplice':'Wanted'}</span><b>${x[1]}</b><span class="pcn">${x[2].split(' / ')[0]}</span><span class="plens ${x[3]}">${LENSTXT[x[3]]}</span>${got?'<span class="arrested">Arrested</span>':''}</button>`}).join('')}</div>`,
- t<2?'Next team':'The verdicts',t<2?'rep:'+(t+1):'next','Correct arrests score automatically when each verdict is revealed.',timer())
+ 'The verdicts','next','At the verdict: core +1 · defensible +1 · wrong −1.','')
 }
 
-const hitsOf=t=>{const c=caseOf(t);return c<0?0:s.pins[t].filter(id=>KEY[c].includes(id)).length};
-function awardKey(){[0,1,2].forEach(t=>{const h=hitsOf(t),d=h-s.awarded[t];if(d){s.scores[t]+=d;s.awarded[t]=h}})}
+const MAXA=5;let fullHit=0;
+const hitsOf=t=>{const c=caseOfLive(t);return c<0?0:s.pins[t].filter(id=>KEY[c].includes(id)).length};
+const altsOf=t=>{const c=caseOfLive(t);return c<0?0:s.pins[t].filter(id=>ACCEPT[c].includes(id)).length};
+const wrongsOf=t=>{const c=caseOfLive(t);return c<0?0:s.pins[t].filter(id=>!KEY[c].includes(id)&&!ACCEPT[c].includes(id)&&TOOL[id]).length};
+const autoOf=t=>{const c=caseOfLive(t);if(c<0||!s.vr[c])return 0;return hitsOf(t)+altsOf(t)-((s.pen&&s.pen[c])?wrongsOf(t):0)};
+function syncScores(flashList=[]){
+ s.manual=s.manual||[0,0,0];
+ [0,1,2].forEach(t=>{
+  const prev=s.scores[t],next=Math.max(0,Math.min(999,s.manual[t]+autoOf(t)));
+  s.scores[t]=next;
+  const el=$('pts'+t);
+  if(el){el.textContent=next;if(flashList.includes(t)&&next<prev){const b=el.closest('.score');if(b){b.classList.remove('drop');void b.offsetWidth;b.classList.add('drop')}}}
+ });
+ save();
+}
+function awardKey(){syncScores()}
 const VERDICT=[
  {en:'Recorded cases really rose, but leading questions, a therapist’s favorite theory and a famous movie can create cases as well as find them.',cn:'记录的病例确实增加了，但引导性提问、治疗师偏爱的理论和一部著名电影，既可能“发现”病例，也可能“制造”病例。'},
  {en:'Brain differences may be real, but a difference does not prove the brain caused violence, especially with self-selected samples and third variables like genes and childhood abuse.',cn:'脑部差异可能是真的，但差异本身不能证明大脑导致暴力，何况样本是自己报名来的，还有遗传和童年受虐这样的第三变量。'},
- {en:'Boys are diagnosed more often, but quiet, inattentive girls are easier to miss, so part of the gap is in who gets noticed and counted.',cn:'男孩被诊断得更多，但安静、注意力不集中的女孩更容易被漏掉，所以差距有一部分来自“谁被注意到、谁被计入”。'}
+ {en:'Boys are diagnosed more often, but noisy boys get noticed and sent to clinics while many girls hide that they cannot focus, so part of the gap is about who gets counted.',cn:'男孩确诊的更多，但吵闹的男孩更容易被注意到、被送去检查，而很多女孩专注不了却不说，所以差距有一部分来自“谁被算进去了”。'}
 ];
 function verdicts(){
- return frame(head('The verdicts · 一句话结案','One case at a time: which culprits were really at work?')+
- `<div class="vGrid">${CASES.map((c,i)=>{const t=teamOf(i),on=!!s.vr[i],mine=t>=0?s.pins[t]:[];return `<div class="vCard${on?' shown':''}"><div class="between"><span class="mono red">Case ${c.no}</span><span class="small">${t>=0?dot(t)+' '+nm(t):''}${on&&t>=0?` <span class="plus">+${hitsOf(t)} pts</span>`:''}</span></div><h3>${c.id} <span class="bcn">${c.cn.split('：')[1]||''}</span></h3>
+ return frame(head('The verdicts · 一句话结案','')+
+ `<div class="vGrid">${CASES.map((c,i)=>{const t=teamOfLive(i),on=!!s.vr[i],mine=t>=0?s.pins[t]:[];const coreHit=KEY[i].filter(id=>mine.includes(id)),altHit=ACCEPT[i].filter(id=>mine.includes(id)),altRest=ACCEPT[i].filter(id=>!mine.includes(id)),coreMiss=KEY[i].filter(id=>!mine.includes(id)),wrongAll=mine.filter(id=>!KEY[i].includes(id)&&!ACCEPT[i].includes(id)&&TOOL[id]),unrelated=(s.dust||[])[i]?[]:wrongAll;return `<div class="vCard${on?' shown':''}"><div class="between"><span class="mono red">Case ${c.no}</span><span class="small">${t>=0?dot(t)+' '+nm(t):''}${on&&t>=0?` <span class="plus">${coreHit.length}/${KEY[i].length} core</span>${altHit.length?` <span class="plus alt">◎ +${altHit.length}</span>`:''}${wrongAll.length?` <span class="plus bad">✗ −${wrongAll.length}</span>`:''}`:''}</span></div><h3>${c.id} <span class="bcn">${c.cn.split('：')[1]||''}</span></h3>
  <div class="vClaim">${BRIEF[i].q}</div>
- ${on?`<div class="vChips">${[...KEY[i].filter(id=>mine.includes(id)),...KEY[i].filter(id=>!mine.includes(id)),...((s.dust||[])[i]?[]:mine.filter(id=>!KEY[i].includes(id)&&TOOL[id]))].map(id=>{const k=KEY[i].includes(id),m=mine.includes(id);return `<span class="mchip${k&&m?' hit':k?' miss':' wrong'}" data-c="${i}">${k&&m?'✓ ':''}${TOOL[id].en}</span>`}).join('')}</div><p class="vText">${VERDICT[i].en}</p><p class="whatcn">${VERDICT[i].cn}</p>`:`<button data-a="vr:${i}" class="vBtn">Reveal the verdict</button>`}</div>`}).join('')}</div>`,
- s.vr.every(Boolean)?'Put it all together':'Reveal all',s.vr.every(Boolean)?'next':'vrall','Red ✓ = correct arrest. Dashed = missed culprit. Wrong arrests turn to dust.',s.vr.some(Boolean)?btn('Hide verdicts','vrreset','ghost'):'')
+ ${on?`<div class="vChips">${[...coreHit,...coreMiss,...unrelated].map(id=>{const k=KEY[i].includes(id),m=mine.includes(id);const cls=k&&m?' hit':k?' miss':' wrong';return `<span class="mchip${cls}" data-c="${i}">${k&&m?'✓ ':''}${TOOL[id].en}</span>`}).join('')}</div>${ACCEPT[i].length?`<div class="vAlt"><span class="altLbl">Also defensible</span>${[...altHit,...altRest].map(id=>{const m=mine.includes(id);return `<span class="mchip ${m?'alt':'altmiss'}" data-c="${i}">◎ ${TOOL[id].en}</span>`}).join('')}</div>`:''}<p class="vText">${VERDICT[i].en}</p><p class="whatcn">${VERDICT[i].cn}</p>`:`<div class="vArt">${caseArt(c,168)}</div><button data-a="vr:${i}" class="vBtn">Reveal the verdict</button>`}</div>`}).join('')}</div>`,
+ s.vr.every(Boolean)?'Put it all together':'Reveal all',s.vr.every(Boolean)?'next':'vrall','Red ✓ +1 · Teal ◎ +1 · Wrong −1 (turns to dust, min 0) · Click top bar for bonus.',s.vr.some(Boolean)?btn('Hide verdicts','vrreset','ghost'):'')
 }
 const LEVELS=[
- {en:'The patient',cn:'病人端',qcn:'当事人怎么回答、怎么表现？',c:'z0',ex:{DID:'Patients may play the role to please therapists. <i>Demand characteristics</i>',ASPD:'Volunteers answered a newspaper ad. <i>Voluntary response</i>',ADHD:'Inattentive girls are quieter, so their symptoms are less visible.'}},
- {en:'Research & method',cn:'研究过程与方法',qcn:'怎么问、怎么数、怎么下结论？',c:'z1',ex:{DID:'Leading questions; a therapist committed to one theory. <i>Leading question · Confirmation bias</i>',ASPD:'A brain difference read as a cause; genes × maltreatment left out. <i>Correlation ≠ causation · Third variable</i>',ADHD:'Noisy, active children get noticed first. <i>Detection bias</i>'}},
- {en:'Society',cn:'社会层面',qcn:'社会注意什么、漏掉谁、传播什么？',c:'z2',ex:{DID:'The movie Sybil made multiple personalities feel common. <i>Availability heuristic</i>',ASPD:'Most people with ASPD are not criminals, yet studies start from murderers. <i>Undercoverage</i>',ADHD:'Quiet girls are less likely to be counted at all. <i>Undercoverage</i>'}}
+ {en:'The person',cn:'当事人',c:'z0',q:'Who answered, and why?',qcn:'是谁在回答？为什么这样回答？',ex:{DID:'Patients played the role to please therapists. <i>Demand characteristics</i>',ASPD:'Volunteers answered a newspaper ad. <i>Voluntary response</i>',ADHD:'Girls hid that they could not focus. <i>Social desirability</i>'}},
+ {en:'The method',cn:'研究方法',c:'z1',q:'How was it asked, counted, compared?',qcn:'怎么问、怎么数、怎么比？',ex:{DID:'Therapists asked leading questions. <i>Leading question</i>',ASPD:'A brain difference was read as a cause. <i>Correlation ≠ causation</i>',ADHD:'Noisy children were noticed first. <i>Detection bias</i>'}},
+ {en:'Society',cn:'社会',c:'z2',q:'What story am I told, and who is missing?',qcn:'我听到的是什么故事？漏掉了谁？',ex:{DID:'A movie made DID feel common. <i>Availability heuristic</i>',ASPD:'Most people with ASPD are not criminals. <i>Undercoverage</i>',ADHD:'Quiet girls never entered the clinic count. <i>Undercoverage</i>'}}
 ];
 function final(){
- const n=s.fin||0,cases=CASES;
- return frame(head('Case closed: one clue, many causes','The symptoms, the differences and the numbers are real. The explanation needs more than one cause.')+
- `<div class="finGrid"><div></div>${cases.map((c,i)=>`<div class="mhead">${teamOf(i)>=0?dot(teamOf(i)):''}<b>${c.id}</b><span class="mut">${c.cn.split('：')[1]||''}</span></div>`).join('')}
- ${LEVELS.map((L,li)=>{const on=li<n;return `<div class="mrow ${L.c}${on?'':' dim'}"><b>${L.en}</b><span>${L.cn}</span><small>${on?L.qcn:'?'}</small></div>${cases.map(c=>`<div class="finCell${on?' shown':''}">${on?L.ex[c.id]:''}</div>`).join('')}`}).join('')}</div>
- <div class="finLand${n>=4?' shown':''}">${n>=4?'<b>Before you accept a conclusion, check all three levels.</b> A culprit can enter at the patient, in the research process, or in society. <span class="cn">接受一个结论之前，三个层面都要查：真凶可能出现在病人端、研究过程，也可能来自社会。</span>':'<span class="mut">Three cases, three levels. Reveal one level at a time.</span>'}</div>`,
- n<3?'Reveal level '+(n+1):n<4?'The principle':'Start over',n<4?'fin':'fin0','Need support? You can talk privately with the school counselor or a trusted adult.')
+ const n=s.fin||0;
+ return frame(head('Three cases, three questions','The numbers were real. What bent the conclusions?')+
+ `<div class="tqGrid"><div></div>${CASES.map((c,i)=>`<div class="tqHead">${dot(teamOfLive(i))}<b>${c.id}</b></div>`).join('')}<div class="tqHead ask"><b>Ask every time</b><span>每次都问</span></div>
+ ${LEVELS.map((L,li)=>{const on=n>=2*li+1,q=n>=2*li+2,nw=n===2*li+1?' new':'',nq=n===2*li+2?' new':'';return `<div class="tqLv ${L.c}${on?'':' dim'}"><b>${L.en}</b><span>${L.cn}</span></div>${CASES.map(c=>`<div class="tqCell${on?' shown'+nw:''}">${on?L.ex[c.id]:''}</div>`).join('')}<div class="tqAsk${q?' shown'+nq:''}">${q?`<b>${L.q}</b><span>${L.qcn}</span>`:'<em>?</em>'}</div>`}).join('')}</div>
+ <div class="tqBig${n>=6?' shown':''}">${n>=6?'<b>A real number can still carry a wrong conclusion.</b><span>真实的数字，也可能带来错误的结论。</span>':n%2?'<b>One question would have caught all three. What is it?</b>':'<span class="mut">'+(n?'Next row':'First row')+': what do the three cases share?</span>'}</div>`,
+ n>=6?'Case closed':n%2?'The question':'Reveal row '+(n/2+1),n<6?'fin':'next','',n>0?btn('Reset','fin0','ghost'):'')
+}
+function ending(){
+ const maxS=Math.max(...s.scores);
+ const order=[0,1,2].sort((a,b)=>s.scores[b]-s.scores[a]||a-b);
+ return `<div class="cover backcover"><div class="coverArt" role="img" aria-label="Two student editors in burgundy school blazers check a newspaper story."></div>
+ <div class="coverTxt">
+  <div class="flex"><span class="mono red stamp">Case closed</span><span class="eyebrow">Your take-away · 带走这三个问题</span></div>
+  <h1 class="h1ps h1end">Question the <em class="red">number</em>.<br>Respect the <em>person</em>.</h1>
+  <ol class="keep">${LEVELS.map((L,i)=>`<li class="${L.c}"><i>${i+1}</i><span><b>${L.q}</b><small>${L.qcn}</small></span></li>`).join('')}</ol>
+  <div class="exitLine">“Next time I see a shocking number, I will ask <u></u>.”</div>
+  <div class="endScores">${order.map(t=>{const top=maxS>0&&s.scores[t]===maxS;return `<span class="endPill${top?' top':''}">${dot(t)}<span>${nm(t)}</span>${maxS>0?`<span class="pts">${s.scores[t]}</span>`:''}${top?'<span class="star">★</span>':''}</span>`}).join('')}</div>
+ </div>
+ <div class="shelf">${btn('← Back','back','')}<span class="care">Doubting a number is not doubting someone’s pain. Need support? Talk to the school counselor.</span>${btn('☰ &nbsp; Menu','menu','')}${btn('⛶ &nbsp; Full screen','full','')}</div></div>`
 }
 
-const pages=[null,cover,intro,revPsych,revStats,draw,team,rule,investigate,report,verdicts,final];
+const pages=[null,cover,intro,revPsych,revStats,draw,team,rule,investigate,report,verdicts,final,ending];
 const legacy={};
 function render(){$('page').dataset.p=legacy[s.p]||('n'+s.p);try{if(hashPage()!==s.p)history.replaceState(null,'','#slide-'+s.p)}catch{}setPen(false);mainAction='';const _fl={};document.querySelectorAll('[data-flip]').forEach(e=>_fl[e.dataset.flip]=e.getBoundingClientRect());$('page').innerHTML=pages[s.p]();document.querySelectorAll('[data-flip]').forEach(e=>{const o=_fl[e.dataset.flip];if(!o)return;const n=e.getBoundingClientRect(),k=n.width/(e.offsetWidth||1)||1,dy=(o.top-n.top)/k;if(Math.abs(dy)>2&&e.animate)e.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})});$('announce').textContent='Page '+s.p+'. '+entries[s.p][0];save();if(pages[s.p]===verdicts){const pend=[0,1,2].filter(i=>s.vr[i]&&!(s.dust||[])[i]&&document.querySelector('.mchip.wrong[data-c="'+i+'"]'));if(pend.length)setTimeout(()=>{if(pages[s.p]===verdicts)dustCards(pend)},1100)}}
 function teamScore(i,by){
- s.scores[i]=Math.max(0,Math.min(999,s.scores[i]+by));save();
+ s.manual=s.manual||[0,0,0];
+ s.scores[i]=Math.max(0,Math.min(999,s.scores[i]+by));
+ s.manual[i]=s.scores[i]-autoOf(i);save();
  if(modal==='teams'){const el=$('val'+i);if(el)el.textContent=s.scores[i]}
  if(s.p===N)render();else if($('pts'+i))$('pts'+i).textContent=s.scores[i];
 }
-function go(n){stopClock();closeDialog();s.p=Math.max(1,Math.min(N,n));render()}
+function go(n){if(window.endOpening)endOpening();stopClock();closeDialog();if(s.p===10&&n>10){s.pen=s.pen||[false,false,false];s.dust=s.dust||[false,false,false];[0,1,2].forEach(c=>{if(s.vr[c]&&!s.pen[c]){s.pen[c]=true;s.dust[c]=true}});syncScores()}s.p=Math.max(1,Math.min(N,n));render()}
 function closeDialog(){modal='';$('shade').innerHTML='';$('page').inert=false}
 function lenses(){const d=lensData[s.p];
  return `<div class="lenses">${[0,1].map(k=>`<section><div class="eyebrow ${k?'blue':'red'}">AP ${k?'Statistics':'Psychology'}</div><h4>${d[k*2]}</h4><p>${d[k*2+1]}</p></section>`).join('')}</div><div class="mission joint"><b>Both · 合作判断</b> &nbsp; ${d[4]}</div>`}
@@ -976,7 +1106,7 @@ function show(kind){
  if(kind==='lenses'){name='Two lenses · '+pad(s.p)+' / '+d[0];content=lenses()}
  else if(kind==='menu'){
  name='Case index';content=`<div class="toc">${entries.slice(1).map((e,i)=>btn(`<span class="mono red">${pad(i+1)}</span> ${e[0]}`,'go:'+(i+1),i+1===s.p?'here':'')).join('')}</div>
- <div class="between">${btn('Teams & scores','teams')+btn('New session','wipe','ghost')}</div>
+ <div class="between">${btn('Teams & scores','teams')+btn('Play opening','opening','ghost')+btn('New session','wipe','ghost')}</div>
  <div class="small" style="margin-top:20px">← → pages &nbsp; / &nbsp; Space for the yellow button &nbsp; / &nbsp; M menu &nbsp; / &nbsp; N notes &nbsp; / &nbsp; P pen &nbsp; / &nbsp; F full screen &nbsp; / &nbsp; Esc close</div>`}
  else if(kind==='notes'){
  name=d[0];content=`<div class="col" style="margin-top:24px"><div class="eyebrow red">${d[2]} min &nbsp; / &nbsp; ${d[3]}</div><div class="ser blue" style="font-size:29px;line-height:1.18">${d[4]}</div><p>${d[5]}</p>${d[6]?`<p>${d[6]}</p>`:''}${d[7]?`<div class="line"></div><div class="source"><b>Source</b> &nbsp; ${d[7]}</div>`:''}</div>`}
@@ -1022,8 +1152,9 @@ function dispatch(str,shift=false){
  case 'resetpts':saveNames();render();return show(a);
  case 'slips':printSlips();window.print();return;
  case 'score':case 'minus':return teamScore(i,shift||a==='minus'?-1:1);
- case 'zero':s.scores=[0,0,0];s.awarded=[0,0,0];render();return show('teams');
- case 'fresh':strokes={};s=initial();closeDialog();break;
+ case 'zero':s.scores=[0,0,0];s.awarded=[0,0,0];s.manual=[0,1,2].map(t=>-autoOf(t));save();render();return show('teams');
+ case 'fresh':strokes={};s=initial();closeDialog();render();opening();return;
+ case 'opening':closeDialog();s.p=1;render();opening();return;
  case 'saveteams':saveNames();closeDialog();break;
  case 'next':return go(p+1);
  case 'back':return go(p-1);
@@ -1031,10 +1162,10 @@ function dispatch(str,shift=false){
  case 'vote':{const j=Number(y);s.votes[i]=s.votes[i]===j?-1:j;break}
  case 'zone':s.zone=Math.max(0,Math.min(3,i));break;
  case 'open':s.open=s.open===x?'':x;break;
- case 'vr':s.vr[i]=true;awardKey();break;
- case 'vrall':s.vr=[true,true,true];awardKey();break;
- case 'vrreset':s.vr=[false,false,false];s.dust=[false,false,false];break;
- case 'fin':s.fin=Math.min(4,(s.fin||0)+1);break;
+ case 'vr':s.vr[i]=true;s.dust=s.dust||[false,false,false];s.pen=s.pen||[false,false,false];s.dust[i]=false;s.pen[i]=false;syncScores();break;
+ case 'vrall':s.vr=[true,true,true];s.dust=[false,false,false];s.pen=[false,false,false];syncScores();break;
+ case 'vrreset':s.vr=[false,false,false];s.dust=[false,false,false];s.pen=[false,false,false];syncScores();break;
+ case 'fin':s.fin=Math.min(6,(s.fin||0)+1);break;
  case 'fin0':s.fin=0;break;
  case 'mc':case 'me':{const side=a==='mc'?'c':'e';s.bad=null;if(s.rv.includes(x))break;const p=s.pick;if(p&&p.side!==side){const c=side==='c'?x:p.id,e=side==='e'?x:p.id;if(c===e)s.rv=[...s.rv,c];else s.bad=[c,e];s.pick=null}else s.pick=(p&&p.id===x&&p.side===side)?null:{side,id:x};break}
  case 'rv':s.rv=s.rv.includes(x)?s.rv.filter(v=>v!==x):[...s.rv,x];break;
@@ -1048,7 +1179,7 @@ function dispatch(str,shift=false){
  case 'time':if(end){stopClock()}else{if(!s.times[p])s.times[p]=duration(p);end=performance.now()+s.times[p]*1000;paintClock()}save();return;
  case 'rewind':stopClock();s.times[p]=duration(p);paintClock();save();return;
  case 'rep':s.rep=i;break;
- case 'pin':{const id=y,arr=s.pins[s.rep];s.pins[s.rep]=arr.includes(id)?arr.filter(v=>v!==id):[...arr,id];break}
+ case 'pin':{const id=y,arr=s.pins[s.rep];if(!arr.includes(id)&&arr.length>=MAXA){fullHit=1;sfx('wrong');break}s.pins[s.rep]=arr.includes(id)?arr.filter(v=>v!==id):[...arr,id];const c=caseOfLive(s.rep);s.dust=s.dust||[false,false,false];s.pen=s.pen||[false,false,false];s.dust[c]=false;s.pen[c]=false;syncScores();break}
  case 'key':s.key=!s.key;if(s.key)awardKey();break;
  case 'real':s.real=1;break;
  case 'flip':s.toggles[i]=!s.toggles[i];break;
@@ -1072,6 +1203,36 @@ document.addEventListener('keydown',e=>{
  let a=({m:'menu',n:'notes',p:'pen',f:'full',c:'erase',arrowright:'next',arrowleft:'back',pageup:'back',pagedown:'next',home:'go:1',end:'go:'+N,' ':mainAction})[k];
  if(k===' '||a){e.preventDefault();dispatch(a)}
 });
+
+function opening(){
+ if($('opening'))return;
+ const o=document.createElement('div');o.id='opening';
+ o.innerHTML='<div class="opDark"></div><div class="opWait"><b>Detectives, take your seats.</b><span>Click to enter the bureau · 点击进入侦探局</span></div><div class="opHi"><div class="opType" aria-label="Welcome, detectives."><span></span><i></i></div><div class="opStamp">3 cases unsolved</div></div><button class="opFull" type="button">⛶ &nbsp;Full screen</button>';
+ $('stage').appendChild(o);
+ const dark=o.querySelector('.opDark'),line=o.querySelector('.opType span'),T=[];
+ let phase=0,x=900,y=330,rad=170,mx=0,my=0,mt=-1e9,t1=0,raf=0;
+ const paint=()=>{dark.style.setProperty('--x',x+'px');dark.style.setProperty('--y',y+'px');dark.style.setProperty('--r',Math.max(0,rad)+'px')};
+ const kill=()=>{cancelAnimationFrame(raf);T.forEach(clearTimeout);window.removeEventListener('keydown',key,true);window.endOpening=null;o.remove();s.opened=true;save()};
+ const loop=n=>{
+  if(phase===0){const follow=n-mt<2200,tx=follow?mx:850+300*Math.sin(n/1500),ty=follow?my:310+150*Math.sin(n/930);x+=(tx-x)*.09;y+=(ty-y)*.09}
+  else if(phase===1)rad+=(0-rad)*.2;
+  else{const k=Math.min(1,(n-t1)/850);rad=1700*k*k;if(k>=1)return kill()}
+  paint();raf=requestAnimationFrame(loop)};
+ const go1=()=>{
+  if(phase===0){phase=1;t1=performance.now();o.classList.add('op-play');const txt='Welcome, detectives.';
+   [...txt].forEach((c,i)=>T.push(setTimeout(()=>{line.textContent=txt.slice(0,i+1);if(c!==' ')sfx('tick')},380+i*62)));
+   const e=380+txt.length*62;
+   T.push(setTimeout(()=>{o.classList.add('op-hit');sfx('thud')},e+260));
+   T.push(setTimeout(()=>{phase=2;t1=performance.now();x=640;y=360;rad=0;o.classList.add('op-out');sfx('reveal')},e+1500));
+   T.push(setTimeout(kill,e+3200))}
+  else if(performance.now()-t1>500)kill()};
+ const key=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(k==='f')full();else if([' ','enter','arrowright','arrowdown','pagedown','escape'].includes(k))go1()};
+ window.addEventListener('keydown',key,true);
+ o.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.opFull'))full();else go1()});
+ o.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation()});
+ o.addEventListener('mousemove',e=>{const b=$('stage').getBoundingClientRect();mx=(e.clientX-b.left)/b.width*1280;my=(e.clientY-b.top)/b.height*720;mt=performance.now()});
+ window.endOpening=kill;paint();raf=requestAnimationFrame(loop)
+}
 function resize(){$('stage').style.transform='scale('+Math.min(innerWidth/1280,innerHeight/720)+') translate(-50%,-50%)'}
 window.addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopClock();save()}});
@@ -1102,6 +1263,7 @@ const hashPage=()=>Number((location.hash.match(/^#slide-(\d+)$/)||[])[1])||0;
 if(hashPage()>=1&&hashPage()<=N)s.p=hashPage();
 window.addEventListener('hashchange',()=>{if(hashPage()&&s.p!==hashPage())go(hashPage())});
 resize();render();printSlips();
+try{if(s.p===1&&!s.opened)opening()}catch(e){const o=document.getElementById('opening');if(o)o.remove()}
 </script>
 <!--
 Illustration credits and production prompts
