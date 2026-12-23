@@ -683,7 +683,7 @@ const sdev=a=>{const m=mean(a);return a.length<2?0:Math.sqrt(a.reduce((t,v)=>t+(
 const fx=(v,d=2)=>(+(+v).toFixed(d)).toString();
 function shuffle(a,r){r=r||Math.random;a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function axis(svg,L,R,B,lo,hi,step,xlab,fs,fmt){const X=v=>L+(v-lo)/(hi-lo)*(R-L);el('line',{x1:L,x2:R,y1:B,y2:B,stroke:INK,'stroke-width':1.5},svg);
-  for(let t=lo;t<=hi+1e-9;t+=step){el('line',{x1:X(t),x2:X(t),y1:B,y2:B+5,stroke:INK},svg);el('text',{x:X(t),y:B+19,'text-anchor':'middle','font-size':fs||12,fill:INK},svg,fmt?fmt(t):+t.toFixed(3));}
+  for(let t=lo;t<=hi+step*1e-9 && t+step>t;t+=step){el('line',{x1:X(t),x2:X(t),y1:B,y2:B+5,stroke:INK},svg);el('text',{x:X(t),y:B+19,'text-anchor':'middle','font-size':fs||12,fill:INK},svg,fmt?fmt(t):+t.toFixed(3));}
   if(xlab)el('text',{x:(L+R)/2,y:B+36,'text-anchor':'middle','font-size':13,'font-weight':700,fill:INK},svg,xlab);return X;}
 function gauss(r){r=r||Math.random;const u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function binom(n,p,r){r=r||Math.random;let c=0;for(let i=0;i<n;i++)if(r()<p)c++;return c;}
@@ -702,7 +702,25 @@ function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs
 function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
 function tcdf(t,df){const x=df/(df+t*t);const p=0.5*ibeta(x,df/2,0.5);return t>=0?1-p:p;}
 function tpdf(t,df){return Math.exp(lgam((df+1)/2)-lgam(df/2)-0.5*Math.log(df*Math.PI)-(df+1)/2*Math.log(1+t*t/df));}
-function tinv(p,df){let lo=-60,hi=60;for(let i=0;i<120;i++){const m=(lo+hi)/2;if(tcdf(m,df)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function tinv(p,df){
+  if(!(p>0 && p<1 && df>0 && Number.isFinite(df)))return NaN;
+  if(p===0.5)return 0;
+  // Invert the smaller tail directly. For df = 1 even the 99% cutoff exceeds 60.
+  const tail=Math.min(p,1-p);
+  let lo=0,hi=1;
+  while(tcdf(-hi,df)>tail){
+    lo=hi;hi*=2;
+    if(!Number.isFinite(hi*hi))return NaN;
+  }
+  for(let i=0;i<80;i++){
+    const mid=(lo+hi)/2;
+    if(mid===lo || mid===hi)break;
+    const q=tcdf(-mid,df);
+    if(!Number.isFinite(q))return NaN;
+    if(q>tail)lo=mid;else hi=mid;
+  }
+  return (p<0.5?-1:1)*(lo+hi)/2;
+}
 function tcrit(C,df){return tinv(1-(1-C)/2,df);}
 function welchDf(s1,n1,s2,n2){const a=s1*s1/n1,b=s2*s2/n2;return (a+b)**2/(a*a/(n1-1)+b*b/(n2-1));}
 /* draw t (and optionally z) curves; o:{B,H,lo,hi,a,b,a2,b2,fill,z:true,label,L,R} returns X */
@@ -728,10 +746,18 @@ function pineBox(s,B){const lo=0,hi=80,L=90,R=540,X=v=>L+(v-lo)/(hi-lo)*(R-L);[[
 
 /* 2-SampTInt */
 let t2C=0.90;
-function t2Run(){const g=i=>+$(i).value;const m1=g('t2M1'),s1=g('t2S1'),n1=g('t2N1'),m2=g('t2M2'),s2=g('t2S2'),n2=g('t2N2');const s=$('t2Svg');clear(s);if(!(n1>=2&&n2>=2&&s1>0&&s2>0)){$('t2Out').innerHTML='Check the inputs.';return;}
+function t2Run(){const g=i=>$(i).valueAsNumber;const m1=g('t2M1'),s1=g('t2S1'),n1=g('t2N1'),m2=g('t2M2'),s2=g('t2S2'),n2=g('t2N2');const s=$('t2Svg');clear(s);if(![m1,m2,s1,s2].every(Number.isFinite)||![n1,n2].every(Number.isSafeInteger)||!(n1>=2&&n2>=2&&s1>0&&s2>0)){$('t2Out').innerHTML='Check the inputs.';return;}
   const se=Math.sqrt(s1*s1/n1+s2*s2/n2),df=welchDf(s1,n1,s2,n2),dfc=Math.min(n1,n2)-1,t=tcrit(t2C,df),tc=tcrit(t2C,dfc),d=m1-m2,a=d-t*se,b=d+t*se;
-  $('t2Out').innerHTML=`<div class="formula" style="font-size:16px;margin:4px 0">x̄₁ − x̄₂ = ${d.toFixed(3)} · SE = ${se.toFixed(4)}<br>df = ${df.toFixed(2)} (technology) · t* = ${t.toFixed(3)} · ME = ${(t*se).toFixed(3)}</div><div><b style="font-size:20px;color:var(--rose)">(${a.toFixed(3)}, ${b.toFixed(3)})</b></div><div class="small muted">Conservative df = ${dfc}, t* = ${tc.toFixed(3)} → (${(d-tc*se).toFixed(3)}, ${(d+tc*se).toFixed(3)})</div><div class="small">${a>0||b<0?'0 is NOT in the interval → convincing evidence of a difference.':'0 is in the interval → no convincing evidence of a difference.'}</div>`;
-  const lo=Math.min(a,0)-(b-a)*0.4,hi=Math.max(b,0)+(b-a)*0.4;const X=axis(s,40,540,250,lo,hi,(hi-lo)/6,'μ₁ − μ₂',10,v=>(+v.toPrecision(3)).toString());vline(s,X(0),60,250,GOLDD,'0',true,'middle',54);ivl(s,X,140,a,b,ROSE,10);lab(s,X(a),118,a.toFixed(2),ROSE,'middle',13);lab(s,X(b),118,b.toFixed(2),ROSE,'middle',13);}
+  const lo=Math.min(a,0)-(b-a)*0.4,hi=Math.max(b,0)+(b-a)*0.4;
+  if(!(a<b && Number.isFinite(hi-lo) && Number.isFinite(Math.abs(d)+tc*se))){$('t2Out').textContent='Check the inputs.';return;}
+  $('t2Out').innerHTML=`<div class="formula" style="font-size:16px;margin:4px 0">x̄₁ − x̄₂ = ${d.toFixed(3)} · SE = ${se.toFixed(4)}<br>df = ${df.toFixed(df<1.005?6:2)} (technology) · t* = ${t.toFixed(3)} · ME = ${(t*se).toFixed(3)}</div><div><b style="font-size:20px;color:var(--rose)">(${a.toFixed(3)}, ${b.toFixed(3)})</b></div><div class="small muted">Conservative df = ${dfc}, t* = ${tc.toFixed(3)} → (${(d-tc*se).toFixed(3)}, ${(d+tc*se).toFixed(3)})</div><div class="small">${a>0||b<0?'0 is NOT in the interval → convincing evidence of a difference.':'0 is in the interval → no convincing evidence of a difference.'}</div>`;
+  const X=axis(s,40,540,250,lo,hi,(hi-lo)/6,'μ₁ − μ₂',10,v=>(+v.toPrecision(3)).toString());vline(s,X(0),60,250,GOLDD,'0',true,'middle',54);ivl(s,X,140,a,b,ROSE,10);
+  // Keep the zero guide from crossing the endpoint text when the interval barely spans zero.
+  for(const v of [a,b]){
+    const label=lab(s,X(v),118,v.toFixed(2),ROSE,'middle',13);
+    label.style.cssText='paint-order:stroke;stroke:white;stroke-width:4px';
+  }
+}
 ['t2M1','t2S1','t2N1','t2M2','t2S2','t2N2'].forEach(i=>$(i).oninput=t2Run);document.querySelectorAll('[data-t2]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t2]').forEach(x=>x.classList.remove('on'));b.classList.add('on');t2C=+b.dataset.t2;t2Run();});t2Run();
 
 /* tutoring */

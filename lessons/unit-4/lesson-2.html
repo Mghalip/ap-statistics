@@ -706,7 +706,7 @@ const sdev=a=>{const m=mean(a);return a.length<2?0:Math.sqrt(a.reduce((t,v)=>t+(
 const fx=(v,d=2)=>(+(+v).toFixed(d)).toString();
 function shuffle(a,r){r=r||Math.random;a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function axis(svg,L,R,B,lo,hi,step,xlab,fs,fmt){const X=v=>L+(v-lo)/(hi-lo)*(R-L);el('line',{x1:L,x2:R,y1:B,y2:B,stroke:INK,'stroke-width':1.5},svg);
-  for(let t=lo;t<=hi+1e-9;t+=step){el('line',{x1:X(t),x2:X(t),y1:B,y2:B+5,stroke:INK},svg);el('text',{x:X(t),y:B+19,'text-anchor':'middle','font-size':fs||12,fill:INK},svg,fmt?fmt(t):+t.toFixed(3));}
+  for(let t=lo;t<=hi+step*1e-9 && t+step>t;t+=step){el('line',{x1:X(t),x2:X(t),y1:B,y2:B+5,stroke:INK},svg);el('text',{x:X(t),y:B+19,'text-anchor':'middle','font-size':fs||12,fill:INK},svg,fmt?fmt(t):+t.toFixed(3));}
   if(xlab)el('text',{x:(L+R)/2,y:B+36,'text-anchor':'middle','font-size':13,'font-weight':700,fill:INK},svg,xlab);return X;}
 function gauss(r){r=r||Math.random;const u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function binom(n,p,r){r=r||Math.random;let c=0;for(let i=0;i<n;i++)if(r()<p)c++;return c;}
@@ -725,15 +725,34 @@ function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs
 function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
 function tcdf(t,df){const x=df/(df+t*t);const p=0.5*ibeta(x,df/2,0.5);return t>=0?1-p:p;}
 function tpdf(t,df){return Math.exp(lgam((df+1)/2)-lgam(df/2)-0.5*Math.log(df*Math.PI)-(df+1)/2*Math.log(1+t*t/df));}
-function tinv(p,df){let lo=-60,hi=60;for(let i=0;i<120;i++){const m=(lo+hi)/2;if(tcdf(m,df)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function tinv(p,df){
+  if(!(p>0 && p<1 && df>0 && Number.isFinite(df)))return NaN;
+  if(p===0.5)return 0;
+  // Invert the smaller tail directly. For df = 1 even the 99% cutoff exceeds 60.
+  const tail=Math.min(p,1-p);
+  let lo=0,hi=1;
+  while(tcdf(-hi,df)>tail){
+    lo=hi;hi*=2;
+    if(!Number.isFinite(hi*hi))return NaN;
+  }
+  for(let i=0;i<80;i++){
+    const mid=(lo+hi)/2;
+    if(mid===lo || mid===hi)break;
+    const q=tcdf(-mid,df);
+    if(!Number.isFinite(q))return NaN;
+    if(q>tail)lo=mid;else hi=mid;
+  }
+  return (p<0.5?-1:1)*(lo+hi)/2;
+}
 function tcrit(C,df){return tinv(1-(1-C)/2,df);}
 function welchDf(s1,n1,s2,n2){const a=s1*s1/n1,b=s2*s2/n2;return (a+b)**2/(a*a/(n1-1)+b*b/(n2-1));}
 /* draw t (and optionally z) curves; o:{B,H,lo,hi,a,b,a2,b2,fill,z:true,label,L,R} returns X */
 function tcurve(s,df,o){o=o||{};const L=o.L||40,R=o.R||540,B=o.B||220,H=o.H||170,lo=o.lo??-4,hi=o.hi??4;const X=v=>L+(v-lo)/(hi-lo)*(R-L);const pk=Math.max(npdf(0),tpdf(0,df));const Y=v=>B-v/pk*H*0.95;
   const shade=(a,b)=>{a=Math.max(lo,a);b=Math.min(hi,b);if(b<=a)return;let d=`M${X(a)},${B}`;for(let i=0;i<=120;i++){const v=a+(b-a)*i/120;d+=`L${X(v).toFixed(1)},${Y(tpdf(v,df)).toFixed(1)}`;}el('path',{d:d+`L${X(b)},${B}Z`,fill:o.fill||'#F4C3D0'},s);};
   if(o.a!==undefined)shade(o.a,o.b);if(o.a2!==undefined)shade(o.a2,o.b2);
-  if(o.z){let d='';for(let i=0;i<=240;i++){const v=lo+(hi-lo)*i/240;d+=`${i?'L':'M'}${X(v).toFixed(1)},${Y(npdf(v)).toFixed(1)}`;}el('path',{d,fill:'none',stroke:GREY,'stroke-width':2,'stroke-dasharray':'5 4'},s);}
-  let d='';for(let i=0;i<=240;i++){const v=lo+(hi-lo)*i/240;d+=`${i?'L':'M'}${X(v).toFixed(1)},${Y(tpdf(v,df)).toFixed(1)}`;}el('path',{d,fill:'none',stroke:o.col||NAVY,'stroke-width':2.5},s);
+  const samples=Math.max(240,2*Math.ceil((hi-lo)*5));
+  if(o.z){let d='';for(let i=0;i<=samples;i++){const v=lo+(hi-lo)*i/samples;d+=`${i?'L':'M'}${X(v).toFixed(1)},${Y(npdf(v)).toFixed(1)}`;}el('path',{d,fill:'none',stroke:GREY,'stroke-width':2,'stroke-dasharray':'5 4'},s);}
+  let d='';for(let i=0;i<=samples;i++){const v=lo+(hi-lo)*i/samples;d+=`${i?'L':'M'}${X(v).toFixed(1)},${Y(tpdf(v,df)).toFixed(1)}`;}el('path',{d,fill:'none',stroke:o.col||NAVY,'stroke-width':2.5},s);
   el('line',{x1:L,x2:R,y1:B,y2:B,stroke:INK,'stroke-width':1.5},s);(o.ticks||[-3,-2,-1,0,1,2,3]).forEach(t=>{if(t<lo||t>hi)return;el('line',{x1:X(t),x2:X(t),y1:B,y2:B+5,stroke:INK},s);el('text',{x:X(t),y:B+18,'text-anchor':'middle','font-size':11,fill:INK},s,t);});
   if(o.label!==false)el('text',{x:(L+R)/2,y:B+34,'text-anchor':'middle','font-size':12,'font-weight':700,fill:INK},s,o.label||`t distribution, df = ${+(+df).toFixed(1)}`);return {X,Y};}
 const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));};
@@ -766,8 +785,15 @@ $('bgN').oninput=()=>{bgD=[];bgDraw();};$('bg1').onclick=()=>bgAdd(1);$('bg50').
 
 /* t vs z explorer */
 let tzC=0.95;
-function tzRun(){const df=+$('tzDf').value;$('tzDfV').textContent=df;const s=$('tzSvg');clear(s);const t=tcrit(tzC,df),z=zcrit(tzC);const hi=Math.max(4,Math.min(t+0.8,8));
-  const r=tcurve(s,df,{B:260,H:210,lo:-hi,hi,a:-hi,b:-t,a2:t,b2:hi,z:true,ticks:[-6,-4,-2,0,2,4,6].filter(v=>Math.abs(v)<=hi)});vline(s,r.X(t),40,260,ROSE,'t* = '+t.toFixed(3),true,'start',46);vline(s,r.X(z),70,260,MUTED,'z* = '+z.toFixed(3),true,'end',76);
+function tzRun(){const df=+$('tzDf').value;$('tzDfV').textContent=df;const s=$('tzSvg');clear(s);const t=tcrit(tzC,df),z=zcrit(tzC);const hi=Math.max(4,t+0.8,1.2*t);
+  const step=hi>40?20:hi>10?5:2;
+  const count=Math.floor(hi/step);
+  const ticks=Array.from({length:2*count+1},(_,i)=>(i-count)*step);
+  const r=tcurve(s,df,{B:260,H:210,lo:-hi,hi,a:-hi,b:-t,a2:t,b2:hi,z:true,ticks});
+  const wide=hi>8;
+  if(wide)vline(s,r.X(-t),40,260,ROSE,'−'+t.toFixed(3),true,'start',46);
+  vline(s,r.X(t),40,260,ROSE,'t* = '+t.toFixed(3),true,r.X(t)>470?'end':'start',46);
+  vline(s,r.X(z),70,260,MUTED,'z* = '+z.toFixed(3),true,wide?'start':'end',76);
   $('tzT').textContent=t.toFixed(3);$('tzZ').textContent=z.toFixed(3);$('tzD').textContent=(t-z).toFixed(3);$('tzMsg').innerHTML=`df = ${df}: the middle ${Math.round(tzC*100)}% of the t distribution lies between −${t.toFixed(3)} and ${t.toFixed(3)}. ${df>=30?'Close to z*.':'Noticeably larger than z*.'}`;}
 $('tzDf').oninput=tzRun;document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tc]').forEach(x=>x.classList.remove('on'));b.classList.add('on');tzC=+b.dataset.tc;tzRun();});tzRun();
 
@@ -798,8 +824,9 @@ function tenPlot(s,B,k){clear(s);const lo=220,hi=390,L=40,R=540,X=v=>L+(v-lo)/(h
 let tiC=0.95;
 function tiRun(){const raw=nums($('tiData').value);let m,s0,n;const s=$('tiSvg');clear(s);
   if(raw.length>=2){m=mean(raw);s0=sd(raw);n=raw.length;$('tiM').value='';$('tiS').value='';$('tiN').value='';}else{m=+$('tiM').value;s0=+$('tiS').value;n=+$('tiN').value;}
-  if(!(n>=2&&s0>0)){$('tiOut').innerHTML='Enter data, or x̄, s and n.';return;}
+  if(!(Number.isSafeInteger(n)&&n>=2&&s0>0&&Number.isFinite(s0)&&Number.isFinite(m))){$('tiOut').innerHTML='Enter data, or x̄, s and n.';return;}
   const df=n-1,t=tcrit(tiC,df),se=s0/Math.sqrt(n),me=t*se;
+  if(!Number.isFinite(Math.abs(m)+2*me)||!(m-me<m+me)){$('tiOut').textContent='Check the inputs.';return;}
   $('tiOut').innerHTML=`<div class="formula" style="font-size:16px;margin:4px 0">x̄ = ${m.toFixed(3)}, s = ${s0.toFixed(3)}, n = ${n}, df = ${df}<br>SE = ${se.toFixed(4)} · t* = ${t.toFixed(3)} · ME = ${me.toFixed(3)}</div><div><b style="font-size:20px;color:var(--rose)">(${(m-me).toFixed(3)}, ${(m+me).toFixed(3)})</b></div><div class="small">${n>=30?'n ≥ 30 ✓ (sample data condition met)':raw.length?'n &lt; 30: check the dotplot for strong skewness or outliers →':'n &lt; 30: you must check a graph of the data.'}</div>`;
   const lo=Math.min(m-1.6*me,...(raw.length?raw:[m])),hi=Math.max(m+1.6*me,...(raw.length?raw:[m]));const pad=(hi-lo)*0.05;const X=axis(s,40,540,250,lo-pad,hi+pad,(hi-lo+2*pad)/6,'',10,v=>(+v.toPrecision(4)).toString());
   if(raw.length)dotplot(s,X,raw,250,4,LAV,(hi-lo)/40||1);el('line',{x1:X(m-me),x2:X(m+me),y1:70,y2:70,stroke:ROSE,'stroke-width':9,'stroke-linecap':'round'},s);el('circle',{cx:X(m),cy:70,r:7,fill:'#fff',stroke:ROSE,'stroke-width':2.5},s);lab(s,X(m),50,Math.round(tiC*100)+'% t interval',ROSE,'middle',13);}
