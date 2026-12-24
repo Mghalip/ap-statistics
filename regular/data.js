@@ -263,9 +263,10 @@ window.MG_REGULAR_STATS = {
       titleEn: 'The Addition Rule',
       titleZh: '概率加法公式',
       desc: '课堂笔记与练习 · 用双向表与维恩图计算并集概率',
-      uploadedOn: '2026-12-23',
+      uploadedOn: '2026-12-25',
       files: [
-        { label: 'Classnotes', href: 'materials/classnote-5-4.pdf', version: 'df5a0388eb72', download: 'Classnote 5.4 The Addition Rule.pdf', isHw: false, isAk: false }
+        { label: 'Classnotes', href: 'materials/classnote-5-4.pdf', version: 'df5a0388eb72', download: 'Classnote 5.4 The Addition Rule.pdf', isHw: false, isAk: false },
+        { label: 'Homework', href: 'materials/homework-5-4.pdf', version: 'deb2b25fb4fb', download: 'HW 5.4 The Addition Rule.pdf', isHw: true, isAk: false }
       ]
     },
     {
