@@ -2,7 +2,7 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-21',
+  updatedAt: '2026-12-26',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
@@ -244,7 +244,8 @@ window.MG_REGULAR_STATS = {
   /**
    * 课程资料清单（每节课 2×2 网格：Classnotes + 课堂答案 + Homework + 作业答案）
    *
-   * 同一课号只建一张 classwork 卡。Classnotes 和 Homework 分行，未发布的答案不添加。
+   * 同一课号只建一张 classwork 卡。Classnotes 与同课「课堂答案」必须同次发布，排在第一行。
+   * 第二行的 Homework 与作业答案按各自发布安排更新。
    * 【如何上传 Homework 作业与答案】
    * 上传时将该课 uploadedOn 更新为 YYYY-MM-DD。只有最近上传日期的课程标新。
    * 1. 将 PDF 放入 regular/materials/（建议命名：homework-3-1.pdf、homework-3-1-ak.pdf）
@@ -263,9 +264,10 @@ window.MG_REGULAR_STATS = {
       titleEn: 'The Addition Rule',
       titleZh: '概率加法公式',
       desc: '课堂笔记与练习 · 用双向表与维恩图计算并集概率',
-      uploadedOn: '2026-12-25',
+      uploadedOn: '2026-12-26',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-5-4.pdf', version: 'df5a0388eb72', download: 'Classnote 5.4 The Addition Rule.pdf', isHw: false, isAk: false },
+        { label: '课堂答案', href: 'materials/classnote-5-4-ak.pdf', version: '36055048801b', download: 'Classnote 5.4 The Addition Rule AK.pdf', isHw: false, isAk: true },
         { label: 'Homework', href: 'materials/homework-5-4.pdf', version: 'deb2b25fb4fb', download: 'HW 5.4 The Addition Rule.pdf', isHw: true, isAk: false },
         { label: '作业答案', href: 'materials/homework-5-4-ak.pdf', version: '851770a274d6', download: 'HW 5.4 The Addition Rule AK.pdf', isHw: true, isAk: true }
       ]
@@ -295,10 +297,11 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Simulation',
       titleZh: '用模拟实验估计概率',
       desc: '课堂笔记与练习 · 含配套模拟器',
-      uploadedOn: '2026-12-21',
+      uploadedOn: '2026-12-26',
       simulatorId: 'chance-arcade',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-5-2.pdf', version: '21ce5fba6b22', download: 'Classnotes 5.2 Simulation.pdf', isHw: false, isAk: false },
+        { label: '课堂答案', href: 'materials/classnote-5-2-ak.pdf', version: 'f5ffe8f7de27', download: 'Classnote 5.2 Simulation AK.pdf', isHw: false, isAk: true },
         { label: 'Homework', href: 'materials/homework-5-2.pdf', version: '6daa30afd508', download: 'Homework 5.2 Simulation.pdf', isHw: true, isAk: false },
         { label: '作业答案', href: 'materials/homework-5-2-ak.pdf', version: '12b942a8a305', download: 'Homework 5.2 Simulation AK.pdf', isHw: true, isAk: true }
       ]
@@ -312,10 +315,11 @@ window.MG_REGULAR_STATS = {
       titleEn: 'Introducing Probability',
       titleZh: '概率入门',
       desc: '课堂笔记与练习',
-      uploadedOn: '2026-12-21',
+      uploadedOn: '2026-12-26',
       simulatorId: 'introducing-probability',
       files: [
-        { label: 'Classnotes', href: 'materials/classnote-5-1.pdf', version: '7e8093f28ef7', download: 'Classnotes 5.1 Introducing Probability.pdf', isHw: false, isAk: false },
+        { label: 'Classnotes', href: 'materials/classnote-5-1.pdf', version: 'fb0976605b44', download: 'Classnotes 5.1 Introducing Probability.pdf', isHw: false, isAk: false },
+        { label: '课堂答案', href: 'materials/classnote-5-1-ak.pdf', version: '2d3d1cf97ca1', download: 'Classnote 5.1 Introducing Probability AK.pdf', isHw: false, isAk: true },
         { label: 'Homework', href: 'materials/homework-5-1.pdf', version: '8d33b7e684ea', download: 'Homework 5.1 Introducing Probability.pdf', isHw: true, isAk: false },
         { label: '作业答案', href: 'materials/homework-5-1-ak.pdf', version: '7aaecb7f76b1', download: 'Homework 5.1 Introducing Probability AK.pdf', isHw: true, isAk: true }
       ]
