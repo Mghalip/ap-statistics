@@ -266,7 +266,8 @@ window.MG_REGULAR_STATS = {
       uploadedOn: '2026-12-25',
       files: [
         { label: 'Classnotes', href: 'materials/classnote-5-4.pdf', version: 'df5a0388eb72', download: 'Classnote 5.4 The Addition Rule.pdf', isHw: false, isAk: false },
-        { label: 'Homework', href: 'materials/homework-5-4.pdf', version: 'deb2b25fb4fb', download: 'HW 5.4 The Addition Rule.pdf', isHw: true, isAk: false }
+        { label: 'Homework', href: 'materials/homework-5-4.pdf', version: 'deb2b25fb4fb', download: 'HW 5.4 The Addition Rule.pdf', isHw: true, isAk: false },
+        { label: '作业答案', href: 'materials/homework-5-4-ak.pdf', version: '851770a274d6', download: 'HW 5.4 The Addition Rule AK.pdf', isHw: true, isAk: true }
       ]
     },
     {
