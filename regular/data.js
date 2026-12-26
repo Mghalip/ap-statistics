@@ -278,12 +278,14 @@ window.MG_REGULAR_STATS = {
       unit: 'unit-5',
       unitNum: 5,
       date: '5.3',
-      kind: 'homework',
+      kind: 'classwork',
       titleEn: 'Rules for Probability',
       titleZh: '概率基本法则',
-      desc: '课后作业 · 样本空间、概率模型与补集',
-      uploadedOn: '2026-12-21',
+      desc: '课堂笔记与练习 · 样本空间、概率模型与补集',
+      uploadedOn: '2026-12-26',
       files: [
+        { label: 'Classnotes', href: 'materials/classnote-5-3.pdf', version: '702c96de3738', download: 'Classnote 5.3 Rules for Probability.pdf', isHw: false, isAk: false },
+        { label: '课堂答案', href: 'materials/classnote-5-3-ak.pdf', version: '045936a63361', download: 'Classnote 5.3 Rules for Probability AK.pdf', isHw: false, isAk: true },
         { label: 'Homework', href: 'materials/homework-5-3.pdf', version: '68c42e9817e6', download: 'Homework 5.3 Rules for Probability.pdf', isHw: true, isAk: false },
         { label: '作业答案', href: 'materials/homework-5-3-ak.pdf', version: '9b94c68939db', download: 'Homework 5.3 Rules for Probability AK.pdf', isHw: true, isAk: true }
       ]
