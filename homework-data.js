@@ -21,7 +21,7 @@
  */
 
 window.MG_AP_HOMEWORK = {
-  updatedAt: "2026-12-27",
+  updatedAt: "2026-12-28",
 
   units: [
     { id: "unit-3", title: "Unit 3", sub: "抽样分布与比例推断" },
@@ -33,13 +33,25 @@ window.MG_AP_HOMEWORK = {
     // Unit 3 · 抽样分布与比例推断
     {
       unit: "unit-3",
+      date: "12/28",
+      kind: "extra",
+      titleEn: "Which Inference Procedure?",
+      titleZh: "Unit 3–4 推断方法选择",
+      desc: "10 道练习 · 5 道置信区间与 5 道假设检验",
+      updated: true,
+      updatedLabel: "新作业 · 12/28",
+      files: [
+        { label: "练习", href: "materials/homework/1228-u3-4-choosing-the-inference-procedure.pdf", download: "1228 U3-4 choosing the inference procedure.pdf" },
+        { label: "答案（AK）", href: "materials/homework/1228-u3-4-choosing-the-inference-procedure-ak.pdf", download: "1228 U3-4 choosing the inference procedure_AK.pdf", isAk: true }
+      ]
+    },
+    {
+      unit: "unit-3",
       date: "12/25",
       kind: "ap",
       titleEn: "1225 U3 Test for sample mean",
       titleZh: "总体均值假设检验",
       desc: "单样本、双样本与配对 t 检验 · 25 道选择题",
-      updated: true,
-      updatedLabel: "新作业 · 12/25",
       files: [
         { label: "作业", href: "materials/homework/1225-u3-test-for-sample-mean.pdf", download: "1225 U3 Test for sample mean.pdf" }
       ]
@@ -51,8 +63,6 @@ window.MG_AP_HOMEWORK = {
       titleEn: "1223 U3 CI for sample mean",
       titleZh: "总体均值置信区间",
       desc: "均值估计、抽样分布与区间解释 · 22 道选择题",
-      updated: true,
-      updatedLabel: "新作业 · 12/23",
       files: [
         { label: "作业", href: "materials/homework/1223-u3-ci-for-sample-mean.pdf", download: "1223 U3 CI for sample mean.pdf" }
       ]
