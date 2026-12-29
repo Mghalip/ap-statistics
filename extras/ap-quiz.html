@@ -109,7 +109,7 @@ addEventListener('blur',()=>{if(phase!=='exam'||document.hidden)return;if(pc()){
 async function wake(){try{if(navigator.wakeLock&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function box(h,p,b){$('ob').innerHTML=`<h2>${h}</h2><p>${p}</p>${b||''}`;$('ov').hidden=false}
 function warn(n){if(over==='time')return;over='warn';box('警告：你离开了考试页面','老师的后台已经记录。这是第 1 次，<b>再离开一次就会自动交卷</b>。','<div class="pn"><button class="go" id="wk">我知道了，继续考试</button></div>');$('wk').onclick=()=>{over='';$('ov').hidden=true;split()};$('wk').focus()}
-function split(){if(phase!=='exam'||(over&&over!=='split'))return;const touch=matchMedia('(pointer:coarse)').matches,small=touch&&document.documentElement.clientWidth<Math.min(screen.width,screen.height)*.93;if(small){over='split';box('请用全屏考试','现在是分屏或小窗口。关掉另一个 App，把这个页面恢复成全屏，才能继续。计时没有停。')}else if(over==='split'){over='';$('ov').hidden=true}}
+function split(){if(phase!=='exam'||(over&&over!=='split'))return;const touch=matchMedia('(pointer:coarse)').matches,d=document.documentElement,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),o=typeof orientation==='number'?Math.abs(orientation)===90:screen.width>screen.height,small=touch&&(d.clientWidth<(o?b:a)*.93||d.clientHeight<(o?a:b)*.6);if(small){over='split';box('请用全屏考试','现在是分屏或小窗口。关掉另一个 App，把这个页面恢复成全屏，才能继续。如果没有分屏，请关掉 Safari 侧边栏，把网页缩放调回 100%。计时没有停。')}else if(over==='split'){over='';$('ov').hidden=true}}
 addEventListener('resize',()=>{split();if(phase==='exam')fit()});
 /* screenshots cannot be blocked by a web page: name watermark, and cover the page on the computer shortcuts */
 function mark2(n){$('wm').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190"><text x="150" y="100" text-anchor="middle" transform="rotate(-24 150 95)" font-family="sans-serif" font-size="24" fill="#1E2A4A">${esc(n)}</text></svg>`)+'")'}
@@ -118,7 +118,7 @@ const cover=()=>{if(phase!=='exam')return;if(!shot){shot=true;sync({t:'blur',ms:
 $('sc').onclick=()=>{shot=meta=off=false;paint()};
 addEventListener('keydown',e=>{meta=e.metaKey||e.key==='Meta';if(meta&&(e.shiftKey||e.key==='Shift')||e.key==='PrintScreen')cover();else paint()},true);
 addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover();if(e.key==='Meta'||!e.metaKey)meta=false;paint()},true);
-addEventListener('blur',()=>{if(pc()){off=true;paint()}});for(const v of['focus','pointerdown'])addEventListener(v,()=>{off=meta=false;paint()},true);
+let bt=0;addEventListener('blur',()=>{if(pc()){off=true;paint()}else{clearTimeout(bt);bt=setTimeout(()=>{if(!document.hasFocus()&&!document.hidden){off=true;paint()}},400)}});for(const v of['focus','pointerdown'])addEventListener(v,e=>{clearTimeout(bt);if(v==='pointerdown'){seen();if(!$('shot').hidden)return}off=meta=false;paint()},true);
 /* ---- questions ---- */
 const has=i=>{const a=st.ans[items[i].slot];return Array.isArray(a)?a.some(x=>String(x||'').trim()):a!=null},full=i=>{const a=st.ans[items[i].slot];return Array.isArray(a)?items[i].q.blanks.every((_,k)=>String(a[k]||'').trim()):a!=null};
 function nav(){$('nav').innerHTML=items.map((q,i)=>`<button type="button" data-i="${i}" class="${full(i)?'a ':''}${i===cur?'c ':''}${(st.flag||{})[q.slot]?'f':''}" aria-label="第 ${i+1} 题${full(i)?'，已答':'，未答'}">${i+1}</button>`).join('')}
