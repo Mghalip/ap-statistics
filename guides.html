@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>五分宝典 · MG | AP Statistics</title>
-<meta name="description" content="MG 五分宝典 · AP 统计 Unit 1–4 双语复习资料，含核心概念、答题模板、例题与公式。">
+<meta name="description" content="MG 五分宝典 · AP 统计 Unit 1–5 双语复习资料，含核心概念、答题模板、例题与公式。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%231865F2%22%2F%3E%3Ctext%20x%3D%2220%22%20y%3D%2225%22%20text-anchor%3D%22middle%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22800%22%20fill%3D%22%23FFFFFF%22%3EMG%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preload" href="fonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=20261129-reg1">
 <link rel="stylesheet" href="ap-videos.css?v=20261229-guides">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=20261229-u5">
 </head>
 <body>
 <a class="skip" href="#main">跳转到内容</a>
@@ -40,7 +40,7 @@
 </header>
 <main id="main" class="guides">
   <div class="guide-heading">
-    <p class="eyebrow">AP STATISTICS · 2026–2027 S1</p>
+    <p class="eyebrow">AP STATISTICS · 2026–2027</p>
     <h1>五分宝典</h1>
     <p>按章节查阅中英双语知识点、答题模板与例题，或下载整册 PDF。</p>
   </div>
@@ -87,6 +87,51 @@
         <li><a href="materials/guides/unit-3-4.pdf#page=13" target="_blank" rel="noopener"><span>配对数据</span><span>第 13 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
         <li><a href="materials/guides/unit-3-4.pdf#page=15" target="_blank" rel="noopener"><span>结果解释、两类错误与功效</span><span>第 15 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
         <li><a href="materials/guides/unit-3-4.pdf#page=20" target="_blank" rel="noopener"><span>公式与计算器指令</span><span>第 20 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+      </ol>
+    </article>
+    <article id="unit-3-chi" aria-labelledby="unit-3-chi-title">
+      <header class="cover">
+        <div><p lang="en">Unit 3 · 卡方</p>
+          <h2 id="unit-3-chi-title">卡方检验：同质性与独立性</h2>
+          <span lang="en">Chi-Square Tests</span>
+        </div>
+        <svg viewBox="0 0 216 120" aria-hidden="true"><path d="M96 104 L96 78.6 L99 80.8 L102 82.8 L106 84.7 L109 86.4 L112 88.0 L115 89.5 L118 90.8 L121 92.0 L125 93.1 L128 94.1 L131 95.1 L134 95.9 L137 96.7 L140 97.4 L143 98.0 L147 98.6 L150 99.1 L153 99.6 L156 100.0 L159 100.4 L162 100.8 L166 101.1 L169 101.4 L172 101.7 L175 101.9 L178 102.1 L181 102.3 L184 102.5 L188 102.6 L191 102.8 L194 102.9 L197 103.0 L200 103.1 L203 103.2 L206 103.3 L210 103.4 L210 104Z" fill="#ffcf73"/><path d="M8 104.0 L11 77.5 L14 57.3 L17 42.1 L21 31.2 L24 23.7 L27 19.0 L30 16.5 L33 15.7 L36 16.3 L40 18.0 L43 20.6 L46 23.7 L49 27.2 L52 31.0 L55 35.0 L58 39.0 L62 43.1 L65 47.1 L68 51.0 L71 54.7 L74 58.4 L77 61.8 L80 65.1 L84 68.2 L87 71.0 L90 73.8 L93 76.3 L96 78.6 L99 80.8 L102 82.8 L106 84.7 L109 86.4 L112 88.0 L115 89.5 L118 90.8 L121 92.0 L125 93.1 L128 94.1 L131 95.1 L134 95.9 L137 96.7 L140 97.4 L143 98.0 L147 98.6 L150 99.1 L153 99.6 L156 100.0 L159 100.4 L162 100.8 L166 101.1 L169 101.4 L172 101.7 L175 101.9 L178 102.1 L181 102.3 L184 102.5 L188 102.6 L191 102.8 L194 102.9 L197 103.0 L200 103.1 L203 103.2 L206 103.3 L210 103.4" fill="none" stroke="#f1e6ff" stroke-width="3"/><path d="M4 104H212" stroke="#cbb5ee" stroke-width="2"/></svg>
+      </header>
+      <div class="book-actions">
+        <a class="btn-preview" href="materials/guides/unit-3-chi-square.pdf" target="_blank" rel="noopener" aria-label="预览 Unit 3 · 卡方 全册">在线预览 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <a class="btn-download" href="materials/guides/unit-3-chi-square.pdf" download="MG 五分宝典 Unit 3 卡方.pdf" aria-label="下载 Unit 3 · 卡方 全册 PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 下载 PDF</a>
+        <span>9 页</span>
+      </div>
+      <ol aria-label="Unit 3 · 卡方 章节目录">
+        <li><a href="materials/guides/unit-3-chi-square.pdf#page=2" target="_blank" rel="noopener"><span>先选对检验：同质性还是独立性</span><span>第 2 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-3-chi-square.pdf#page=3" target="_blank" rel="noopener"><span>建立检验：假设与条件</span><span>第 3 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-3-chi-square.pdf#page=4" target="_blank" rel="noopener"><span>期望频数、χ² 与 P-value</span><span>第 4 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-3-chi-square.pdf#page=6" target="_blank" rel="noopener"><span>完整模版：同质性检验</span><span>第 6 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-3-chi-square.pdf#page=7" target="_blank" rel="noopener"><span>完整模版：独立性检验</span><span>第 7 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-3-chi-square.pdf#page=8" target="_blank" rel="noopener"><span>完整模版：随机实验</span><span>第 8 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-3-chi-square.pdf#page=9" target="_blank" rel="noopener"><span>公式与易混概念</span><span>第 9 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+      </ol>
+    </article>
+    <article id="unit-5" aria-labelledby="unit-5-title">
+      <header class="cover">
+        <div><p lang="en">Unit 5</p>
+          <h2 id="unit-5-title">回归分析</h2>
+          <span lang="en">Regression Analysis</span>
+        </div>
+        <svg viewBox="0 0 216 120" aria-hidden="true"><path d="M8 13 L206 111" stroke="#ffcf73" stroke-width="3"/><g fill="#ffe3d6"><circle cx="18" cy="24" r="4.5"/><circle cx="38" cy="22" r="4.5"/><circle cx="58" cy="37" r="4.5"/><circle cx="74" cy="52" r="4.5"/><circle cx="94" cy="58" r="4.5"/><circle cx="110" cy="56" r="4.5"/><circle cx="132" cy="80" r="4.5"/><circle cx="152" cy="81" r="4.5"/><circle cx="172" cy="99" r="4.5"/><circle cx="194" cy="101" r="4.5"/></g></svg>
+      </header>
+      <div class="book-actions">
+        <a class="btn-preview" href="materials/guides/unit-5.pdf" target="_blank" rel="noopener" aria-label="预览 Unit 5 全册">在线预览 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <a class="btn-download" href="materials/guides/unit-5.pdf" download="MG 五分宝典 Unit 5.pdf" aria-label="下载 Unit 5 全册 PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 下载 PDF</a>
+        <span>8 页</span>
+      </div>
+      <ol aria-label="Unit 5 章节目录">
+        <li><a href="materials/guides/unit-5.pdf#page=2" target="_blank" rel="noopener"><span>看到关键词，怎么做？</span><span>第 2 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-5.pdf#page=3" target="_blank" rel="noopener"><span>散点图</span><span>第 3 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-5.pdf#page=4" target="_blank" rel="noopener"><span>相关系数</span><span>第 4 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-5.pdf#page=5" target="_blank" rel="noopener"><span>线性回归模型与残差</span><span>第 5 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-5.pdf#page=6" target="_blank" rel="noopener"><span>最小二乘回归</span><span>第 6 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
+        <li><a href="materials/guides/unit-5.pdf#page=8" target="_blank" rel="noopener"><span>公式与五句必背</span><span>第 8 页 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></li>
       </ol>
     </article>
   </div>

@@ -5,6 +5,8 @@
 .books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .books article { --tone: var(--navy-2); --tint: var(--navy-soft); --cover: #123775; background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-sm); min-width: 0; }
 #unit-3-4 { --tone: var(--sage-2); --tint: var(--sage-soft); --cover: #075757; }
+#unit-3-chi { --tone: #6a3fa0; --tint: #f2ecfa; --cover: #4a2a78; }
+#unit-5 { --tone: #a8481f; --tint: #fcefe8; --cover: #7c3214; }
 .cover { display: flex; align-items: center; justify-content: space-between; padding: 24px; background: var(--cover); color: white; border-radius: 11px 11px 0 0; position: relative; }
 .cover p { margin: 0 0 14px; font-weight: 700; font-size: 15px; color: #ffda91; letter-spacing: .05em; }
 .cover h2 { margin: 0 0 4px; font: 700 clamp(18px, 1.9vw, 23px)/1.4 var(--sans); }
