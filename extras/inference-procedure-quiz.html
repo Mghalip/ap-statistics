@@ -98,7 +98,7 @@ label{font-weight:600;font-size:15px}
 details{border:1.5px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;padding:0 14px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details ul{margin:0 0 12px;padding-left:20px}
-.fs{display:grid;gap:0;margin-bottom:10px}
+.fs{display:grid;gap:0 24px;margin-bottom:10px}@media(min-width:700px){.fs{grid-template-columns:1fr 1fr}}
 .fs div{padding:10px 0;border-top:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
 .fs div>p{margin:0 0 6px;font-weight:600}
 .fs .m{margin:7px 22px 4px 0}
@@ -109,7 +109,7 @@ details ul{margin:0 0 12px;padding-left:20px}
 <p class="step">1. 选方法 Procedure</p><div class="op" id="o1"></div><div id="f1" aria-live="polite"></div>
 <div id="s2" hidden><p class="step" id="h2"></p><div class="op" id="o2"></div><div id="f2" aria-live="polite"></div></div>
 <button class="go" id="next" hidden>下一题</button>
-<details id="sheet" hidden><summary>公式表 Formula sheet</summary><div class="fs" id="fs"></div></details></section>
+<details id="sheet" hidden open><summary>公式表 Formula sheet</summary><div class="fs" id="fs"></div></details></section>
 
 <style>
 #report h2{font-size:28px}
