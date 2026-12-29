@@ -66,7 +66,7 @@ label{font-weight:600;font-size:15px}
 <ol><li>每题两步：先选<b>方法</b>，再选<b>公式</b>。检验题还要选对 <b>H₀ 和 Hₐ</b>。</li><li>两步都一次选对，才算对 1 题。</li><li>错一步，连对数回到 0。错过的方法很快会再出现。</li><li>还不熟就先进「练习」，有提示和公式表，不计分。</li></ol>
 <form id="f"><label>姓名 Name<input id="nm" autocomplete="off" maxlength="40"></label><label><span id="ll">班级 Class</span><input id="cl" autocomplete="off" maxlength="20"></label>
 <p class="err" id="fe" hidden>请先填姓名和班级，成绩单上要用。</p>
-<p id="pn" hidden>班级码由老师发。你的姓名和成绩会自动上传，只有老师能看到。</p>
+<p id="pn" hidden>姓名要和老师的名单一致。你的姓名和成绩会自动上传，只有老师能看到。</p>
 <div class="row"><button type="submit" class="go" id="bH">开始作业</button><button type="button" id="bP">先练习一下</button></div></form></section>
 
 <style>
@@ -291,14 +291,15 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.hw)st=s}catch(e){}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.data&&hot.data.hw)st=hot.data;if(hot&&hot.snapshot)hot.snapshot(()=>st);
 for(const b of[st.hw,st.pr])if(b.cur&&!b.cur.o2)b.cur=null;
 /* ===== automatic upload (off until the teacher opens a class) ===== */
+const NAME_='这个姓名不在老师的名单里。请填和名单一致的真实姓名，还不行就联系老师。';
 const API={url:'https://ruhrvfjoyvqzvhtckrsf.supabase.co',key:'sb_publishable_jCDLtena1UMbpEdDHbRBoA_D260Fobn',quiz:'inference-procedure',...(window.MG_API||{})};
 const rpc=async(f,b,keep)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(`${API.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:API.key,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,keepalive:!!keep}),j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(Error(j&&j.message||r.status),{status:r.status});return j}finally{clearTimeout(t)}};
 const uid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
 let cloud=null,busy=0,again_=0,tm=0;
-const pend=()=>!!(st.code&&st.hw.total&&st.hw.sent!==st.hw.total+(st.hw.done?'d':''));
+const pend=()=>!!(st.code&&!st.bad&&st.hw.total&&st.hw.sent!==st.hw.total+(st.hw.done?'d':''));
 async function push(keep){if(!pend())return sync();if(busy&&!keep){again_=1;return}const h=st.hw,mark=h.total+(h.done?'d':'');h.id=h.id||uid();busy=1;sync();
  try{await rpc('mg_quiz_submit',{p_id:h.id,p_quiz:API.quiz,p_code:st.code,p_name:st.name,p_data:{total:h.total,right:h.right,best:h.best,streak:h.streak,ms:Math.round(h.ms),detail:{m:h.m,hy:h.hy||[0,0],fp:h.fp||[0,0],by:h.by,mix:Object.fromEntries(Object.entries(h.mix).sort((a,b)=>b[1]-a[1]).slice(0,20)),run:h.run}}},keep);h.sent=mark;h.err='';save()}
- catch(e){h.err=e.message==='BAD_CLASS'?'班级码已停用，请联系老师。':'';clearTimeout(tm);if(!h.err)tm=setTimeout(push,20000)}
+ catch(e){h.err=e.message==='BAD_CLASS'?'班级码已停用，请联系老师。':e.message==='BAD_NAME'?NAME_:'';if(e.message==='BAD_NAME'){st.bad=1;save();if(mode!=='start')go('start');form();fail(NAME_,$('nm'))}clearTimeout(tm);if(!h.err)tm=setTimeout(push,20000)}
  busy=0;sync();if(again_){again_=0;push()}}
 function sync(){const h=st.hw,e=$('sy');if(!e)return;e.textContent=!st.code?'':h.err?'成绩没有上传：'+h.err:!h.total?'':pend()?(busy?'正在上传成绩…':'成绩还没上传成功，会自动重试。请保持联网，或导出 PDF 交给老师。'):'成绩已上传，老师可以看到。'}
 addEventListener('online',()=>push());addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pend())push(true)});
@@ -374,15 +375,15 @@ let armed=0;$('again').onclick=()=>{if(!armed){armed=1;$('again').textContent='�
 $('vf').onsubmit=e=>{e.preventDefault();const k=$('vk').value.normalize('NFKC').toUpperCase().replace(/\s/g,''),x=k.match(/^(R(\d+)-T(\d+)-M(\d+)-D(\d{6}))-([0-9A-Z]{6})$/),ok=x&&sig($('vn').value,$('vc').value,x[1])===x[6];$('vr').textContent=ok?`有效。得分 ${pc(+x[2],+x[3])}，做对 ${x[2]}/${x[3]}，用时 ${x[4]} 分钟，20${x[5].replace(/(..)(..)(..)/,'$1-$2-$3')} 完成。`:'对不上。检查姓名、班级和完成码是否和成绩单一致。'};
 /* ===== boot ===== */
 let ready_=rpc('mg_quiz_ready',{}).then(x=>{if(cloud===null)cloud=x===true;form()}).catch(()=>{cloud=false;form()});
-function form(){const n=!!(st.name&&(st.hw.total||st.hw.done)),need=cloud&&!st.code;$('nm').readOnly=n;$('cl').readOnly=!need&&(n||!!st.code);
- $('ll').textContent=cloud||st.code?'班级码 Class code':'班级 Class';$('pn').hidden=!(cloud||st.code);$('cl').value=need?'':st.code||st.cls;$('cl').autocapitalize=cloud?'characters':'';
+function form(){const n=!!(st.name&&(st.hw.total||st.hw.done)),need=cloud&&!st.code;$('nm').readOnly=n&&!st.bad;$('cl').readOnly=!need&&(n||!!st.code);
+ $('ll').textContent=cloud||st.code?'班级码 Class code':'班级 Class';$('pn').hidden=!(cloud||st.code);$('cl').value=need?'':st.code||st.cls;$('cl').autocapitalize=cloud?'characters':'';sync();
  $('bH').textContent=!n?'开始作业':st.hw.done?'查看成绩单':`继续作业（连对 ${st.hw.streak} 题）`}
 const fail=(t,e)=>{$('fe').textContent=t;$('fe').hidden=false;e&&e.focus();return 0};
 async function who(){const B=[$('bH'),$('bP')],w=B[0].textContent;if(cloud===null){B.forEach(b=>b.disabled=true);B[0].textContent='连接中…';await Promise.race([ready_,new Promise(r=>setTimeout(r,4000))]);B.forEach(b=>b.disabled=false);if(cloud===null)cloud=false;B[0].textContent=w}const n=$('nm').value.trim().replace(/\s+/g,' '),c=$('cl').value.trim();$('fe').hidden=true;
  if(!n||!c)return fail(cloud?'请先填姓名和班级码。':'请先填姓名和班级，成绩单上要用。',n?$('cl'):$('nm'));
- if(cloud&&!st.code){let l;$('bH').disabled=$('bP').disabled=true;try{l=await rpc('mg_quiz_class',{p_code:c.normalize('NFKC')})}catch(e){return fail('没连上服务器，请检查网络后再点一次。')}finally{$('bH').disabled=$('bP').disabled=false}
-  if(!l)return fail('班级码不对，请检查后再试。',$('cl'));st.code=c.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'');st.cls=l}
- else if(!st.code)st.cls=c;
+ if(cloud){let l,k=c.normalize('NFKC');$('bH').disabled=$('bP').disabled=true;try{try{l=await rpc('mg_quiz_enter',{p_code:k,p_name:n})}catch(e){if(e.status!==404)throw e;l=await rpc('mg_quiz_class',{p_code:k});l=l&&{label:l,ok:true}}}catch(e){if(!st.code||st.bad)return fail('没连上服务器，请检查网络后再点一次。');l={label:st.cls,ok:true}}finally{$('bH').disabled=$('bP').disabled=false}
+  if(!l)return fail('班级码不对，请检查后再试。',$('cl'));if(!l.ok){st.bad=1;save();form();$('nm').value=n;$('cl').value=c;return fail(NAME_,$('nm'))}st.bad=0;st.code=k.toUpperCase().replace(/[^A-Z0-9]/g,'');st.cls=l.label}
+ else if(!st.code)st.cls=c;else if(st.bad)return fail('没连上服务器，请刷新页面再试。');
  st.name=n;save();push();return 1}
 $('f').onsubmit=async e=>{e.preventDefault();if(await who())go('hw')};$('bP').onclick=async()=>{if(await who())go('practice')};
 $('nm').value=st.name;form();push();
