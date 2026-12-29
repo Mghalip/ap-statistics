@@ -1,13 +1,12 @@
 .ap-links { flex-wrap: wrap; justify-content: center; }
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .site-header:has(.ap-links) .header-inner { flex-direction: column; gap: 9px; padding-block: 10px; }
   .site-nav.ap-links { display: flex; gap: 2px 6px; }
   .ap-links a { padding: 7px 6px; }
 }
 @media (max-width: 480px) {
-  .site-nav.ap-links { display: grid; grid-template-columns: repeat(6,1fr); gap: 2px; }
-  .ap-links a { grid-column: span 2; padding: 5px 0; }
-  .ap-links a:nth-child(n+4) { grid-column: span 3; }
+  .site-nav.ap-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px; }
+  .site-nav.ap-links a { padding: 6px 0; }
 }
 .video-shortcut { position: relative; z-index: 2; color: var(--navy); font-size: 13px; font-weight: 700; padding: 6px; }
 .video-shortcut:hover, .movies .foot a:hover { text-decoration: underline; }

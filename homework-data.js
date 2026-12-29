@@ -63,8 +63,6 @@ window.MG_AP_HOMEWORK = {
       titleEn: "1225 U3 Test for sample mean",
       titleZh: "总体均值假设检验",
       desc: "单样本、双样本与配对 t 检验 · 25 道选择题",
-      updated: true,
-      updatedLabel: "答案更新 · 12/29",
       files: [
         { label: "作业", href: "materials/homework/1225-u3-test-for-sample-mean.pdf", download: "1225 U3 Test for sample mean.pdf" },
         { label: "答案（AK）", href: "materials/homework/1225-u3-test-for-sample-mean-ak.pdf?v=7cdf4c93f483", download: "1225 U3 Test for sample mean_AK.pdf", isAk: true }
@@ -91,6 +89,19 @@ window.MG_AP_HOMEWORK = {
       files: [
         { label: "作业", href: "materials/homework/1218-u3-test-summary.pdf", download: "1218 U3 Test Summary.pdf" },
         { label: "答案（AK）", href: "materials/homework/1218-u3-test-summary-ak.pdf?v=50a39946", download: "1218 U3 Test Summary_AK.pdf", isAk: true }
+      ]
+    },
+    {
+      unit: "unit-3",
+      date: "12/16",
+      kind: "quiz",
+      titleEn: "Quiz 3 · Make-up",
+      titleZh: "第三次小测补考",
+      desc: "20 道选择题（MCQ）与 3 道自由回答题（FRQ）合卷 · 90 分钟",
+      updated: true,
+      updatedLabel: "补考卷 · 12/29",
+      files: [
+        { label: "补考试卷", href: "materials/homework/1216-quiz3-makeup.pdf", download: "AP Statistics Quiz 3 Make-up 2026-12-16.pdf" }
       ]
     },
     {
