@@ -374,9 +374,10 @@ $('pdf').onclick=async()=>{const fn=`AP统计作业成绩单_${st.name}_${st.cls
 let armed=0;$('again').onclick=()=>{if(!armed){armed=1;$('again').textContent='确定清空，重新开始';$('cf').hidden=false;$('cf').textContent='现在的成绩和完成码会清空。';return}st.hw=fresh(st.hw.run+1);armed=0;go('hw')};
 $('vf').onsubmit=e=>{e.preventDefault();const k=$('vk').value.normalize('NFKC').toUpperCase().replace(/\s/g,''),x=k.match(/^(R(\d+)-T(\d+)-M(\d+)-D(\d{6}))-([0-9A-Z]{6})$/),ok=x&&sig($('vn').value,$('vc').value,x[1])===x[6];$('vr').textContent=ok?`有效。得分 ${pc(+x[2],+x[3])}，做对 ${x[2]}/${x[3]}，用时 ${x[4]} 分钟，20${x[5].replace(/(..)(..)(..)/,'$1-$2-$3')} 完成。`:'对不上。检查姓名、班级和完成码是否和成绩单一致。'};
 /* ===== boot ===== */
+let typed=0;$('cl').addEventListener('input',()=>typed=1);
 let ready_=rpc('mg_quiz_ready',{}).then(x=>{if(cloud===null)cloud=x===true;form()}).catch(()=>{cloud=false;form()});
 function form(){const n=!!(st.name&&(st.hw.total||st.hw.done)),need=cloud&&!st.code;$('nm').readOnly=n&&!st.bad;$('cl').readOnly=!need&&(n||!!st.code);
- $('ll').textContent=cloud||st.code?'班级码 Class code':'班级 Class';$('pn').hidden=!(cloud||st.code);$('cl').value=need?'':st.code||st.cls;$('cl').autocapitalize=cloud?'characters':'';sync();
+ $('ll').textContent=cloud||st.code?'班级码 Class code':'班级 Class';$('pn').hidden=!(cloud||st.code);if(!typed)$('cl').value=need?'':st.code||st.cls;$('cl').autocapitalize=cloud?'characters':'';sync();
  $('bH').textContent=!n?'开始作业':st.hw.done?'查看成绩单':`继续作业（连对 ${st.hw.streak} 题）`}
 const fail=(t,e)=>{$('fe').textContent=t;$('fe').hidden=false;e&&e.focus();return 0};
 async function who(){const B=[$('bH'),$('bP')],w=B[0].textContent;if(cloud===null){B.forEach(b=>b.disabled=true);B[0].textContent='连接中…';await Promise.race([ready_,new Promise(r=>setTimeout(r,4000))]);B.forEach(b=>b.disabled=false);if(cloud===null)cloud=false;B[0].textContent=w}const n=$('nm').value.trim().replace(/\s+/g,' '),c=$('cl').value.trim();$('fe').hidden=true;
