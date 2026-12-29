@@ -48,17 +48,18 @@ main.w{padding-top:24px;padding-bottom:60px}
 .ri{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 18px;margin:14px 0}.ri.y{border-left:7px solid var(--ok)}.ri.n{border-left:7px solid var(--rose)}
 .ex{background:var(--pale);border-radius:10px;padding:10px 14px;margin-top:10px;overflow-x:auto}.y .ex{background:var(--okbg)}
 .sc{font-size:54px;font-weight:700;line-height:1.1}
+#wm{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.13}#shot{position:fixed;inset:0;z-index:30;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;font-size:22px;font-weight:700}#shot[hidden],#wm[hidden]{display:none}@media print{body{display:none!important}}
 @media(max-width:560px){.stem{font-size:17.5px}.bl label{grid-template-columns:104px 1fr}.op button{padding:10px 12px;font-size:16px}}
 </style></head><body>
 <div id="bar" hidden><div class="w"><h1><span id="ti"></span><small id="who"></small></h1><span id="sv" aria-live="polite"></span><span id="tm" role="timer"></span></div></div>
 <main class="w">
 <section id="start"><h2>AP Statistics 在线小测</h2>
-<ul><li>点「进入考试」后<b>马上开始计时</b>，时间到自动交卷。刷新网页不会重新计时。</li><li>全程停在考试页面。切到别的 App、别的标签页或者锁屏，<b>第一次警告，第二次自动交卷</b>。</li><li>只能用<b>一台设备</b>考，中途不能换。</li><li>答案会自动保存。填空题只填数字，保留 3 位小数。</li><li>可以用自己的计算器。</li></ul>
+<ul><li>点「进入考试」后<b>马上开始计时</b>，时间到自动交卷。刷新网页不会重新计时。</li><li>全程停在考试页面。切到别的 App、别的标签页、别的窗口或者锁屏，<b>第一次警告，第二次自动交卷</b>。</li><li>只能用<b>一台设备</b>考，中途不能换。</li><li>不能截图或拍照。题目上有你的姓名水印，每个人的题目也不同。</li><li>答案会自动保存。填空题只填数字，保留 3 位小数。</li><li>可以用自己的计算器。</li></ul>
 <form id="f"><label>姓名 Name<input id="nm" autocomplete="off" maxlength="40"></label><label>班级码 Class code<input id="cl" autocomplete="off" autocapitalize="characters" maxlength="20"></label><p class="err" id="fe" role="alert" hidden></p><button class="go" id="bs">进入考试</button></form></section>
 <section id="exam" hidden><div id="nav"></div><div id="q"></div></section>
 <section id="end" hidden><h2>已交卷</h2><p id="er"></p><p class="note" id="ew">成绩由老师公布。公布后在这台设备上打开本页就能看到。</p><button class="go" id="rs" hidden>查看成绩</button></section>
 <section id="res" hidden></section>
-</main><div id="ov" hidden role="alertdialog" aria-modal="true"><div id="ob"></div></div>
+</main><div id="wm" hidden aria-hidden="true"></div><div id="shot" hidden>考试中不能截图。题目 8 秒后恢复，计时没有停。</div><div id="ov" hidden role="alertdialog" aria-modal="true"><div id="ob"></div></div>
 <script>
 const API={url:'https://ruhrvfjoyvqzvhtckrsf.supabase.co',key:'sb_publishable_jCDLtena1UMbpEdDHbRBoA_D260Fobn',...(window.MG_API||{})},$=i=>document.getElementById(i),KEY='mg-exam-v1';
 const uid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
@@ -67,13 +68,15 @@ let st={},store=true;try{st=JSON.parse(localStorage.getItem(KEY))||{};localStora
 st.dev=st.dev||uid();const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({dev:st.dev,name:st.name,code:st.code,at:st.at,ans:st.ans,n:st.n,ev:st.ev,flag:st.flag}))}catch(e){}};keep();
 const rpc=async(f,b,ka,ms=9000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(`${API.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:API.key,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,keepalive:!!ka}),j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(Error(j&&j.message||'NET'),{status:r.status});return j}finally{clearTimeout(t)}};
 let items=[],cur=0,phase='start',end=0,busy=false,dirty=false,fails=0,lastSync=0,deb=0,hidAt=0,blurAt=0,lock=null,over='';
-const view=p=>{phase=p;for(const x of['start','exam','end','res'])$(x).hidden=x!==p;$('bar').hidden=p!=='exam';scrollTo(0,0)};
+const view=p=>{phase=p;for(const x of['start','exam','end','res'])$(x).hidden=x!==p;$('bar').hidden=$('wm').hidden=p!=='exam';scrollTo(0,0)};
 const MSG={BAD_CLASS:'班级码不对，请检查。',BAD_NAME:'这个姓名不在老师的名单里。请填和名单一致的真实姓名。',NOT_OPEN:'考试还没有开放，请等老师通知后再点。',OTHER_DEVICE:'这个姓名已经在另一台设备上开始考试了。请回到原来的设备，或者举手找老师。',BAD_DATA:'请检查姓名和班级码。'};
+/* fill-ins are spread between the multiple-choice items; quiz-admin.html uses the same order */
+const mix=(a,fill)=>{const m=a.filter(x=>!fill(x)),b=a.filter(fill),o=[],k=Math.max(1,Math.floor(m.length/(b.length+1)));while(m.length||b.length){o.push(...m.splice(0,b.length?k:m.length));if(b.length)o.push(b.shift())}return o};
 /* ---- enter ---- */
 async function enter(quiet){let r;try{r=await rpc('mg_exam_enter',{p_code:st.code,p_name:st.name,p_device:st.dev})}catch(e){return MSG[e.message]||'没连上服务器，请检查网络后再点一次。'}
- if(r.error)return MSG[r.error];if(st.at!==r.attempt){st.at=r.attempt;st.ans={};st.ev=[];st.flag={}}st.n=Math.max(st.n||0,r.n||0);$('ti').textContent=r.title;$('who').textContent=r.name;document.title=r.title;
+ if(r.error)return MSG[r.error];if(st.at!==r.attempt){st.at=r.attempt;st.ans={};st.ev=[];st.flag={}}st.n=Math.max(st.n||0,r.n||0);$('ti').textContent=r.title;$('who').textContent=r.name;mark2(r.name);document.title=r.title;
  if(r.done){keep();finish(r);return}
- st.ans={...r.answers,...(st.ans||{})};items=r.items;st.leaves=r.leaves;keep();end=Date.now()+r.left*1000;cur=Math.min(cur,items.length-1);over='';$('ov').hidden=true;view('exam');nav();show();$('tm').textContent=String(Math.floor(r.left/60)).padStart(2,'0')+':'+String(r.left%60).padStart(2,'0');dirty=true;sync();wake();split();
+ st.ans={...r.answers,...(st.ans||{})};items=mix(r.items,x=>x.kind==='fill');st.leaves=r.leaves;keep();end=Date.now()+r.left*1000;cur=Math.min(cur,items.length-1);over='';$('ov').hidden=true;view('exam');nav();show();$('tm').textContent=String(Math.floor(r.left/60)).padStart(2,'0')+':'+String(r.left%60).padStart(2,'0');dirty=true;sync();wake();split();
  if(r.leaves>0)warn(r.leaves);return''}
 $('f').onsubmit=async e=>{e.preventDefault();const n=$('nm').value.trim(),c=$('cl').value.trim(),er=t=>{$('fe').textContent=t;$('fe').hidden=!t};if(!n||!c)return er('请填姓名和班级码。');if(!store)return er('这个浏览器不能保存数据，请关掉无痕模式再打开。');st.name=n;st.code=c;$('bs').disabled=true;$('bs').textContent='正在进入…';er('');er(await enter());$('bs').disabled=false;$('bs').textContent='进入考试'};
 /* ---- sync ---- */
@@ -92,15 +95,23 @@ setInterval(()=>{if(phase==='exam'){const s=Math.max(0,Math.ceil((end-Date.now()
  else if(phase==='end'&&!busy&&!document.hidden&&Date.now()-lastSync>15000){lastSync=Date.now();sync()}},1000);
 addEventListener('online',()=>sync());
 /* ---- leaving the page ---- */
-function hide(){if(phase!=='exam'||hidAt)return;hidAt=Date.now();blurAt=0;st.n=(st.n||0)+1;keep();rpc('mg_exam_sync',{p_attempt:st.at,p_device:st.dev,p_event:'away',p_answers:st.ans,p_n:st.n,p_ms:0},true).then(r=>r.done&&apply(r)).catch(()=>{})}
-function back(){if(!hidAt)return;const ms=Date.now()-hidAt;hidAt=0;wake();if(phase==='exam')sync({t:'back',n:st.n,ms})}
-document.addEventListener('visibilitychange',()=>document.hidden?hide():back());addEventListener('pagehide',hide);addEventListener('pageshow',e=>e.persisted&&back());
-addEventListener('blur',()=>{if(phase==='exam'&&!document.hidden)blurAt=Date.now()});const seen=()=>{if(blurAt&&!document.hidden){const ms=Date.now()-blurAt;blurAt=0;if(ms>=3000&&phase==='exam')sync({t:'blur',ms})}};addEventListener('focus',seen);
+function hide(){if(phase!=='exam'||hidAt||gone)return;hidAt=Date.now();blurAt=0;st.n=(st.n||0)+1;keep();rpc('mg_exam_sync',{p_attempt:st.at,p_device:st.dev,p_event:'away',p_answers:st.ans,p_n:st.n,p_ms:0},true).then(r=>r.done&&apply(r)).catch(()=>{})}
+function back(){clearTimeout(lt);if(!hidAt)return;const ms=Date.now()-hidAt;hidAt=0;wake();if(phase==='exam')sync({t:'back',n:st.n,ms})}
+/* computers: another window in front also counts, even if this page is still visible beside it */
+let lt=0,gone=false;const pc=()=>!matchMedia('(pointer:coarse)').matches;
+function look(){clearTimeout(lt);if(!hidAt||document.hidden)return;if(!pc()||document.hasFocus())return back();const w=3000-(Date.now()-hidAt);if(w>0)lt=setTimeout(look,w+50);else{gone=true;back()}}
+const here=()=>{gone=false;if(!document.hidden)back()};
+document.addEventListener('visibilitychange',()=>document.hidden?hide():look());addEventListener('focus',here);addEventListener('pointerdown',here,true);addEventListener('keydown',here,true);addEventListener('pagehide',hide);addEventListener('pageshow',e=>e.persisted&&back());
+addEventListener('blur',()=>{if(phase!=='exam'||document.hidden)return;if(pc()){hide();look()}else blurAt=Date.now()});const seen=()=>{if(blurAt&&!document.hidden){const ms=Date.now()-blurAt;blurAt=0;if(ms>=3000&&phase==='exam')sync({t:'blur',ms})}};addEventListener('focus',seen);
 async function wake(){try{if(navigator.wakeLock&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function box(h,p,b){$('ob').innerHTML=`<h2>${h}</h2><p>${p}</p>${b||''}`;$('ov').hidden=false}
 function warn(n){if(over==='time')return;over='warn';box('警告：你离开了考试页面','老师的后台已经记录。这是第 1 次，<b>再离开一次就会自动交卷</b>。','<div class="pn"><button class="go" id="wk">我知道了，继续考试</button></div>');$('wk').onclick=()=>{over='';$('ov').hidden=true;split()};$('wk').focus()}
 function split(){if(phase!=='exam'||(over&&over!=='split'))return;const touch=matchMedia('(pointer:coarse)').matches,small=touch&&document.documentElement.clientWidth<Math.min(screen.width,screen.height)*.93;if(small){over='split';box('请用全屏考试','现在是分屏或小窗口。关掉另一个 App，把这个页面恢复成全屏，才能继续。计时没有停。')}else if(over==='split'){over='';$('ov').hidden=true}}
 addEventListener('resize',split);
+/* screenshots cannot be blocked by a web page: name watermark, and cover the page on the computer shortcuts */
+function mark2(n){$('wm').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190"><text x="150" y="100" text-anchor="middle" transform="rotate(-24 150 95)" font-family="sans-serif" font-size="24" fill="#1E2A4A">${esc(n)}</text></svg>`)+'")'}
+let sh=0;const cover=()=>{if(phase!=='exam')return;$('shot').hidden=false;clearTimeout(sh);sh=setTimeout(()=>{$('shot').hidden=true},8000)};
+addEventListener('keydown',e=>{if(e.metaKey&&e.shiftKey||e.key==='PrintScreen')cover()},true);addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover()},true);
 /* ---- questions ---- */
 const has=i=>{const a=st.ans[items[i].slot];return Array.isArray(a)?a.some(x=>String(x||'').trim()):a!=null},full=i=>{const a=st.ans[items[i].slot];return Array.isArray(a)?items[i].q.blanks.every((_,k)=>String(a[k]||'').trim()):a!=null};
 function nav(){$('nav').innerHTML=items.map((q,i)=>`<button type="button" data-i="${i}" class="${full(i)?'a ':''}${i===cur?'c ':''}${(st.flag||{})[q.slot]?'f':''}" aria-label="第 ${i+1} 题${full(i)?'，已答':'，未答'}">${i+1}</button>`).join('')}
@@ -121,6 +132,6 @@ function ask(){const un=items.map((_,i)=>i).filter(i=>!full(i)),fl=items.map((q,
 function finish(r){over='';$('ov').hidden=true;st.ev=[];keep();hidAt=blurAt=0;try{lock&&lock.release()}catch(e){}$('er').textContent={leave:'你第二次离开了考试页面，系统已自动交卷。如果是误触，请马上举手找老师。',time:'考试时间到，系统已自动交卷。',teacher:'老师已收卷。',student:'你的答案已经提交。'}[r.reason]||'';$('rs').hidden=!r.published;lastSync=Date.now();view('end')}
 /* ---- results ---- */
 $('rs').onclick=async()=>{let r;$('rs').disabled=true;try{r=await rpc('mg_exam_result',{p_attempt:st.at,p_device:st.dev})}catch(e){$('er').textContent='暂时打不开成绩，请稍后再试。';return}finally{$('rs').disabled=false}
- const tot=r.grade.reduce((s,g)=>s+ +g.got,0),max=r.grade.reduce((s,g)=>s+ +g.points,0),f=x=>String(Math.round(x*1000)/1000).replace('-','−');$('res').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.name)}</p><p class="sc">${f(tot)} <small style="font-size:24px">/ ${f(max)}</small></p>`+r.items.map((q,i)=>{const g=r.grade[i],a=r.answers[q.slot],ok=+g.got===+g.points;return`<div class="ri ${ok?'y':'n'}"><div class="qh"><span>Question ${i+1}</span><b>${f(+g.got)} / ${f(+g.points)}</b></div><p class="stem" style="font-size:17px">${q.q.stem}</p>${table(q.q.table)}`+(q.kind==='mc'?`<p><b>你的答案：</b>${a==null?'没有作答':'ABCD'[a]+'. '+q.q.opts[a]}</p>${ok?'':`<p><b>正确答案：</b>${'ABCD'[q.a.key]}. ${q.q.opts[q.a.key]}</p>`}`:q.q.blanks.map((b,k)=>`<p>${b} <b>${esc((a||[])[k]||'没有作答')}</b>　${g.parts[k]?'对':'错，正确答案 '+(+q.a.blanks[k].ok[0]).toFixed(3).replace('-','−')}</p>`).join(''))+`<div class="ex">${q.a.exp}</div></div>`}).join('');view('res')};
+ const fl=new Set(r.items.filter(x=>x.kind==='fill').map(x=>x.slot));r.items=mix(r.items,x=>fl.has(x.slot));r.grade=mix(r.grade,x=>fl.has(x.slot));const tot=r.grade.reduce((s,g)=>s+ +g.got,0),max=r.grade.reduce((s,g)=>s+ +g.points,0),f=x=>String(Math.round(x*1000)/1000).replace('-','−');$('res').innerHTML=`<h2>${esc(r.title)}</h2><p>${esc(r.name)}</p><p class="sc">${f(tot)} <small style="font-size:24px">/ ${f(max)}</small></p>`+r.items.map((q,i)=>{const g=r.grade[i],a=r.answers[q.slot],ok=+g.got===+g.points;return`<div class="ri ${ok?'y':'n'}"><div class="qh"><span>Question ${i+1}</span><b>${f(+g.got)} / ${f(+g.points)}</b></div><p class="stem" style="font-size:17px">${q.q.stem}</p>${table(q.q.table)}`+(q.kind==='mc'?`<p><b>你的答案：</b>${a==null?'没有作答':'ABCD'[a]+'. '+q.q.opts[a]}</p>${ok?'':`<p><b>正确答案：</b>${'ABCD'[q.a.key]}. ${q.q.opts[q.a.key]}</p>`}`:q.q.blanks.map((b,k)=>`<p>${b} <b>${esc((a||[])[k]||'没有作答')}</b>　${g.parts[k]?'对':'错，正确答案 '+(+q.a.blanks[k].ok[0]).toFixed(3).replace('-','−')}</p>`).join(''))+`<div class="ex">${q.a.exp}</div></div>`}).join('');view('res')};
 $('nm').value=st.name||'';$('cl').value=st.code||'';if(st.at&&st.name&&st.code){$('bs').disabled=true;$('bs').textContent='正在恢复…';enter().then(m=>{$('bs').disabled=false;$('bs').textContent='进入考试';if(m){$('fe').textContent=m;$('fe').hidden=false}})}
 </script></body></html>
