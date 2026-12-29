@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>在线小测后台（教师）</title>
+<style>
+:root{color-scheme:light;--navy:#1E2A4A;--mute:#5d6584;--rose:#B8436A;--pink:#F4C3D0;--pale:#FBE3EA;--line:#E6D0D8;--ok:#1F6B55;--okbg:#DDF1EA;--gold:#F2C46B;--math:"Times New Roman",Times,"Liberation Serif",serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#FFFBFC;color:var(--navy);font:16px/1.6 "Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;padding:7px 16px;font-weight:600}button.go{background:var(--navy);color:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input,select,textarea{min-height:46px;border:1.5px solid var(--navy);border-radius:10px;padding:8px 12px;background:#fff;width:100%}
+h1,h2,h3{line-height:1.2;margin:0}label{font-weight:600;font-size:15px;display:block}
+.err{color:var(--rose);font-weight:600}.note{color:var(--mute);font-size:14px}
+.m{font-family:var(--math);font-size:1.12em;white-space:nowrap;display:inline-flex;align-items:center;gap:.22em;line-height:1.25;vertical-align:middle}
+.m i,.v{font-style:italic;font-family:var(--math)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-size:.92em}.fr>span{display:inline-flex;align-items:center;gap:.2em;padding:0 .25em}.fr>span:first-child{border-bottom:1.3px solid currentColor;padding-bottom:.1em}.fr>span:last-child{padding-top:.12em}
+.sq{display:inline-flex;align-items:stretch}.sq svg{width:.6em;flex:none;overflow:visible}.sq>span{border-top:1.3px solid currentColor;padding:.12em .15em 0 .1em;display:inline-flex;align-items:center;gap:.2em}
+.hat{position:relative;font-style:italic;font-family:var(--math)}.hat::before{content:"^";position:absolute;left:0;right:0;top:-.5em;text-align:center;font-style:normal;font-size:.85em;line-height:1.4}
+.bar{font-style:italic;font-family:var(--math);border-top:1.2px solid currentColor;line-height:.95;display:inline-block}
+.hy{display:inline-flex;flex-wrap:wrap;gap:4px 26px}sub,sup{font-size:.68em;line-height:0}
+.w{max-width:1160px;margin:auto;padding:0 18px}
+header{background:var(--navy);color:#fff;padding:16px 0}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:23px}header button{background:transparent;color:#fff;border-color:#8f9ac0}
+main{padding-bottom:70px!important}h2{font-size:21px;margin:32px 0 10px}
+#login{max-width:400px;margin:40px auto;display:grid;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:18px}.row label{flex:1 1 170px}.row button{flex:none}
+#stt{border-radius:14px;padding:16px 18px;margin-top:16px;background:var(--pale);display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}#stt.o{background:var(--okbg)}#stt>div{flex:1 1 280px}#stt b{font-size:19px}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.big div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px}.big b{display:block;font-size:28px;line-height:1.2}.big span{font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line)}.tw>table>*>tr>th,.tw>table>*>tr>td{white-space:nowrap}th{background:var(--pale)}
+.tag{border-radius:20px;padding:2px 10px;font-size:14px;font-weight:600;background:var(--pale);white-space:nowrap}.tag.g{background:var(--okbg);color:var(--ok)}.tag.r{background:var(--rose);color:#fff}.tag.n{background:#eee;color:#555}
+.lk{border:0;background:none;padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.dt>td{background:#fff8fa;white-space:normal!important}.it{border-top:1px solid var(--line);padding:10px 0}.it p{margin:4px 0}.sm{min-height:36px;padding:3px 11px;font-size:14px}
+.rw{display:grid;grid-template-columns:230px 1fr 90px;gap:10px;align-items:center;margin:7px 0;font-size:15px}.rw i{height:16px;border-radius:5px;background:var(--pale);overflow:hidden;display:block}.r u{display:block;height:100%;background:var(--navy)}.rw.low u{background:var(--rose)}.rw em{font-style:normal;text-align:right}
+.tb table{width:auto}.tb{overflow-x:auto}
+@media(max-width:700px){.big{grid-template-columns:1fr 1fr}.rw{grid-template-columns:150px 1fr 70px}}
+</style></head><body>
+<header><div class="w"><h1>在线小测后台</h1><button id="out" hidden>退出登录</button></div></header>
+<main class="w"><p class="err" id="msg" aria-live="polite"></p>
+<form id="login" hidden><p class="note">用 mgpreplab.com 的教师账号登录。</p><label>邮箱<input id="em" type="email" autocomplete="username" required></label><label>密码<input id="pw" type="password" autocomplete="current-password" required></label><button class="go">登录</button></form>
+<div id="app" hidden>
+<div class="row" id="pick"><label>小测<select id="ex"></select></label><button id="re">刷新</button><button class="go" id="csv">导出成绩</button></div>
+<div id="one" hidden><div id="stt"></div><div class="big" id="big"></div>
+<div class="tw"><table><thead><tr><th>姓名</th><th>状态</th><th>剩余时间</th><th>已答</th><th>离开</th><th>窗口失焦</th><th>分数</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">「离开」是切走满 3 秒的次数，第 2 次自动交卷。「窗口失焦」只作提醒，不扣分也不交卷，常见原因是点了别的窗口或通知。</p>
+<h2>每个考点的得分率</h2><div id="an"></div></div>
+<h2>新建小测</h2><p class="note">先选班级，再选我给你的题库文件（.json）。题库里有答案，不要发给学生，也不要放到网站上。</p>
+<form class="row" id="add"><label>名称<input id="at" maxlength="80" value="AP Statistics Quiz 4" required></label><label>班级<select id="ac" required></select></label><label>时间（分钟）<input id="am" type="number" min="1" max="240" value="50" required></label><label>题库文件<input id="af" type="file" accept=".json,application/json" required></label><button class="go">新建</button></form>
+<p class="note">班级码和学生名单在<a href="inference-results.html">作业后台</a>里改。</p>
+</div></main>
+<script src="vendor/supabase-2.118.0.js"></script>
+<script>
+{const C={url:'https://ruhrvfjoyvqzvhtckrsf.supabase.co',key:'sb_publishable_jCDLtena1UMbpEdDHbRBoA_D260Fobn',...(window.MG_API||{})},$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),say=t=>$('msg').textContent=t||'',nk=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,''),
+f=x=>String(Math.round(x*100)/100),hm=t=>new Date(t).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const db=supabase.createClient(C.url,C.key,{auth:{storageKey:'mg-auth-v1',persistSession:true,autoRefreshToken:true}});let exs=[],cls=[],items={},rep=[],open={},arm='',id='';
+const E=()=>exs.find(e=>e.id===id),K=()=>cls.find(c=>c.code===(E()||{}).class_code)||{};
+async function boot(){const {data:{session}}=await db.auth.getSession();if(!session){$('login').hidden=false;$('app').hidden=$('out').hidden=true;return}$('login').hidden=true;$('out').hidden=false;const {data,error}=await db.rpc('mg_is_teacher');if(error)return say('没连上服务器，请刷新重试。');if(data!==true)return say('这个账号不是教师账号。');$('app').hidden=false;await list()}
+async function list(){const a=await db.from('mg_exams').select('*').order('created_at',{ascending:false}),b=await db.from('mg_quiz_classes').select('*').order('created_at');if(a.error||b.error)return say(/find the table|does not exist/i.test((a.error||b.error).message)?'数据表还没有建。请先在 Supabase 的 SQL Editor 运行 exam.sql。':'读取失败，请刷新重试。');say('');exs=a.data;cls=b.data;if(!E())id=exs[0]?exs[0].id:'';
+ $('ex').innerHTML=exs.map(e=>`<option value="${e.id}">${esc(e.title)}（${esc((cls.find(c=>c.code===e.class_code)||{}).label||e.class_code)}）</option>`).join('')||'<option>还没有小测，在下面新建</option>';$('ex').value=id||$('ex').value;$('ac').innerHTML=cls.map(c=>`<option value="${esc(c.code)}">${esc(c.label)}（${esc(c.code)}）</option>`).join('');$('one').hidden=!id;if(id)await load()}
+async function load(){if(!id)return;const my=id;if(!items[my]){const m={};for(let o=0;;o+=500){const r=await db.from('mg_exam_items').select('slot,variant,kind,points,q,a').eq('exam_id',my).order('slot').order('variant').range(o,o+499);if(r.error)return say('题库读取失败，请刷新。');for(const x of r.data)m[x.slot+'.'+x.variant]=x;if(r.data.length<500)break}items[my]=m}
+ const r=await db.rpc('mg_exam_report',{p_exam:my});if(my!==id)return;if(r.error)return say('读取失败，请刷新重试。');say('');rep=r.data;draw()}
+const sum=t=>t.grade.reduce((s,g)=>s+ +g.got,0),done=t=>!!t.submitted_at,WHY={student:'自己交卷',leave:'离开 2 次，自动交卷',time:'时间到',teacher:'老师收卷'},LOG={leave:'离开页面',blur:'窗口失焦',gap:'断线或关闭页面',device:'有人想在另一台设备登录',reopen:'老师放回继续考',unbind:'老师允许换设备'};
+const cnt=t=>t.paper.filter(([s,v])=>{const a=t.answers[s];return Array.isArray(a)?a.every(x=>String(x||'').trim())&&a.length:a!=null}).length;
+function draw(){const e=E(),k=K(),on=e.state==='open',names=(k.roster||[]).filter(n=>!rep.some(t=>t.name_key===nk(n))),d=rep.filter(done),n=Object.keys(items[id]).length;
+ $('stt').className=on?'o':'';$('stt').innerHTML=`<div><b>${on?'已开放，学生可以进入':'未开放，学生进不来'}</b><br>班级码 <b>${esc(e.class_code)}</b>　时间 ${e.minutes} 分钟　题库 ${n} 题　成绩${e.published?'已公布':'未公布'}</div><button class="${on?'':'go'}" data-x="state">${on?'关闭进入':'开放考试'}</button><button data-x="min">改时间</button><button data-x="all">${arm==='all'?'确定全部收卷':'全部收卷'}</button><button class="${e.published?'':'go'}" data-x="pub">${arm==='pub'?'还有人没交，确定公布':e.published?'撤回成绩':'公布成绩'}</button><button data-x="del">${arm==='del'?'确定删除整场考试和成绩':'删除'}</button><form id="mf" hidden class="row"><label>分钟（只影响之后才进入的学生）<input id="mi" type="number" min="1" max="240" value="${e.minutes}"></label><button class="go">保存</button></form>`;
+ const sc=d.map(sum);$('big').innerHTML=[[rep.length-d.length,'正在考'],[d.length,'已交卷'],[names.length,'还没进入'],[sc.length?f(sc.reduce((a,b)=>a+b,0)/sc.length):'暂无','已交卷平均分']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('tb').innerHTML=rep.map(t=>`<tr><td><button class="lk" data-o="${t.id}" aria-expanded="${!!open[t.id]}">${esc(t.student_name)}</button></td><td>${done(t)?`<span class="tag ${t.reason==='leave'?'r':'g'}">${WHY[t.reason]||'已交'}</span>`:t.away_since?'<span class="tag r">现在不在考试页面</span>':t.idle>45?'<span class="tag">断线</span>':'<span class="tag">考试中</span>'}</td><td>${done(t)?hm(t.submitted_at)+' 交':mmss(t.left)}</td><td>${cnt(t)}/${t.paper.length}</td><td>${t.leaves?`<b>${t.leaves}</b>`:0}</td><td>${t.blurs}</td><td>${done(t)?`<b>${f(sum(t))}</b>`:''}</td></tr>`+(open[t.id]?`<tr class="dt"><td colspan="7">${detail(t)}</td></tr>`:'')).join('')+names.map(x=>`<tr><td>${esc(x)}</td><td><span class="tag n">还没进入</span></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')||'<tr><td colspan="7">还没有学生。</td></tr>';
+ const by={};for(const t of d)for(const g of t.grade){const v=(t.paper.find(p=>p[0]===g.slot)||[])[1],q=items[id][g.slot+'.'+v],b=by[g.slot]=by[g.slot]||{t:q&&q.a.topic||'考点 '+g.slot,a:0,b:0};b.a+=+g.got;b.b+=+g.points}
+ $('an').innerHTML=Object.keys(by).sort((a,b)=>a-b).map(s=>{const b=by[s],p=Math.round(100*b.a/b.b);return`<div class="rw ${p<60?'low':''}"><span>${esc(b.t)}</span><i><u style="width:${p}%"></u></i><em>${p}%</em></div>`}).join('')||'<p class="note">有人交卷后显示。</p>'}
+const table=t=>t?`<div class="tb"><table>${t.map(r=>`<tr><th>${esc(r[0])}</th>${r[1].map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:'';
+function detail(t){const bt=(a,l,c='')=>`<button class="sm ${c}" data-a="${a}" data-t="${t.id}">${l}</button> `;return`<p>${done(t)?bt('reopen','放回继续考'):bt('extend','加 5 分钟')+bt('finish','收这份卷')}${t.bound?bt('unbind','允许换设备'):'<span class="tag">可以在新设备登录</span> '}${bt('drop',arm==='drop'+t.id?'确定删除，不能恢复':'删除记录')}</p>`+(t.log.length?'<p class="note">'+t.log.map(l=>`${hm(l.at)} ${LOG[l.k]||esc(l.k)}${l.s!=null?' '+esc(l.s)+' 秒':''}`).join('　')+'</p>':'')+t.paper.map(([s,v],i)=>{const q=items[id][s+'.'+v],g=t.grade.find(x=>x.slot===s),a=t.answers[s];if(!q||!g)return'';
+ return`<div class="it"><p><b>${i+1}. ${esc(q.a.topic)}</b>　${f(+g.got)}/${f(+g.points)}</p><p>${q.q.stem}</p>${table(q.q.table)}`+(q.kind==='mc'?`<p>学生：<b>${a==null?'未答':'ABCD'[a]+'. '+q.q.opts[a]}</b></p>${g.auto[0]?'':`<p>答案：${'ABCD'[q.a.key]}. ${q.q.opts[q.a.key]}</p>`}`:'')+g.parts.map((p,k)=>`<p>${q.kind==='fill'?`${q.q.blanks[k]} 学生：<b>${esc((a||[])[k]||'未答')}</b>　答案：${(+q.a.blanks[k].ok[0]).toFixed(3)}　`:''}<span class="tag ${p?'g':'r'}">${p?'对':'错'}</span>${p!==g.auto[k]?' <span class="tag">手动改过</span>':''} <button class="sm" data-a="mark" data-t="${t.id}" data-k="${s}.${k}" data-v="${p?0:1}" data-u="${g.auto[k]?1:0}">${p?'改成错':'改成对'}</button></p>`).join('')+'</div>'}).join('')}
+const up=async o=>{const {error}=await db.from('mg_exams').update(o).eq('id',id);if(error)return say('没有改成功，请重试。');Object.assign(E(),o);arm='';load()};
+$('stt').onclick=async e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,ex=E();if(x==='state')return up({state:ex.state==='open'?'closed':'open'});if(x==='min'){$('mf').hidden=!$('mf').hidden;return}
+ if(x==='pub'){if(!ex.published&&rep.some(t=>!done(t))&&arm!=='pub'){arm='pub';return draw()}return up({published:!ex.published})}if(arm!==x){arm=x;return draw()}arm='';
+ if(x==='all'){await up({state:'closed'});for(const t of rep.filter(t=>!done(t))){const r=await db.rpc('mg_exam_admin',{p_attempt:t.id,p_action:'finish'});if(r.error)say('有人没收上来，请再点一次。')}return load()}
+ if(x==='del'){const r=await db.from('mg_exams').delete().eq('id',id);if(r.error)return say('删除失败。');delete items[id];id='';list()}};
+$('stt').onsubmit=e=>{e.preventDefault();const m=Math.round(+$('mi').value);if(m>0&&m<=240)up({minutes:m})};
+$('tb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){open[b.dataset.o]=!open[b.dataset.o];return draw()}const a=b.dataset.a,t=b.dataset.t;if(a==='drop'){if(arm!=='drop'+t){arm='drop'+t;return draw()}arm='';const r=await db.from('mg_exam_attempts').delete().eq('id',t);if(r.error)return say('删除失败。');return load()}
+ const v=b.dataset.v==='1',r=await db.rpc('mg_exam_admin',{p_attempt:t,p_action:a,p_arg:a==='extend'?5:a==='mark'?{k:b.dataset.k,v:v===(b.dataset.u==='1')?null:v}:null});if(r.error)return say('没有成功，请重试。');load()};
+$('ex').onchange=()=>{id=$('ex').value;open={};arm='';load()};$('re').onclick=()=>{arm='';list()};
+setInterval(()=>{const a=document.activeElement;if(id&&!document.hidden&&!$('app').hidden&&!arm&&$('mf')&&$('mf').hidden&&E()&&(E().state==='open'||rep.some(t=>!done(t)))&&!(a&&/INPUT|SELECT/.test(a.tagName)))load()},8000);
+$('add').onsubmit=async e=>{e.preventDefault();let b;const bt=e.submitter||$('add').querySelector('button');try{b=JSON.parse(await $('af').files[0].text());if(!Array.isArray(b.items)||!b.items.length||!b.items.every(i=>i.slot&&i.q&&i.a))throw 0}catch(_){return say('这个文件不是题库，请选我给你的 .json 文件。')}if(!$('ac').value)return say('先在作业后台建一个班级。');bt.disabled=true;say('');
+ const r=await db.from('mg_exams').insert({title:$('at').value.trim(),class_code:$('ac').value,minutes:Math.round(+$('am').value)}).select().single();if(r.error){bt.disabled=false;return say('新建失败，请重试。')}
+ for(let i=0;i<b.items.length;i+=60){bt.textContent=`正在导入 ${Math.round(100*i/b.items.length)}%`;const x=await db.from('mg_exam_items').insert(b.items.slice(i,i+60).map(({slot,variant,kind,points,q,a})=>({exam_id:r.data.id,slot,variant,kind,points,q,a})));if(x.error){await db.from('mg_exams').delete().eq('id',r.data.id);bt.disabled=false;bt.textContent='新建';return say('题库导入失败，请重试。')}}
+ bt.disabled=false;bt.textContent='新建';$('af').value='';id=r.data.id;list()};
+$('csv').onclick=()=>{if(!id)return;const q=s=>{s=String(s??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},sl=[...new Set(Object.values(items[id]).map(x=>x.slot))].sort((a,b)=>a-b),tp=s=>(Object.values(items[id]).find(x=>x.slot===s)||{a:{}}).a.topic,rows=[['姓名','总分','状态','交卷时间','离开次数','窗口失焦',...sl.map(tp)],...rep.map(t=>[t.student_name,done(t)?f(sum(t)):'',done(t)?WHY[t.reason]:'考试中',t.submitted_at?new Date(t.submitted_at).toLocaleString('zh-CN',{hour12:false}):'',t.leaves,t.blurs,...sl.map(s=>{const g=t.grade.find(x=>x.slot===s);return g?f(+g.got):''})])].map(r=>r.map(q).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows],{type:'text/csv;charset=utf-8'}));a.download=E().title.replace(/[\\/:*?"<>|]+/g,'-')+'_成绩.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e4)};
+$('login').onsubmit=async e=>{e.preventDefault();say('');const {error}=await db.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});$('pw').value='';if(error)return say(/invalid/i.test(error.message)?'邮箱或密码不对。':'没连上服务器，请重试。');boot()};
+$('out').onclick=async()=>{await db.auth.signOut({scope:'local'});location.reload()};
+boot().catch(()=>say('没连上服务器，请刷新重试。'))}
+</script></body></html>
