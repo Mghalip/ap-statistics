@@ -57,14 +57,16 @@ label{font-weight:600;font-size:15px}
 .row button{flex:1 1 200px}
 #start ol{padding-left:22px;margin:0}
 #start li{margin:5px 0}
+#pn{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}
 .err{color:var(--rose);font-weight:600;grid-column:1/-1;margin:0}
 @media(max-width:480px){#start form{grid-template-columns:1fr}header h1{font-size:20px}nav button{padding:4px 11px}}
 </style>
 <main class="w">
 <section id="start"><h2>连对 10 题，作业完成</h2>
 <ol><li>每题两步：先选<b>方法</b>，再选<b>公式</b>。检验题还要选对 <b>H₀ 和 Hₐ</b>。</li><li>两步都一次选对，才算对 1 题。</li><li>错一步，连对数回到 0。错过的方法很快会再出现。</li><li>还不熟就先进「练习」，有提示和公式表，不计分。</li></ol>
-<form id="f"><label>姓名 Name<input id="nm" autocomplete="off" maxlength="40"></label><label>班级 Class<input id="cl" autocomplete="off" maxlength="20"></label>
+<form id="f"><label>姓名 Name<input id="nm" autocomplete="off" maxlength="40"></label><label><span id="ll">班级 Class</span><input id="cl" autocomplete="off" maxlength="20"></label>
 <p class="err" id="fe" hidden>请先填姓名和班级，成绩单上要用。</p>
+<p id="pn" hidden>班级码由老师发。你的姓名和成绩会自动上传，只有老师能看到。</p>
 <div class="row"><button type="submit" class="go" id="bH">开始作业</button><button type="button" id="bP">先练习一下</button></div></form></section>
 
 <style>
@@ -128,7 +130,7 @@ details ul{margin:0 0 12px;padding-left:20px}
 h3{margin:22px 0 6px;font-size:18px}
 @media(max-width:560px){.big{grid-template-columns:1fr 1fr}.br{grid-template-columns:146px 1fr 44px}}
 </style>
-<section id="report" hidden><h2 id="rh"></h2><p id="rw"></p><div class="big" id="big"></div><div id="code"></div>
+<section id="report" hidden><h2 id="rh"></h2><p id="rw"></p><div class="big" id="big"></div><div id="code"></div><p id="sy" aria-live="polite"></p>
 <div class="row"><button class="go" id="pvw" aria-expanded="false">预览并导出 PDF</button><button id="copy">复制文字成绩</button><button id="again">重新开始作业</button></div>
 <p id="cf" hidden class="err"></p>
 <div id="pbox" hidden><img id="pimg" alt="成绩单预览，一页 A4"><div class="row"><button class="go" id="pdf">导出 PDF</button><button id="pcl">关闭预览</button></div><p id="pmsg" aria-live="polite">在微信里导不出来的话，长按图片保存，或用手机浏览器打开本页再导出。</p></div>
@@ -288,6 +290,18 @@ let st={name:'',cls:'',hw:fresh(),pr:{bag:[],cur:null,n:0}},mode='start';
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.hw)st=s}catch(e){}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.data&&hot.data.hw)st=hot.data;if(hot&&hot.snapshot)hot.snapshot(()=>st);
 for(const b of[st.hw,st.pr])if(b.cur&&!b.cur.o2)b.cur=null;
+/* ===== automatic upload (off until the teacher opens a class) ===== */
+const API={url:'https://ruhrvfjoyvqzvhtckrsf.supabase.co',key:'sb_publishable_jCDLtena1UMbpEdDHbRBoA_D260Fobn',quiz:'inference-procedure',...(window.MG_API||{})};
+const rpc=async(f,b,keep)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(`${API.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:API.key,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,keepalive:!!keep}),j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(Error(j&&j.message||r.status),{status:r.status});return j}finally{clearTimeout(t)}};
+const uid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
+let cloud=null,busy=0,again_=0,tm=0;
+const pend=()=>!!(st.code&&st.hw.total&&st.hw.sent!==st.hw.total+(st.hw.done?'d':''));
+async function push(keep){if(!pend())return sync();if(busy&&!keep){again_=1;return}const h=st.hw,mark=h.total+(h.done?'d':'');h.id=h.id||uid();busy=1;sync();
+ try{await rpc('mg_quiz_submit',{p_id:h.id,p_quiz:API.quiz,p_code:st.code,p_name:st.name,p_data:{total:h.total,right:h.right,best:h.best,streak:h.streak,ms:Math.round(h.ms),detail:{m:h.m,hy:h.hy||[0,0],fp:h.fp||[0,0],by:h.by,mix:Object.fromEntries(Object.entries(h.mix).sort((a,b)=>b[1]-a[1]).slice(0,20)),run:h.run}}},keep);h.sent=mark;h.err='';save()}
+ catch(e){h.err=e.message==='BAD_CLASS'?'班级码已停用，请联系老师。':'';clearTimeout(tm);if(!h.err)tm=setTimeout(push,20000)}
+ busy=0;sync();if(again_){again_=0;push()}}
+function sync(){const h=st.hw,e=$('sy');if(!e)return;e.textContent=!st.code?'':h.err?'成绩没有上传：'+h.err:!h.total?'':pend()?(busy?'正在上传成绩…':'成绩还没上传成功，会自动重试。请保持联网，或导出 PDF 交给老师。'):'成绩已上传，老师可以看到。'}
+addEventListener('online',()=>push());addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pend())push(true)});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const box=()=>mode==='hw'?st.hw:st.pr;
 function draw(b){if(!b.bag.length)b.bag=shuf(KS.flatMap(s=>[[s,'i'],[s,'t']]));const [s,k]=b.bag.shift(),q=make(s,k),o=pick(near[s]);
@@ -314,7 +328,7 @@ addEventListener('resize',()=>{if(!$('play').hidden)fit()});
 function answer(step,i){const b=box(),q=b.cur,h=st.hw,hw=mode==='hw';if(!q||(hw&&h.done))return;
  if(step===1){if(q.a1!==null)return;q.a1=i;const [s,k]=q.mo[i],ok=s===q.s&&k===q.k;q.ok1=ok;if(hw){h.total++;const y=h.by[q.s]=h.by[q.s]||[0,0];y[1]++;if(ok)h.m++;else{h.streak=0;const z=plain(q.s,q.k)+' → '+plain(s,k);h.mix[z]=(h.mix[z]||0)+1}}if(!ok)b.bag.splice(2,0,[q.s,q.k])}
  else{if(q.a1===null||q.a2!==null)return;q.a2=i;const ok=q.fo[i]===0;if(hw){const c=q.c2[q.fo[i]];h.fp=h.fp||[0,0];h.hy=h.hy||[0,0];h.fp[1]++;h.fp[0]+=c[1];if(q.k==='t'){h.hy[1]++;h.hy[0]+=c[0]}if(ok)h.ff++;if(ok&&q.ok1){h.right++;h.by[q.s][0]++;h.streak++;h.best=Math.max(h.best,h.streak)}else h.streak=0}if(!ok&&q.ok1)b.bag.splice(2,0,[q.s,q.k]);
-  if(hw){tick();if(h.streak>=TARGET)h.done=Date.now()}}
+  if(hw){tick();if(h.streak>=TARGET)h.done=Date.now();setTimeout(push,0)}}
  opts();top_();save();const e=step===1?$('s2'):$('f2');e.scrollIntoView({block:step===1?'nearest':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(step===2)$('next').focus({preventScroll:true})}
 $('o1').onclick=e=>{const b=e.target.closest('button');if(b)answer(1,+b.dataset.i)};$('o2').onclick=e=>{const b=e.target.closest('button');if(b)answer(2,+b.dataset.i)};
 $('next').onclick=()=>{if(mode==='hw'&&st.hw.done)return go('report');draw(box());t0=Date.now();show();save();scrollTo(0,0)};
@@ -329,10 +343,10 @@ function code(){const h=st.hw,b=`R${h.right}-T${h.total}-M${Math.max(1,Math.roun
 const bar=(l,a,b)=>`<div class="br"><span>${l}</span><i><u style="width:${pc(a,b)}%"></u></i><em>${b?a+'/'+b:'未做'}</em></div>`;
 function report(){const h=st.hw,min=Math.max(h.total?1:0,Math.round(h.ms/60000));$('rh').textContent=h.done?'作业完成':'还没完成';$('rw').textContent=`${st.name}　${st.cls}　`+(h.done?`完成时间 ${dt(h.done)}`:`现在连对 ${h.streak} 题，要连对 ${TARGET} 题`)+(h.run>1?`　第 ${h.run} 次开始`:'');
  $('big').innerHTML=[[pc(h.right,h.total)+' 分','得分（一次做对的比例）'],[`${h.right}/${h.total}`,'做对 / 总题数'],[h.best,'最长连对'],[min,'分钟']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- $('code').innerHTML=h.done?`<div class="code"><small>完成码，导出 PDF、截图或复制发给老师</small>${code()}</div>`:'';
+ $('code').innerHTML=h.done?`<div class="code"><small>完成码，可导出 PDF 发给老师</small>${code()}</div>`:'';
  $('bars').innerHTML=KS.map(s=>bar(zhs[s],...(h.by[s]||[0,0]))).join('');$('bars2').innerHTML=bar('选方法',h.m,h.total)+bar('H₀ 和 Hₐ',...(h.hy||[0,0]))+bar('选公式',...(h.fp||[0,0]));
  const mx=Object.entries(h.mix).sort((a,b)=>b[1]-a[1]).slice(0,3);$('mix').innerHTML=mx.length?'<h3>最常选错的方法</h3><ul>'+mx.map(([k,n])=>{const [a,b]=k.split(' → ');return`<li>${a}，选成了 ${b}（${n} 次）</li>`}).join('')+'</ul>':'';
- $('pbox').hidden=true;$('pvw').setAttribute('aria-expanded',false);$('cf').hidden=true;$('again').textContent='重新开始作业';armed=0}
+ $('pbox').hidden=true;$('pvw').setAttribute('aria-expanded',false);$('cf').hidden=true;$('again').textContent='重新开始作业';armed=0;push()}
 $('copy').onclick=async()=>{const h=st.hw,t=[`AP Statistics: Which inference procedure?`,`${st.name} ${st.cls}`,h.done?`作业完成 ${dt(h.done)}`:'未完成',`得分 ${pc(h.right,h.total)}，做对 ${h.right}/${h.total}，最长连对 ${h.best}`,...KS.map(s=>`${zhs[s]} ${(h.by[s]||[0,0]).join('/')}`),h.done?`完成码 ${code()}`:''].join('\n');let ok=1;
  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){ok=0}a.remove()}$('cf').hidden=false;$('cf').textContent=ok?'已复制，可以粘贴发给老师。':'复制不了，请直接截图。'};
 /* ===== one-page A4 report: drawn on a canvas, shown as the preview, then wrapped in a PDF ===== */
@@ -359,10 +373,19 @@ $('pdf').onclick=async()=>{const fn=`AP统计作业成绩单_${st.name}_${st.cls
 let armed=0;$('again').onclick=()=>{if(!armed){armed=1;$('again').textContent='确定清空，重新开始';$('cf').hidden=false;$('cf').textContent='现在的成绩和完成码会清空。';return}st.hw=fresh(st.hw.run+1);armed=0;go('hw')};
 $('vf').onsubmit=e=>{e.preventDefault();const k=$('vk').value.normalize('NFKC').toUpperCase().replace(/\s/g,''),x=k.match(/^(R(\d+)-T(\d+)-M(\d+)-D(\d{6}))-([0-9A-Z]{6})$/),ok=x&&sig($('vn').value,$('vc').value,x[1])===x[6];$('vr').textContent=ok?`有效。得分 ${pc(+x[2],+x[3])}，做对 ${x[2]}/${x[3]}，用时 ${x[4]} 分钟，20${x[5].replace(/(..)(..)(..)/,'$1-$2-$3')} 完成。`:'对不上。检查姓名、班级和完成码是否和成绩单一致。'};
 /* ===== boot ===== */
-const who=()=>{const n=$('nm').value.trim(),c=$('cl').value.trim();if(!n||!c){$('fe').hidden=false;(n?$('cl'):$('nm')).focus();return 0}st.name=n;st.cls=c;return 1};
-$('f').onsubmit=e=>{e.preventDefault();if(who())go('hw')};$('bP').onclick=()=>{if(who())go('practice')};
-$('nm').value=st.name;$('cl').value=st.cls;
+let ready_=rpc('mg_quiz_ready',{}).then(x=>{if(cloud===null)cloud=x===true;form()}).catch(()=>{cloud=false;form()});
+function form(){const n=!!(st.name&&(st.hw.total||st.hw.done)),need=cloud&&!st.code;$('nm').readOnly=n;$('cl').readOnly=!need&&(n||!!st.code);
+ $('ll').textContent=cloud||st.code?'班级码 Class code':'班级 Class';$('pn').hidden=!(cloud||st.code);$('cl').value=need?'':st.code||st.cls;$('cl').autocapitalize=cloud?'characters':'';
+ $('bH').textContent=!n?'开始作业':st.hw.done?'查看成绩单':`继续作业（连对 ${st.hw.streak} 题）`}
+const fail=(t,e)=>{$('fe').textContent=t;$('fe').hidden=false;e&&e.focus();return 0};
+async function who(){const B=[$('bH'),$('bP')],w=B[0].textContent;if(cloud===null){B.forEach(b=>b.disabled=true);B[0].textContent='连接中…';await Promise.race([ready_,new Promise(r=>setTimeout(r,4000))]);B.forEach(b=>b.disabled=false);if(cloud===null)cloud=false;B[0].textContent=w}const n=$('nm').value.trim().replace(/\s+/g,' '),c=$('cl').value.trim();$('fe').hidden=true;
+ if(!n||!c)return fail(cloud?'请先填姓名和班级码。':'请先填姓名和班级，成绩单上要用。',n?$('cl'):$('nm'));
+ if(cloud&&!st.code){let l;$('bH').disabled=$('bP').disabled=true;try{l=await rpc('mg_quiz_class',{p_code:c.normalize('NFKC')})}catch(e){return fail('没连上服务器，请检查网络后再点一次。')}finally{$('bH').disabled=$('bP').disabled=false}
+  if(!l)return fail('班级码不对，请检查后再试。',$('cl'));st.code=c.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'');st.cls=l}
+ else if(!st.code)st.cls=c;
+ st.name=n;save();push();return 1}
+$('f').onsubmit=async e=>{e.preventDefault();if(await who())go('hw')};$('bP').onclick=async()=>{if(await who())go('practice')};
+$('nm').value=st.name;form();push();
 $('fs').innerHTML=KS.map(s=>`<div><p>${zhs[s]}</p>${M(G[s].i)}${M(G[s].t)}</div>`).join('');
-if(st.name&&(st.hw.total||st.hw.done)){$('nm').readOnly=$('cl').readOnly=true;$('bH').textContent=st.hw.done?'查看成绩单':`继续作业（连对 ${st.hw.streak} 题）`}
 top_();
 </script></body></html>

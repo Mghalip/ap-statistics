@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>推断方法作业成绩（教师）</title>
+<style>
+:root{color-scheme:light;--navy:#1E2A4A;--mute:#5d6584;--rose:#B8436A;--pink:#F4C3D0;--pale:#FBE3EA;--line:#E6D0D8;--ok:#1F6B55;--okbg:#DDF1EA;--gold:#F2C46B}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#FFFBFC;color:var(--navy);font:16px/1.55 "Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif}
+.w{max-width:1100px;margin:auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:18px 0}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:0}h2{font-size:20px;margin:30px 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:42px;border-radius:9px;border:1.5px solid var(--navy);background:#fff;padding:6px 14px;font-weight:600}
+button.go{background:var(--navy);color:#fff}header button{background:transparent;color:#fff;border-color:#8f9ac0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1.5px solid var(--navy);border-radius:9px;padding:8px 12px;background:#fff;width:100%}
+label{font-weight:600;font-size:15px;display:block}
+main{padding-bottom:60px!important}
+#login{max-width:400px;margin:40px auto;display:grid;gap:14px}
+.msg{color:var(--rose);font-weight:600;margin:6px 0}.note{color:var(--mute);font-size:14px;margin:4px 0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:20px}.bar label{flex:1 1 180px}.bar button{flex:none}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.big div{background:var(--pale);border-radius:12px;padding:12px 14px}.big div:first-child{background:var(--navy);color:#fff}.big b{display:block;font-size:29px;line-height:1.2}.big span{font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--pale)}tr:last-child>td{border-bottom:0}
+th button{border:0;background:none;padding:0;min-height:30px}
+.tag{border-radius:20px;padding:2px 10px;font-size:14px;font-weight:600;background:var(--pale)}.tag.d{background:var(--okbg);color:var(--ok)}.tag.n{background:#eee;color:#555}
+.lk{border:0;background:none;padding:0;min-height:30px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.dt td{background:#fff8fa;white-space:normal}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.r{display:grid;grid-template-columns:140px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:15px}.r i{height:16px;border-radius:5px;background:var(--pale);overflow:hidden;display:block}.r u{display:block;height:100%;background:var(--navy)}.r.low u{background:var(--rose)}.r em{font-style:normal;text-align:right}
+.cls{display:grid;gap:10px}.cls>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}.cls b.c{font:700 21px Menlo,Consolas,monospace;letter-spacing:1px}.cls .s{flex:1 1 140px;font-weight:600}
+.cls form{flex:1 1 100%}
+ul{padding-left:20px;margin:6px 0}
+@media(max-width:700px){.big{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:0}.r{grid-template-columns:118px 1fr 84px}}
+</style></head><body>
+<header><div class="w"><h1>推断方法作业成绩</h1><button id="out" hidden>退出登录</button></div></header>
+<main class="w"><p class="msg" id="msg" aria-live="polite"></p>
+<form id="login" hidden><p class="note">用 mgpreplab.com 的教师账号登录。</p><label>邮箱<input id="em" type="email" autocomplete="username" required></label><label>密码<input id="pw" type="password" autocomplete="current-password" required></label><button class="go">登录</button></form>
+<div id="app" hidden>
+<div class="bar"><label>班级<select id="fc"></select></label><label>状态<select id="fs"><option value="">全部</option><option value="d">已完成</option><option value="p">进行中</option><option value="n">未开始</option></select></label><button id="re">刷新</button><button class="go" id="csv">导出表格</button></div>
+<p class="note" id="up"></p><div class="big" id="big"></div>
+<div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<div class="two"><div><h2>每种情况的正确率</h2><div id="b1"></div></div><div><h2>每一步的正确率</h2><div id="b2"></div><h2>最常选错的方法</h2><div id="mx"></div></div></div>
+<h2>班级和班级码</h2><p class="note">把班级码发给学生。学生做作业时填姓名和班级码，成绩就会自动出现在上面。</p><div class="cls" id="cls"></div>
+<form class="bar" id="add"><label>新班级名称<input id="cn" maxlength="40" placeholder="例如 AP Stats Slot 1" required></label><button class="go">新建班级</button></form>
+</div></main>
+<script src="vendor/supabase-2.118.0.js"></script>
+<script>
+{const C={url:'https://ruhrvfjoyvqzvhtckrsf.supabase.co',key:'sb_publishable_jCDLtena1UMbpEdDHbRBoA_D260Fobn',...(window.MG_API||{})},QUIZ='inference-procedure',$=i=>document.getElementById(i),
+esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=x=>Number.isFinite(+x)?Math.max(0,+x):0,pc=(a,b)=>b?Math.round(100*a/b):0,nk=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,''),
+KS={p1:'一个比例',p2:'两个比例',mz:'一个均值，σ 已知',mt:'一个均值，σ 未知',dz:'两个均值，σ 已知',dt:'两个均值，σ 未知',pd:'配对数据'},
+when=t=>t?new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'',say=t=>$('msg').textContent=t||'';
+const db=supabase.createClient(C.url,C.key,{auth:{storageKey:'mg-auth-v1',persistSession:true,autoRefreshToken:true}});
+let rows=[],cls=[],open={},sortK='st',dir=1,del='';
+const pair=(d,k)=>Array.isArray(d&&d[k])?[num(d[k][0]),num(d[k][1])]:[0,0];
+async function boot(){const {data:{session}}=await db.auth.getSession();if(!session){$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;return}
+ const {data,error}=await db.rpc('mg_is_teacher');$('out').hidden=false;$('login').hidden=true;if(error)return say('没连上服务器，请刷新重试。');if(data!==true){$('app').hidden=true;return say('这个账号不是教师账号，看不到成绩。')}
+ $('app').hidden=false;await load()}
+async function load(){say('');const a=await db.from('mg_quiz_classes').select('*').order('created_at');if(a.error)return say(/find the table|does not exist/i.test(a.error.message)?'数据表还没有建。请先在 Supabase 的 SQL Editor 运行建表代码。':'读取失败，请刷新重试。');cls=a.data;rows=[];
+ for(let f=0;;f+=1000){const b=await db.from('mg_quiz_results').select('*').eq('quiz',QUIZ).order('updated_at',{ascending:false}).order('id').range(f,f+999);if(b.error)return say('读取失败，请刷新重试。');rows.push(...b.data);if(b.data.length<1000)break}
+ const v=$('fc').value;$('fc').innerHTML='<option value="">全部班级</option>'+cls.map(c=>`<option value="${esc(c.code)}">${esc(c.label)}</option>`).join('');$('fc').value=cls.some(c=>c.code===v)?v:'';$('up').textContent='更新于 '+when(Date.now());draw()}
+const lab=c=>(cls.find(x=>x.code===c)||{}).label||c;
+function people(){const m=new Map(),f=$('fc').value;for(const r of rows){if(f&&r.class_code!==f)continue;const k=r.class_code+'|'+nk(r.student_name);(m.get(k)||m.set(k,{k,name:r.student_name,code:r.class_code,all:[]}).get(k)).all.push(r)}
+ for(const c of cls){if(f&&c.code!==f)continue;for(const n of c.roster||[]){const k=c.code+'|'+nk(n);if(!m.has(k))m.set(k,{k,name:n,code:c.code,all:[]});m.get(k).on=1}}
+ return[...m.values()].map(p=>{const a=[...p.all].sort((x,y)=>!!y.done_at-!!x.done_at||y.total-x.total),r=a[0],c=cls.find(x=>x.code===p.code);return{...p,r,st:!r?'n':r.done_at?'d':'p',sc:r?pc(r.correct,r.total):-1,tot:r?r.total:0,best:r?r.best:0,min:r?Math.max(1,Math.round(r.ms/60000)):0,last:p.all.reduce((t,x)=>x.updated_at>t?x.updated_at:t,''),odd:!!(c&&(c.roster||[]).length&&!p.on)}})}
+const COL=[['name','姓名'],['code','班级'],['st','状态'],['sc','得分'],['tot','做对 / 总题数'],['best','最长连对'],['min','用时'],['last','最后练习']],TAG={d:'<span class="tag d">已完成</span>',p:'<span class="tag">进行中</span>',n:'<span class="tag n">未开始</span>'};
+const line=(l,a,b)=>`<div class="r ${b&&pc(a,b)<60?'low':''}"><span>${l}</span><i><u style="width:${pc(a,b)}%"></u></i><em>${b?pc(a,b)+'%  '+a+'/'+b:'未做'}</em></div>`;
+function agg(rs){const by={},h=[0,0],f=[0,0],m=[0,0],mix={};for(const r of rs){const d=r.detail||{};for(const k in KS){const x=pair(d.by,k);by[k]=by[k]||[0,0];by[k][0]+=x[0];by[k][1]+=x[1]}const a=pair(d,'hy'),b=pair(d,'fp');h[0]+=a[0];h[1]+=a[1];f[0]+=b[0];f[1]+=b[1];m[0]+=num(d.m);m[1]+=r.total;for(const [k,n] of Object.entries(d.mix||{}))mix[k]=(mix[k]||0)+num(n)}
+ return{b1:Object.keys(KS).map(k=>line(KS[k],...(by[k]||[0,0]))).join(''),b2:line('选方法',...m)+line('H₀ 和 Hₐ',...h)+line('选公式',...f),mx:Object.entries(mix).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>{const [a,b]=k.split(' → ');return`<li>${esc(a)}，选成了 ${esc(b)}（${n} 次）</li>`}).join('')}}
+function view(){const o={d:0,p:1,n:2},s=$('fs').value;return people().filter(p=>!s||p.st===s).sort((a,b)=>{const x=sortK==='st'?o[a.st]-o[b.st]:typeof a[sortK]==='number'?a[sortK]-b[sortK]:String(a[sortK]).localeCompare(String(b[sortK]),'zh-CN');return x*dir||a.name.localeCompare(b.name,'zh-CN')})}
+function draw(){const all=people(),d=all.filter(p=>p.st==='d'),s=all.filter(p=>p.r),v=view();$('big').innerHTML=[[`${d.length}/${all.length}`,'已完成 / 学生数'],[all.filter(p=>p.st==='p').length,'进行中'],[d.length?Math.round(d.reduce((t,p)=>t+p.sc,0)/d.length)+' 分':'暂无','已完成学生的平均分'],[d.length?Math.round(d.reduce((t,p)=>t+p.tot,0)/d.length)+' 题':'暂无','平均做多少题才完成']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('th').innerHTML='<tr>'+COL.map(([k,l])=>`<th aria-sort="${sortK===k?(dir>0?'ascending':'descending'):'none'}"><button data-s="${k}">${l}${sortK===k?(dir>0?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
+ $('tb').innerHTML=v.map((p,i)=>`<tr><td>${p.r?`<button class="lk" data-o="${esc(p.k)}" aria-expanded="${!!open[p.k]}">${esc(p.name)}</button>`:esc(p.name)}${p.odd?' <span class="tag">不在名单</span>':''}</td><td>${esc(lab(p.code))}</td><td>${TAG[p.st]}</td>${p.r?`<td><b>${p.sc}</b></td><td>${p.r.correct}/${p.tot}</td><td>${p.best}</td><td>${p.min} 分钟</td><td>${when(p.last)}</td>`:'<td></td><td></td><td></td><td></td><td></td>'}</tr>`+(open[p.k]&&p.r?`<tr class="dt"><td colspan="8">${detail(p)}</td></tr>`:'')).join('')||`<tr><td colspan="8">${cls.length?'还没有成绩。把班级码发给学生就行。':'先在下面新建一个班级。'}</td></tr>`;
+ const a=agg(s.map(p=>p.r));$('b1').innerHTML=a.b1;$('b2').innerHTML=a.b2;$('mx').innerHTML=a.mx?`<ul>${a.mx}</ul>`:'<p class="note">还没有数据。</p>';
+ $('cls').innerHTML=cls.map(c=>`<div><span class="s">${esc(c.label)}</span><b class="c">${esc(c.code)}</b>${c.active?'':'<span class="tag n">已停用</span>'}<button data-cp="${esc(c.code)}">复制</button><button data-ro="${esc(c.code)}">名单（${(c.roster||[]).length}）</button><button data-ac="${esc(c.code)}">${c.active?'停用':'启用'}</button>${open['r'+c.code]?`<form data-rf="${esc(c.code)}"><label>学生名单，一行一个<textarea rows="8">${esc((c.roster||[]).join('\n'))}</textarea></label><p class="note">填了名单，就能看到谁还没开始。学生填的姓名要和名单一致。</p><button class="go">保存名单</button></form>`:''}</div>`).join('')}
+function detail(p){const a=agg([p.r]);return`<div class="two"><div>${a.b1}</div><div>${a.b2}${a.mx?`<ul>${a.mx}</ul>`:''}</div></div>`+(p.all.length>1?`<p class="note">这个学生有 ${p.all.length} 份记录（换过设备或重新开始过），上面显示的是${p.r.done_at?'已完成的':'题数最多的'}一份。</p>`:'')+p.all.map(r=>`<p class="note">${when(r.created_at)} 开始，做对 ${r.correct}/${r.total}${r.done_at?'，'+when(r.done_at)+' 完成':''}　<button class="lk" data-d="${esc(r.id)}">${del===r.id?'确定删除，不能恢复':'删除这份'}</button></p>`).join('')}
+$('login').onsubmit=async e=>{e.preventDefault();say('');const {error}=await db.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});$('pw').value='';if(error)return say(/invalid/i.test(error.message)?'邮箱或密码不对。':'没连上服务器，请重试。');boot()};
+$('out').onclick=async()=>{await db.auth.signOut({scope:'local'});rows=[];cls=[];location.reload()};
+$('re').onclick=load;$('fc').onchange=$('fs').onchange=draw;
+$('th').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.s;dir=k===sortK?-dir:['sc','tot','best','min','last'].includes(k)?-1:1;sortK=k;draw()}};
+$('tb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){open[b.dataset.o]=!open[b.dataset.o];return draw()}const id=b.dataset.d;if(del!==id){del=id;return draw()}del='';const {error}=await db.from('mg_quiz_results').delete().eq('id',id);if(error)return say('删除失败，请重试。');load()};
+$('cls').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;if(x.cp){try{await navigator.clipboard.writeText(x.cp);b.textContent='已复制'}catch(_){b.textContent='请手动复制'}}else if(x.ro){open['r'+x.ro]=!open['r'+x.ro];draw()}else if(x.ac){const c=cls.find(c=>c.code===x.ac),{error}=await db.from('mg_quiz_classes').update({active:!c.active}).eq('code',c.code);if(error)return say('没有改成功，请重试。');load()}};
+$('cls').onsubmit=async e=>{e.preventDefault();const k=e.target.dataset.rf,l=[...new Set(e.target.querySelector('textarea').value.split(/[\n,，、;；]+/).map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean))].slice(0,200),{error}=await db.from('mg_quiz_classes').update({roster:l}).eq('code',k);if(error)return say('名单没有保存成功，请重试。');open['r'+k]=0;load()};
+$('add').onsubmit=async e=>{e.preventDefault();const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',code=[...crypto.getRandomValues(new Uint32Array(6))].map(n=>A[n%A.length]).join(''),{error}=await db.from('mg_quiz_classes').insert({code,label:$('cn').value.trim()});if(error)return say('新建失败，请重试。');$('cn').value='';load()};
+$('csv').onclick=()=>{const q=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},T={d:'已完成',p:'进行中',n:'未开始'},t=[['姓名','班级','状态','得分','做对','总题数','最长连对','用时（分钟）','完成时间','最后练习',...Object.values(KS).map(x=>x+' 正确率%')],...view().map(p=>[p.name,lab(p.code),T[p.st],...(p.r?[p.sc,p.r.correct,p.tot,p.best,p.min,when(p.r.done_at),when(p.last),...Object.keys(KS).map(k=>{const x=pair(p.r.detail&&p.r.detail.by,k);return x[1]?pc(...x):''})]:[])])].map(r=>r.map(q).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='AP统计_推断方法作业成绩.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e4)};
+boot().catch(()=>say('没连上服务器，请刷新重试。'))}
+</script></body></html>
