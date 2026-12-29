@@ -2,7 +2,7 @@
    更新课堂练习、作业本答案或新模拟器时，只需按下方格式在本文件追加条目。 */
 
 window.MG_REGULAR_STATS = {
-  updatedAt: '2026-12-26',
+  updatedAt: '2026-12-29',
 
   /**
    * 互动模拟器清单（按上线顺序或教学进度排列，最新可设 isNew: true）
@@ -255,6 +255,21 @@ window.MG_REGULAR_STATS = {
    * 3. 留空（href: ''）会自动显示「待上传」占位；填入路径后自动切换为「预览 / 下载」并点亮 Homework 标识。
    */
   materials: [
+    {
+      id: 'u5-5-classnotes',
+      unit: 'unit-5',
+      unitNum: 5,
+      date: '5.5',
+      kind: 'classwork',
+      titleEn: 'Conditional Probability and Independence',
+      titleZh: '条件概率与事件独立性',
+      desc: '用双向表计算条件概率，判断两个事件是否独立。',
+      uploadedOn: '2026-12-29',
+      files: [
+        { label: 'Classnotes', href: 'materials/classnote-5-5.pdf', version: 'a5c8fc1aef1b', download: 'Classnote 5.5 Conditional Probability and Independence.pdf', isHw: false, isAk: false },
+        { label: 'Homework', href: 'materials/homework-5-5.pdf', version: '2b847f8a0f80', download: 'HW 5.5 Conditional Probability and Independence.pdf', isHw: true, isAk: false }
+      ]
+    },
     {
       id: 'u5-4-classnotes',
       unit: 'unit-5',

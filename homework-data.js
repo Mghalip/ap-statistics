@@ -38,8 +38,6 @@ window.MG_AP_HOMEWORK = {
       titleEn: "Which Inference Procedure? Online Practice",
       titleZh: "Unit 3–4 推断方法选择 · 在线作业",
       desc: "先选方法，再选假设和公式 · 连对 10 题完成 · 导出成绩单 PDF 交给老师",
-      updated: true,
-      updatedLabel: "新作业 · 12/29",
       files: [],
       sim: {
         label: "在线练习",
@@ -65,8 +63,11 @@ window.MG_AP_HOMEWORK = {
       titleEn: "1225 U3 Test for sample mean",
       titleZh: "总体均值假设检验",
       desc: "单样本、双样本与配对 t 检验 · 25 道选择题",
+      updated: true,
+      updatedLabel: "答案更新 · 12/29",
       files: [
-        { label: "作业", href: "materials/homework/1225-u3-test-for-sample-mean.pdf", download: "1225 U3 Test for sample mean.pdf" }
+        { label: "作业", href: "materials/homework/1225-u3-test-for-sample-mean.pdf", download: "1225 U3 Test for sample mean.pdf" },
+        { label: "答案（AK）", href: "materials/homework/1225-u3-test-for-sample-mean-ak.pdf?v=7cdf4c93f483", download: "1225 U3 Test for sample mean_AK.pdf", isAk: true }
       ]
     },
     {
