@@ -21,7 +21,7 @@
  */
 
 window.MG_AP_HOMEWORK = {
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-29",
 
   units: [
     { id: "unit-3", title: "Unit 3", sub: "抽样分布与比例推断" },
@@ -33,13 +33,26 @@ window.MG_AP_HOMEWORK = {
     // Unit 3 · 抽样分布与比例推断
     {
       unit: "unit-3",
+      date: "12/29",
+      kind: "extra",
+      titleEn: "Which Inference Procedure? Online Practice",
+      titleZh: "Unit 3–4 推断方法选择 · 在线作业",
+      desc: "先选方法，再选假设和公式 · 连对 10 题完成 · 导出成绩单 PDF 交给老师",
+      updated: true,
+      updatedLabel: "新作业 · 12/29",
+      files: [],
+      sim: {
+        label: "在线练习",
+        primary: { text: "开始作业", href: "extras/inference-procedure-quiz.html" }
+      }
+    },
+    {
+      unit: "unit-3",
       date: "12/28",
       kind: "extra",
       titleEn: "Which Inference Procedure?",
       titleZh: "Unit 3–4 推断方法选择",
       desc: "10 道练习 · 5 道置信区间与 5 道假设检验",
-      updated: true,
-      updatedLabel: "新作业 · 12/28",
       files: [
         { label: "练习", href: "materials/homework/1228-u3-4-choosing-the-inference-procedure.pdf", download: "1228 U3-4 choosing the inference procedure.pdf" },
         { label: "答案（AK）", href: "materials/homework/1228-u3-4-choosing-the-inference-procedure-ak.pdf", download: "1228 U3-4 choosing the inference procedure_AK.pdf", isAk: true }

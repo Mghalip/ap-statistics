@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which inference procedure</title>
+<meta name="claude:search" content="Interactive AP Statistics homework quiz. For each word problem a student picks the inference procedure, then the formula in symbols; for tests, the hypotheses as well. Ten correct in a row completes the homework and gives a score report with a check code. Navy and pink, bilingual English and Chinese; similar to a Quizlet or flashcard drill.">
+<style>
+:root{color-scheme:light;--navy:#1E2A4A;--ink:#1E2A4A;--mute:#5d6584;--rose:#B8436A;--pink:#F4C3D0;--pale:#FBE3EA;--paper:#FFFBFC;--line:#E6D0D8;--ok:#1F6B55;--okbg:#DDF1EA;--gold:#F2C46B;
+--sans:"Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;--math:"Times New Roman",Times,"Liberation Serif",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-text-size-adjust:100%}
+.w{max-width:760px;margin:auto;padding:0 16px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;padding:8px 18px;font-weight:600}
+button.go{background:var(--navy);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+button:disabled{cursor:default}
+input{width:100%;min-height:46px;border:1.5px solid var(--navy);border-radius:10px;padding:8px 12px;background:#fff}
+h1,h2{line-height:1.15;margin:0}
+/* math */
+.m{font-family:var(--math);font-size:1.12em;white-space:nowrap;display:inline-flex;align-items:center;gap:.22em;line-height:1.25}
+.m i,.v{font-style:italic;font-family:var(--math)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-size:.92em}
+.fr>span{display:inline-flex;align-items:center;gap:.2em;padding:0 .25em}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding-bottom:.1em}
+.fr>span:last-child{padding-top:.12em}
+.sq{display:inline-flex;align-items:stretch}
+.sq svg{width:.6em;flex:none;overflow:visible}
+.sq>span{border-top:1.3px solid currentColor;padding:.12em .15em 0 .1em;display:inline-flex;align-items:center;gap:.2em}
+.hat{position:relative;font-style:italic;font-family:var(--math)}.hat::before{content:"^";position:absolute;left:0;right:0;top:-.5em;text-align:center;font-style:normal;font-size:.85em;line-height:1.4}
+.bar{font-style:italic;font-family:var(--math);border-top:1.2px solid currentColor;line-height:.95;display:inline-block}
+sub,sup{font-size:.68em;line-height:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--navy);color:#fff;padding:16px 0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:22px}
+nav{display:flex;gap:6px}
+nav button{min-height:44px;padding:4px 14px;border-color:transparent;background:transparent;color:#fff;font-size:15px}
+nav button[aria-current=true]{background:var(--pink);color:var(--navy)}
+#track{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:14px}
+#track b{height:30px;border-radius:7px;background:#38466f;color:#b9c1dc;display:grid;place-items:center;font-size:14px;transition:background .25s}
+#track b.on{background:var(--gold);color:var(--navy)}
+#tl{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:8px;color:#dfe3f1}
+</style>
+<header><div class="w"><div class="top"><h1>Which inference procedure?</h1>
+<nav id="nav" hidden><button data-go="practice" id="nP">练习</button><button data-go="hw" id="nH">作业</button><button data-go="report" id="nR">成绩单</button></nav></div>
+<div id="track" aria-hidden="true"></div><div id="tl" aria-live="polite"></div></div></header>
+
+<style>
+main.w{padding-top:22px;padding-bottom:48px}
+#start h2{font-size:30px;margin-bottom:10px}
+#start form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+label{font-weight:600;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.row button{flex:1 1 200px}
+#start ol{padding-left:22px;margin:0}
+#start li{margin:5px 0}
+.err{color:var(--rose);font-weight:600;grid-column:1/-1;margin:0}
+@media(max-width:480px){#start form{grid-template-columns:1fr}header h1{font-size:20px}nav button{padding:4px 11px}}
+</style>
+<main class="w">
+<section id="start"><h2>连对 10 题，作业完成</h2>
+<ol><li>每题两步：先选<b>方法</b>，再选<b>公式</b>。检验题还要选对 <b>H₀ 和 Hₐ</b>。</li><li>两步都一次选对，才算对 1 题。</li><li>错一步，连对数回到 0。错过的方法很快会再出现。</li><li>还不熟就先进「练习」，有提示和公式表，不计分。</li></ol>
+<form id="f"><label>姓名 Name<input id="nm" autocomplete="off" maxlength="40"></label><label>班级 Class<input id="cl" autocomplete="off" maxlength="20"></label>
+<p class="err" id="fe" hidden>请先填姓名和班级，成绩单上要用。</p>
+<div class="row"><button type="submit" class="go" id="bH">开始作业</button><button type="button" id="bP">先练习一下</button></div></form></section>
+
+<style>
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-bottom:6px}
+#stem{font-size:18px;line-height:1.6;margin:0 0 12px}
+.tb{overflow-x:auto;margin:0 0 12px}
+.tb table{border-collapse:collapse;font-size:15px;background:#fff}
+.tb td,.tb th{border:1px solid var(--line);padding:5px 9px;text-align:center}
+.tb th{background:var(--pale);text-align:left;white-space:nowrap}
+@media(max-width:560px){.tb table{font-size:14px}.tb td{padding:4px 5px}.tb th{white-space:normal;padding:4px 6px}}
+.step{font-size:17px;margin:18px 0 8px;font-weight:700}
+.op{display:grid;gap:9px}
+.op button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font-weight:500;border-color:#c9bfcf;padding:10px 14px;min-height:52px}
+.op button>b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:14px}
+.op button>span{overflow-x:auto;overflow-y:hidden;flex:1;padding:7px 0 3px}
+.op button:not(:disabled):hover{border-color:var(--navy);background:#fff7f9}
+.op .y{border-color:var(--ok);background:var(--okbg)}.op .y>b{background:var(--ok);color:#fff}
+.op .n{border-color:var(--rose);background:var(--pale)}.op .n>b{background:var(--rose);color:#fff}
+.op .dim{opacity:.55}
+.pv{display:block;margin-top:7px}
+.fb{border-radius:12px;padding:12px 16px;margin:12px 0;background:var(--okbg)}
+.fb.bad{background:var(--pale)}
+.fb p{margin:3px 0}.fb strong{font-size:17px}
+.fb .sc{overflow-x:auto;overflow-y:hidden;padding:7px 0 4px}
+.sm{display:flex;flex-wrap:wrap;gap:4px 18px}.sm .m{flex-wrap:wrap}
+.hy{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:9px}
+.op button>span>.m{padding-top:4px}
+#next{width:100%;margin-top:6px}
+details{border:1.5px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;padding:0 14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details ul{margin:0 0 12px;padding-left:20px}
+.fs{display:grid;gap:0;margin-bottom:10px}
+.fs div{padding:10px 0;border-top:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
+.fs div>p{margin:0 0 6px;font-weight:600}
+.fs .m{margin:7px 22px 4px 0}
+</style>
+<section id="play" hidden><div class="meta"><span id="qn"></span><span>All conditions for inference are met.</span></div>
+<p id="stem"></p><div class="tb" id="tb"></div>
+<div id="hint"></div>
+<p class="step">1. 选方法 Procedure</p><div class="op" id="o1"></div><div id="f1" aria-live="polite"></div>
+<div id="s2" hidden><p class="step" id="h2"></p><div class="op" id="o2"></div><div id="f2" aria-live="polite"></div></div>
+<button class="go" id="next" hidden>下一题</button>
+<details id="sheet" hidden><summary>公式表 Formula sheet</summary><div class="fs" id="fs"></div></details></section>
+
+<style>
+#report h2{font-size:28px}
+#pbox{background:var(--pale);border-radius:12px;padding:14px;margin:14px 0}#pimg{display:block;width:100%;max-width:560px;margin:0 auto 12px;border:1px solid var(--line);background:#fff}#pmsg{margin:10px 0 0;font-size:14px}
+.big{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:10px;margin:16px 0}
+.big div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.big div:first-child{background:var(--navy);color:#fff;border:0}
+.big b{display:block;font-size:30px;line-height:1.15}
+.big span{font-size:14px}
+.br{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.br i{display:block;height:16px;border-radius:5px;background:var(--pale);overflow:hidden}
+.br i>u{display:block;height:100%;background:var(--navy)}
+.br em{font-style:normal;text-align:right}
+.code{font:700 20px/1.3 Menlo,Consolas,monospace;background:var(--pale);border-radius:10px;padding:12px 14px;margin:14px 0;overflow-wrap:anywhere}
+.code small{display:block;font:500 14px/1.5 var(--sans)}
+#vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:14px}
+#vf label:nth-child(3),#vf button,#vf p{grid-column:1/-1}#vf p{margin:0;font-weight:600}
+h3{margin:22px 0 6px;font-size:18px}
+@media(max-width:560px){.big{grid-template-columns:1fr 1fr}.br{grid-template-columns:146px 1fr 44px}}
+</style>
+<section id="report" hidden><h2 id="rh"></h2><p id="rw"></p><div class="big" id="big"></div><div id="code"></div>
+<div class="row"><button class="go" id="pvw" aria-expanded="false">预览并导出 PDF</button><button id="copy">复制文字成绩</button><button id="again">重新开始作业</button></div>
+<p id="cf" hidden class="err"></p>
+<div id="pbox" hidden><img id="pimg" alt="成绩单预览，一页 A4"><div class="row"><button class="go" id="pdf">导出 PDF</button><button id="pcl">关闭预览</button></div><p id="pmsg" aria-live="polite">在微信里导不出来的话，长按图片保存，或用手机浏览器打开本页再导出。</p></div>
+<h3>每种情况的正确率</h3><div id="bars"></div><h3>每一步的正确率</h3><div id="bars2"></div><div id="mix"></div>
+<details><summary>老师核对完成码 Teacher check</summary><form id="vf"><label>姓名<input id="vn" autocomplete="off"></label><label>班级<input id="vc" autocomplete="off"></label><label>完成码<input id="vk" autocomplete="off" autocapitalize="characters"></label><button class="go">核对</button><p id="vr" aria-live="polite"></p></form></details></section>
+</main>
+<script>
+/* ===== settings the teacher may change ===== */
+const TARGET=10, SALT='mgstat26';
+/* ===== numbers ===== */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],rd=(x,k=3)=>{const f=10**k;return Math.sign(x)*Math.round(Math.abs(x)*f+1e-9)/f},
+fx=(x,k=3)=>rd(x,k).toFixed(k).replace('-','−'),
+nu=x=>String(rd(x,4)).replace('-','−'),
+shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(0,--i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function lg(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function ib(x,a,b,fl){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));if(!fl&&x>=(a+1)/(a+b+2))return 1-ib(1-x,b,a,1);
+ let c=1,d=1-(a+b)*x/(a+1);d=1/d;let h=d;for(let m=1;m<300;m++){let q=m*(b-m)*x/((a-1+2*m)*(a+2*m));d=1/(1+q*d);c=1+q/c;h*=d*c;q=-(a+m)*(a+b+m)*x/((a+2*m)*(a+1+2*m));d=1/(1+q*d);c=1+q/c;const e=d*c;h*=e;if(Math.abs(e-1)<1e-12)break}return bt*h/a}
+const upT=(t,v)=>{const p=.5*ib(v/(v+t*t),v/2,.5);return t>=0?p:1-p},upZ=z=>upT(z,1e7);
+const inv=(up,p)=>{let a=0,b=80;for(let i=0;i<90;i++){const m=(a+b)/2;up(m)>p?a=m:b=m}return a};
+const zs=C=>({90:1.645,95:1.96,99:2.576})[C],ts=(C,v)=>inv(t=>upT(t,v),(1-C/100)/2);
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const welch=(s,n,t,m)=>{const a=s*s/n,b=t*t/m;return(a+b)**2/(a*a/(n-1)+b*b/(m-1))};
+/* ===== math markup ===== */
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,
+S=a=>`<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-label="square root"><path d="M0 12 L2.5 10.5 L5.5 19.5 L10 .3" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg><span>${a}</span></span>`,
+I=(a,s)=>`<span><i>${a}</i>${s?`<sub>${s}</sub>`:''}</span>`,H=s=>`<span><span class="hat">p</span>${s?`<sub>${s}</sub>`:''}</span>`,X=s=>`<span><span class="bar">x</span>${s?`<sub>${s}</sub>`:''}</span>`,
+I2=(a,s)=>`<span><i>${a}</i><sub>${s}</sub><sup>2</sup></span>`,M=a=>`<span class="m">${a}</span>`,q2=a=>`<span>${a}<sup>2</sup></span>`,Zs=`<span><i>z</i>*</span>`,Ts=`<span><i>t</i>*</span>`;
+/* ===== the 7 settings ===== */
+const par={p1:'<i class="v">p</i>',p2:'<i class="v">p</i><sub>1</sub> − <i class="v">p</i><sub>2</sub>',mz:'<i class="v">μ</i>',mt:'<i class="v">μ</i>',dz:'<i class="v">μ</i><sub>1</sub> − <i class="v">μ</i><sub>2</sub>',dt:'<i class="v">μ</i><sub>1</sub> − <i class="v">μ</i><sub>2</sub>',pd:'<i class="v">μ</i><sub>diff</sub>'},
+lead={p1:'one-sample z',p2:'two-sample z',mz:'one-sample z',mt:'one-sample t',dz:'two-sample z',dt:'two-sample t',pd:'paired t'},
+zhs={p1:'一个比例',p2:'两个比例',mz:'一个均值，σ 已知',mt:'一个均值，σ 未知',dz:'两个均值，σ 已知',dt:'两个均值，σ 未知',pd:'配对数据'},
+KS=Object.keys(par),
+nameOf=(s,k)=>lead[s].replace(/([zt])$/,'<i class="v">$1</i>')+(k==='i'?'-interval':' test')+' for '+par[s],
+plain=(s,k)=>lead[s]+(k==='i'?'-interval':' test')+' for '+par[s].replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,''),
+near={p1:['p2','mz','mt'],p2:['p1','dz','dt'],mz:['mt','mt','p1','dz'],mt:['mz','mz','pd','dt'],dz:['dt','dt','mz','p2'],dt:['pd','pd','dz','p2'],pd:['dt','dt','dz']};
+/* ===== contexts ===== */
+const CX={
+p1:[['students at a large high school','have a part-time job','有没有兼职'],['adults in a large city','exercise every day','是否每天运动'],['subscribers to a streaming service','watch a show every day','是否每天看剧'],['customers of a coffee chain','bring their own cup','是否自带杯子'],['drivers in a certain state','use a phone while driving','开车时是否用手机'],['teachers in a large district','walk to work','是否步行上班']],
+p2:[['At a very large school','juniors','seniors','use a paper planner','是否用纸质日程本'],['In a large city','bus riders','subway riders','read during the trip','路上是否阅读'],['At a large company','day-shift workers','night-shift workers','drink coffee every day','是否每天喝咖啡'],['In a large country','teenagers','adults','sleep at least 8 hours a night','是否睡够 8 小时'],['At a large university','math majors','art majors','own a tablet','有没有平板电脑']],
+m1:[['students at a large school','commute time','minutes',28,7,'通勤时间'],['adults in a large city','daily screen time','minutes',190,34,'屏幕时间'],['apples from a large orchard','weight','grams',152,13,'苹果重量'],['batteries of a certain brand','lifetime','hours',41,5,'电池寿命'],['orders at a large restaurant','waiting time','minutes',18,4,'等候时间'],['light bulbs from a factory','brightness','lumens',805,22,'灯泡亮度']],
+m2:[['At a very large school','juniors','seniors','weekly study time','hours',14,3,'学习时间'],['At a large hospital','day-shift nurses','night-shift nurses','nightly sleep time','minutes',410,38,'睡眠时间'],['In a large city','bus riders','car drivers','commute time','minutes',36,8,'通勤时间'],['At a large farm','red apples','green apples','weight','grams',155,12,'苹果重量'],['In a large factory','rods from machine 1','rods from machine 2','length','millimeters',246,6,'金属杆长度']],
+pd:[['students at a large school','take a math test before and after using a practice program','After','Before','score','points',74,7,5,'测验分数'],['runners from a large running club','run 800 meters twice, once in old shoes and once in new shoes, in random order','Old shoes','New shoes','time','seconds',150,8,5,'跑步时间'],['adults from a large city','have their resting heart rate measured before and after a two-month walking program','Before','After','heart rate','beats per minute',76,6,4,'静息心率'],['typists at a large company','type the same text on two keyboards, in random order','Keyboard A','Keyboard B','typing speed','words per minute',68,9,4,'打字速度'],['cars from a large rental company','are driven on the same route twice, once with fuel A and once with fuel B, in random order','Fuel A','Fuel B','gas mileage','miles per gallon',31,4,2,'油耗']]};
+const last={};
+const ctx=k=>{let i;do i=R(0,CX[k].length-1);while(i===last[k]);last[k]=i;return CX[k][i]};
+const tw=w=>w.replace(/\ba (?:large |certain )?(?=[a-z ]+$)/,'this '),lo=x=>x[0].toLowerCase()+x.slice(1);
+const side=()=>pick(['>','<','≠']),cap=s=>s[0].toUpperCase()+s.slice(1);
+const Pv=(L,sd,v)=>{const l=L==='z'?'Z':'t',d=v?`, df = ${v}`:'';return '<span>'+(sd==='≠'?`2<i>P</i>(<i>${l}</i> ≥ |<i>${L}</i>|)${d}`:`<i>P</i>(<i>${l}</i> ${sd==='>'?'≥':'≤'} <i>${L}</i>)${d}`)+'</span>'};
+const flip={'>':'<','<':'>','≠':'>'};
+const pval=(up,t,sd)=>sd==='>'?up(t):sd==='<'?up(-t):2*up(Math.abs(t));
+const alt={'>':'greater than','<':'less than','≠':'different from'};
+const fz=p=>p<.0005?'P-value < 0.001':'P-value = '+fx(p);
+const ops={'>':'>','<':'<','≠':'≠'};
+/* make(setting,kind) -> question; every option is numeric; first option is correct */
+function make(s,k){for(let g=0;g<4000;g++){const q=(s==='p1'?mkP1:s==='p2'?mkP2:s==='pd'?mkPd:s[0]==='m'?mkM:mkD)(s,k);if(q&&new Set(q.o).size===4)return{s,k,...q}}throw Error('make '+s+k)}
+const T=(stat,pv)=>M(stat)+`<span class="pv">P-value = ${M(pv)}</span>`;
+const eq=(l,x)=>`<i>${l}</i> = ${x}`;
+function mkP1(s,k){const c=ctx('p1'),n=pick([100,120,140,160,180,200,240,300]),p=R(5,16)*.05,x=Math.round(n*p),ph=nu(p),C=pick([90,95,99]),z=zs(C),pq=(a)=>`${nu(a)}(${nu(1-a)})`;
+ const sum=[`${H()} = ${x}/${n} = ${ph}`,`<i>n</i> = ${n}`];
+ if(k==='i'){const m=z*Math.sqrt(p*(1-p)/n);return{zh:c[2],C,stem:`In a random sample of ${n} ${c[0]}, ${x} ${c[1]}. Construct a ${C}% confidence interval for the proportion of all ${tw(c[0])} who ${c[1]}.`,sum:[...sum,`${Zs} = ${fx(z)}`],
+  o:[`${ph} ± ${fx(z)} ${S(F(pq(p),n))}`,`${ph} ± ${S(F(pq(p),n))}`,`${ph} ± ${fx(z)} ${F(pq(p),n)}`,`${ph} ± ${fx(z)} ${F(ph,S(n))}`].map(M),
+  why:['','少乘了临界值 z*。','p̂(1 − p̂)/n 要开根号。','比例的标准误是 √(p̂(1 − p̂)/n)，不是 p̂/√n。'],
+  ans:`(${fx(p-m)}, ${fx(p+m)})`,calc:`1-PropZInt (x = ${x}, n = ${n}, C-Level = ${C/100})`}}
+ const h=side(),p0=rd(p+pick([-1,1])*pick([.04,.05,.06,.07,.08]),2),t=(p-p0)/Math.sqrt(p0*(1-p0)/n);if(p0<.15||p0>.85||(h==='>'&&t<0)||(h==='<'&&t>0)||Math.abs(p0*(1-p0)-p*(1-p))<.001)return;
+ const st=(v)=>eq('z',F(`${ph} − ${nu(p0)}`,v));
+ return{zh:c[2],h,v0:nu(p0),sv:ph,stem:`A report claims that ${nu(p0*100)}% of all ${c[0]} ${c[1]}. In a random sample of ${n} ${tw(c[0])}, ${x} ${c[1]}. At the α = 0.05 level, is there convincing evidence that the true proportion is ${alt[h]} ${nu(p0)}?`,sum:[...sum,`${I('p','0')} = ${nu(p0)}`],
+  o:[T(st(S(F(pq(p0),n))),Pv('z',h)),T(st(S(F(pq(p),n))),Pv('z',h)),T(st(S(F(pq(p0),n))),Pv('z',flip[h])),T(st(F(S(pq(p0)),n)),Pv('z',h))],
+  why:['','检验的标准误用 H₀ 里的 p₀，不用 p̂。',tail(h),'n 也要在根号里面。'],ans:`z = ${fx(t)}, ${fz(pval(upZ,t,h))}`,calc:`1-PropZTest (p₀ = ${nu(p0)}, x = ${x}, n = ${n}, prop ${h} p₀)`}}
+const tail=h=>h==='≠'?'different from 是双侧检验，P-value 要乘 2。':h==='>'?'greater than 看右尾，用 ≥。':'less than 看左尾，用 ≤。';
+const cmp=h=>h==='>'?'greater for':h==='<'?'less for':'different for';
+function mkP2(s,k){const c=ctx('p2'),n=pick([100,120,140,160,200]),m=pick([100,120,150,160,180,200]),a=R(5,16)*.05,b=R(5,16)*.05,x=n*a,y=m*b,d=rd(a-b,2);if(Math.abs(d)<.04||Math.abs(d)>.16||Math.abs(y-Math.round(y))>1e-6||Math.abs(a+b-1)<.01)return;
+ const X1=Math.round(x),Y1=Math.round(y),pc=(X1+Y1)/(n+m),P=rd(pc),C=pick([90,95,99]),z=zs(C),pq=a=>`${nu(a)}(${nu(1-a)})`,A=nu(a),B=nu(b),D=`${A} − ${B}`,un=S(`${F(pq(a),n)} + ${F(pq(b),m)}`),mi=S(`${F(pq(a),n)} − ${F(pq(b),m)}`),po=S(`${F(pq(P),n)} + ${F(pq(P),m)}`);
+ const base=`${c[0]}, independent random samples of ${n} ${c[1]} and ${m} ${c[2]} are selected. Of these, ${X1} of the ${c[1]} and ${Y1} of the ${c[2]} ${c[3]}. `,sum=[`${H(1)} = ${A}`,`${H(2)} = ${B}`,`${H('C')} = ${fx(pc)}`,`${I('n',1)} = ${n}`,`${I('n',2)} = ${m}`];
+ if(k==='i'){const e=z*Math.sqrt(a*(1-a)/n+b*(1-b)/m);return{zh:c[4],C,stem:base+`Construct a ${C}% confidence interval for the difference (${c[1]} − ${c[2]}) in the proportions of all ${c[1]} and all ${c[2]} who ${c[3]}.`,sum:[...sum,`${Zs} = ${fx(z)}`],
+  o:[`(${D}) ± ${fx(z)} ${un}`,`(${D}) ± ${fx(z)} ${po}`,`(${D}) ± ${fx(z)} ${mi}`,`(${D}) ± ${un}`].map(M),why:['','区间不合并，各用各的 p̂₁ 和 p̂₂。只有检验才用 p̂c。','根号里永远是加号，方差要相加。','少乘了临界值 z*。'],
+  ans:`(${fx(d-e)}, ${fx(d+e)})`,calc:`2-PropZInt (x1 = ${X1}, n1 = ${n}, x2 = ${Y1}, n2 = ${m}, C-Level = ${C/100})`}}
+ const h=side(),t=d/Math.sqrt(pc*(1-pc)*(1/n+1/m));if((h==='>'&&d<0)||(h==='<'&&d>0))return;const st=v=>eq('z',F(D,v));
+ return{zh:c[4],h,stem:base+`At the α = 0.05 level, is there convincing evidence that the proportion who ${c[3]} is ${cmp(h)} all ${c[1]} ${h==='≠'?'and':'than for'} all ${c[2]}?`,sum,
+  o:[T(st(po),Pv('z',h)),T(st(un),Pv('z',h)),T(st(po),Pv('z',flip[h])),T(st(S(`${F(pq(P),n)} − ${F(pq(P),m)}`)),Pv('z',h))],why:['','H₀ 说两个比例相等，所以检验要合并，用 p̂c。',tail(h),'根号里永远是加号，方差要相加。'],
+  ans:`z = ${fx(t)}, ${fz(pval(upZ,t,h))}`,calc:`2-PropZTest (x1 = ${X1}, n1 = ${n}, x2 = ${Y1}, n2 = ${m}, p1 ${h==='≠'?'≠':h} p2)`}}
+const gen=(n,m,s)=>Array.from({length:n},()=>Math.round(m+s*(Math.random()+Math.random()+Math.random()+Math.random()-2)*1.7));
+function mkM(s,k){const c=ctx('m1'),z=s==='mz',raw=Math.random()<.4,[who,v,u,mu,sg]=c,C=pick([90,95,99]);let n,xb,sx,d;
+ if(raw){n=R(8,12);d=gen(n,mu+(Math.random()-.5)*sg*.9,sg);xb=mean(d);sx=sd(d)}else{n=z?R(15,60):R(20,60);xb=rd(mu+(Math.random()-.5)*sg*.8,1);sx=rd(sg*(.8+Math.random()*.4),1)}
+ const sig=z?sg:sx;if(!(sig>.5))return;const xs=nu(rd(xb,3)),ss=nu(rd(sig,3)),df=n-1,cz=zs(C),ct=ts(C,df),L=z?'z':'t',se=sig/Math.sqrt(n);
+ const known=z?`The ${v} of ${who} is Normally distributed with a known population standard deviation of ${sg} ${u}. `:'';
+ const data=raw?`The ${v}s, in ${u}, of a random sample of ${n} ${z?tw(who):who} are shown. `.replace('brightnesss','brightness values'):`A random sample of ${n} ${z?tw(who):who} has a mean ${v} of ${xs} ${u}${z?'':` and a standard deviation of ${ss} ${u}`}. `;
+ const sum=[`${X()} = ${xs}`,z?`<i>σ</i> = ${ss}`:`<i>s</i> = ${ss}`,`<i>n</i> = ${n}`],tab=raw?[[cap(v),d]]:null,res={zh:c[5],raw,tab};
+ if(k==='i'){const cr=z?cz:ct,o=z?ct:cz;return{...res,C,stem:known+data+`Construct a ${C}% confidence interval for the mean ${v} of all ${tw(who)}.`,sum:[...sum,`${Zs} = ${fx(cz)}`,`${Ts} = ${fx(ct)} (df = ${df})`],
+  o:[`${xs} ± ${fx(cr)} ${F(ss,S(n))}`,`${xs} ± ${fx(o)} ${F(ss,S(n))}`,`${xs} ± ${fx(cr)} ${F(ss,n)}`,`${xs} ± ${fx(cr)}(${ss})`].map(M),
+  why:['',z?'总体 σ 已知，临界值用 z*。':'σ 未知，用样本的 s，临界值要用 t*。','分母是 √n，不是 n。','少除以 √n。'],ans:`(${fx(xb-cr*se)}, ${fx(xb+cr*se)}) ${u}`,
+  calc:z?(raw?`L1 → ZInterval (Data, σ = ${sg}, List: L1, C-Level = ${C/100})`:`ZInterval (Stats, σ = ${sg}, x̄ = ${xs}, n = ${n}, C-Level = ${C/100})`):(raw?`L1 → TInterval (Data, List: L1, C-Level = ${C/100})`:`TInterval (Stats, x̄ = ${xs}, Sx = ${ss}, n = ${n}, C-Level = ${C/100})`)}}
+ const h=side(),m0=mu,t=(xb-m0)/se;if((h==='>'&&t<.5)||(h==='<'&&t>-.5)||Math.abs(t)<.5||Math.abs(t)>4)return;const st=(l,b)=>eq(l,F(`${xs} − ${m0}`,b)),up=z?upZ:x=>upT(x,df),v1=z?0:df;
+ return{...res,h,v0:String(m0),sv:xs,stem:known+data+`At the α = 0.05 level, is there convincing evidence that the mean ${v} of all ${tw(who)} is ${alt[h]} ${m0} ${u}?`,sum:[...sum,`${I('μ','0')} = ${m0}`,...(z?[]:[`df = ${df}`])],
+  o:[T(st(L,F(ss,S(n))),Pv(L,h,v1)),T(st(z?'t':'z',F(ss,S(n))),Pv(z?'t':'z',h,z?df:0)),T(st(L,F(ss,S(n))),Pv(L,flip[h],v1)),T(st(L,F(ss,n)),Pv(L,h,v1))],
+  why:['',z?'总体 σ 已知，用 z，不用 t。':'σ 未知，用样本的 s，所以是 t，并且要写 df。',tail(h),'分母是 √n，不是 n。'],ans:`${L} = ${fx(t)}, ${z?'':`df = ${df}, `}${fz(pval(up,t,h))}`,
+  calc:(raw?'L1 → ':'')+(z?`Z-Test (${raw?'Data':'Stats'}, μ₀ = ${m0}, σ = ${sg}, ${raw?'List: L1':`x̄ = ${xs}, n = ${n}`}, μ ${h} μ₀)`:`T-Test (${raw?'Data':'Stats'}, μ₀ = ${m0}, ${raw?'List: L1':`x̄ = ${xs}, Sx = ${ss}, n = ${n}`}, μ ${h} μ₀)`)}}
+function mkD(s,k){const c=ctx('m2'),[loc,A,B,v,u,mu,sg]=c,z=s==='dz',raw=!z&&Math.random()<.5,C=pick([90,95,99]);let n,m,a,b,sa,sb,da,db;
+ if(raw){n=m=R(7,9);da=gen(n,mu+(Math.random()-.5)*sg*2.4,sg);db=gen(m,mu,sg);a=mean(da);b=mean(db);sa=sd(da);sb=sd(db)}else{n=R(30,60);m=R(30,60);if(n===m)m++;a=rd(mu+(Math.random()-.5)*sg*1.3,1);b=mu;b=rd(mu-.1*R(0,9),1);sa=rd(sg*(.85+Math.random()*.4),1);sb=rd(sg*(.75+Math.random()*.4),1)}
+ if(Math.abs(sa-sb)<.05||sa<.5||sb<.5)return;const f=x=>nu(rd(x,3)),v2=sa*sa/n+sb*sb/m,se=Math.sqrt(v2),df=welch(sa,n,sb,m),d=a-b,t=d/se;if(Math.abs(t)<.6||Math.abs(t)>4)return;
+ const D=`${f(a)} − ${f(b)}`,ok=S(`${F(q2(f(sa)),n)} + ${F(q2(f(sb)),m)}`),mi=S(`${F(q2(f(sa)),n)} − ${F(q2(f(sb)),m)}`),ns=S(`${F(f(sa),n)} + ${F(f(sb),m)}`),L=z?'z':'t',cz=zs(C),ct=ts(C,df),dd=fx(df,2),w=z?'σ':'s';
+ const base=`${loc}, independent random samples of ${n} ${A} and ${m} ${B} are selected. `+(raw?`The ${v}s, in ${u}, are shown. `:`The mean ${v} is ${f(a)} ${u} for the ${A} and ${f(b)} ${u} for the ${B}. `+(z?`The population standard deviations are known to be ${f(sa)} ${u} for all ${A} and ${f(sb)} ${u} for all ${B}. `:`The sample standard deviations are ${f(sa)} ${u} and ${f(sb)} ${u}. `));
+ const sum=[`${X(1)} = ${f(a)}`,`${X(2)} = ${f(b)}`,`${I(w,1)} = ${f(sa)}`,`${I(w,2)} = ${f(sb)}`,`${I('n',1)} = ${n}`,`${I('n',2)} = ${m}`],res={zh:c[7],raw,tab:raw?[[cap(A),da],[cap(B),db]]:null},lb=raw?'Data, L1, L2':z?`Stats, σ1 = ${f(sa)}, σ2 = ${f(sb)}, x̄1 = ${f(a)}, n1 = ${n}, x̄2 = ${f(b)}, n2 = ${m}`:`Stats, x̄1 = ${f(a)}, Sx1 = ${f(sa)}, n1 = ${n}, x̄2 = ${f(b)}, Sx2 = ${f(sb)}, n2 = ${m}`;
+ if(k==='i'){const cr=z?cz:ct,o=z?ct:cz;return{...res,C,stem:base+`Construct a ${C}% confidence interval for the difference (${A} − ${B}) in the mean ${v} of all ${A} and all ${B}.`,sum:[...sum,`${Zs} = ${fx(cz)}`,`${Ts} = ${fx(ct)} (df = ${dd})`],
+  o:[`(${D}) ± ${fx(cr)} ${ok}`,`(${D}) ± ${fx(o)} ${ok}`,`(${D}) ± ${fx(cr)} ${mi}`,`(${D}) ± ${fx(cr)} ${ns}`].map(M),why:['',z?'两个总体 σ 都已知，临界值用 z*。':'σ 未知，用样本的 s，临界值要用 t*。','根号里永远是加号，方差要相加。',`根号里要用 ${w}²，别忘了平方。`],
+  ans:`(${fx(d-cr*se)}, ${fx(d+cr*se)}) ${u}`,calc:`${z?'2-SampZInt':'2-SampTInt'} (${lb}, C-Level = ${C/100}${z?'':', Pooled: No'})`}}
+ const h=side();if((h==='>'&&d<0)||(h==='<'&&d>0))return;const st=(l,x)=>eq(l,F(D,x)),v1=z?0:dd;
+ return{...res,h,stem:base+`At the α = 0.05 level, is there convincing evidence that the mean ${v} is ${cmp(h)} all ${A} ${h==='≠'?'and':'than for'} all ${B}?`,sum:[...sum,...(z?[]:[`df = ${dd}`])],
+  o:[T(st(L,ok),Pv(L,h,v1)),T(st(L,ns),Pv(L,h,v1)),T(st(L,ok),Pv(L,flip[h],v1)),T(st(L,mi),Pv(L,h,v1))],why:['',`根号里要用 ${w}²，别忘了平方。`,tail(h),'根号里永远是加号，方差要相加。'],
+  ans:`${L} = ${fx(t)}, ${z?'':`df = ${dd}, `}${fz(pval(z?upZ:x=>upT(x,df),t,h))}`,calc:`${z?'2-SampZTest':'2-SampTTest'} (${lb}, μ1 ${h} μ2${z?'':', Pooled: No'})`}}
+function mkPd(s,k){const c=ctx('pd'),[who,did,A,B,v,u,mu,sg,dl]=c,n=R(7,9),y=gen(n,mu,sg),df0=gen(n,dl*(.3+Math.random()*.6)*(pick([1,1,-1])),dl*.8),x=y.map((q,i)=>q+df0[i]),d=mean(df0),s1=sd(df0);if(!(s1>.6))return;
+ const t=d/(s1/Math.sqrt(n)),C=pick([90,95,99]),cz=zs(C),df=n-1,ct=ts(C,df),f=q=>nu(rd(q,3)),se=s1/Math.sqrt(n);if(Math.abs(t)<.7||Math.abs(t)>7)return;
+ const two=S(`${F(q2(f(sd(x))),n)} + ${F(q2(f(sd(y))),n)}`),base=`A random sample of ${n} ${who} ${did}. The ${v}s, in ${u}, are shown. `.replace('gas mileages','gas mileage values'),res={zh:c[9],raw:1,tab:[[A,x],[B,y]],pair:1};
+ const sum=[`${A}: ${X(1)} = ${f(mean(x))}, ${I('s',1)} = ${f(sd(x))}`,`${B}: ${X(2)} = ${f(mean(y))}, ${I('s',2)} = ${f(sd(y))}`,`Difference (${A} − ${B}): ${X('diff')} = ${f(d)}, ${I('s','diff')} = ${f(s1)}`,`<i>n</i> = ${n}`];
+ const set=`L1 = ${A}, L2 = ${B}, L3 = L1 − L2 → `;
+ if(k==='i')return{...res,C,stem:base+`Construct a ${C}% confidence interval for the mean difference (${lo(A)} − ${lo(B)}) in ${v} for all ${tw(who)}.`,sum:[...sum,`${Zs} = ${fx(cz)}`,`${Ts} = ${fx(ct)} (df = ${df})`],
+  o:[`${f(d)} ± ${fx(ct)} ${F(f(s1),S(n))}`,`${f(d)} ± ${fx(ct)} ${two}`,`${f(d)} ± ${fx(cz)} ${F(f(s1),S(n))}`,`${f(d)} ± ${fx(ct)} ${F(f(s1),n)}`].map(M),why:['','这是两个独立样本的标准误。配对数据只用差的 s_diff。','σ 未知，用样本的 s，临界值要用 t*。','分母是 √n，不是 n。'],
+  ans:`(${fx(d-ct*se)}, ${fx(d+ct*se)}) ${u}`,calc:set+`TInterval (Data, List: L3, C-Level = ${C/100})`};
+ const h=side();if((h==='>'&&d<0)||(h==='<'&&d>0))return;const st=b=>eq('t',F(`${f(d)} − 0`,b)),al={'>':'greater than 0','<':'less than 0','≠':'different from 0'}[h];
+ return{...res,h,stem:base+`At the α = 0.05 level, is there convincing evidence that the true mean difference (${lo(A)} − ${lo(B)}) in ${v} is ${al} for all ${tw(who)}?`,sum:[...sum,`df = ${df}`],
+  o:[T(st(F(f(s1),S(n))),Pv('t',h,df)),T(st(two),Pv('t',h,df)),T(st(F(f(s1),S(n))),Pv('t',flip[h],df)),T(st(F(f(s1),n)),Pv('t',h,df))],why:['','这是两个独立样本的标准误。配对数据只用差的 s_diff。',tail(h),'分母是 √n，不是 n。'],
+  ans:`t = ${fx(t)}, df = ${df}, ${fz(pval(q=>upT(q,df),t,h))}`,calc:set+`T-Test (Data, μ₀ = 0, List: L3, μ ${h} μ₀)`}}
+/* ===== general formulas ===== */
+const G=(()=>{const c=(e,s)=>`${e} ± ${s}`,q=(l,t,b)=>eq(l,F(t,b)),pq=x=>`${x}(1 − ${x})`,p0=I('p','0'),m0=I('μ','0'),n1=I('n',1),n2=I('n',2),dp=`${H(1)} − ${H(2)}`,dx=`${X(1)} − ${X(2)}`,n=I('n');
+return{p1:{i:c(H(),Zs+S(F(pq(H()),n))),t:q('z',`${H()} − ${p0}`,S(F(pq(p0),n)))},p2:{i:c(`(${dp})`,Zs+S(F(pq(H(1)),n1)+'+'+F(pq(H(2)),n2))),t:q('z',`(${dp}) − 0`,S(F(pq(H('C')),n1)+'+'+F(pq(H('C')),n2)))},
+mz:{i:c(X(),Zs+F(I('σ'),S(n))),t:q('z',`${X()} − ${m0}`,F(I('σ'),S(n)))},mt:{i:c(X(),Ts+F(I('s'),S(n))),t:q('t',`${X()} − ${m0}`,F(I('s'),S(n)))},
+dz:{i:c(`(${dx})`,Zs+S(F(I2('σ',1),n1)+'+'+F(I2('σ',2),n2))),t:q('z',`(${dx}) − 0`,S(F(I2('σ',1),n1)+'+'+F(I2('σ',2),n2)))},dt:{i:c(`(${dx})`,Ts+S(F(I2('s',1),n1)+'+'+F(I2('s',2),n2))),t:q('t',`(${dx}) − 0`,S(F(I2('s',1),n1)+'+'+F(I2('s',2),n2)))},
+pd:{i:c(X('diff'),Ts+F(I('s','diff'),S(I('n','diff')))),t:q('t',`${X('diff')} − 0`,F(I('s','diff'),S(I('n','diff'))))}}})();
+/* ===== step 2: symbols only; tests cross right/wrong hypotheses with right/wrong formula ===== */
+const W=(()=>{const n=I('n'),n1=I('n',1),n2=I('n',2),pq=x=>`${x}(1 − ${x})`,p0=I('p','0'),m0=I('μ','0'),dp=`(${H(1)} − ${H(2)})`,dx=`(${X(1)} − ${X(2)})`,q=(l,t,b)=>eq(l,F(t,b)),c=(e,x)=>`${e} ± ${x}`,
+ two=(a,b,o='+')=>S(`${F(a,n1)} ${o} ${F(b,n2)}`),sq=(w,o)=>two(I2(w,1),I2(w,2),o),pp=o=>two(pq(H(1)),pq(H(2)),o),pC=o=>two(pq(H('C')),pq(H('C')),o),
+ sig='总体 σ 已知，用 z 和 σ，不用 t 和 s。',uns='总体 σ 未知，用 t 和 s，不用 z 和 σ。',ts_='σ 未知，用了样本的 s，临界值就要用 t*。',mn='根号里永远是加号，方差要相加。',rt='分母是 √n，不是 n。',sr='根号里的标准差要平方。',pr='这是两个独立样本的公式。配对数据只用差的平均值和标准差。',xd=X('diff'),sdf=I('s','diff'),nd=I('n','diff');
+return{p1:{i:[[c(H(),S(F(pq(H()),n))),'少了临界值 z*。'],[c(H(),Zs+F(pq(H()),n)),'p̂(1 − p̂)/n 要开根号。'],[c(H(),Zs+S(F(pq(p0),n))),'区间没有 H₀，也就没有 p₀，标准误用 p̂。']],t:[[q('z',`${H()} − ${p0}`,S(F(pq(H()),n))),'检验的标准误用 H₀ 里的 p₀，不用 p̂。'],[q('z',`${H()} − ${p0}`,F(S(pq(p0)),n)),'n 也要在根号里面。']]},
+p2:{i:[[c(dp,Zs+pC('+')),'区间不合并，各用各的 p̂₁ 和 p̂₂。只有检验才用 p̂c。'],[c(dp,Zs+pp('−')),mn],[c(dp,pp('+')),'少了临界值 z*。']],t:[[q('z',dp+' − 0',pp('+')),'H₀ 说两个比例相等，所以检验要合并，用 p̂c。'],[q('z',dp+' − 0',pC('−')),mn]]},
+mz:{i:[[c(X(),Ts+F(I('s'),S(n))),sig],[c(X(),Ts+F(I('σ'),S(n))),'总体 σ 已知，临界值用 z*。'],[c(X(),Zs+F(I('σ'),n)),rt]],t:[[q('t',`${X()} − ${m0}`,F(I('s'),S(n))),sig],[q('z',`${X()} − ${m0}`,F(I('σ'),n)),rt]]},
+mt:{i:[[c(X(),Zs+F(I('σ'),S(n))),uns],[c(X(),Zs+F(I('s'),S(n))),ts_],[c(X(),Ts+F(I('s'),n)),rt]],t:[[q('z',`${X()} − ${m0}`,F(I('σ'),S(n))),uns],[q('t',`${X()} − ${m0}`,F(I('s'),n)),rt]]},
+dz:{i:[[c(dx,Ts+sq('s')),sig],[c(dx,Zs+sq('σ','−')),mn],[c(dx,Zs+two(I('σ',1),I('σ',2))),sr]],t:[[q('t',dx+' − 0',sq('s')),sig],[q('z',dx+' − 0',sq('σ','−')),mn],[q('z',dx+' − 0',two(I('σ',1),I('σ',2))),sr]]},
+dt:{i:[[c(dx,Zs+sq('σ')),uns],[c(dx,Zs+sq('s')),ts_],[c(dx,Ts+sq('s','−')),mn],[c(dx,Ts+two(I('s',1),I('s',2))),sr]],t:[[q('z',dx+' − 0',sq('σ')),uns],[q('t',dx+' − 0',sq('s','−')),mn],[q('t',dx+' − 0',two(I('s',1),I('s',2))),sr]]},
+pd:{i:[[c(dx,Ts+sq('s')),pr],[c(xd,Zs+F(sdf,S(nd))),ts_],[c(xd,Ts+F(sdf,nd)),rt]],t:[[q('t',dx+' − 0',sq('s')),pr],[q('t',xd+' − 0',F(sdf,nd)),rt]]}}})();
+const PM={p1:I('p'),p2:`${I('p',1)} − ${I('p',2)}`,mz:I('μ'),mt:I('μ'),dz:`${I('μ',1)} − ${I('μ',2)}`,dt:`${I('μ',1)} − ${I('μ',2)}`,pd:I('μ','diff')},SM={p1:H(),p2:`${H(1)} − ${H(2)}`,mz:X(),mt:X(),dz:`${X(1)} − ${X(2)}`,dt:`${X(1)} − ${X(2)}`,pd:X('diff')};
+const hyp=(L,a,b,v)=>`<span class="hy">${M(`<span><i>H</i><sub>0</sub>:</span> ${L} ${a} ${v}`)}${M(`<span><i>H</i><sub>a</sub>:</span> ${L} ${b} ${v}`)}</span>`;
+function step2(q){const g=G[q.s][q.k],w=shuf(W[q.s][q.k]);if(q.k==='i'){q.c2=[[1,1],[1,0],[1,0],[1,0]];q.o2=[M(g),...w.slice(0,3).map(x=>M(x[0]))];q.w2=['',...w.slice(0,3).map(x=>x[1])];return}
+ const v=q.v0||'0',L=PM[q.s],h=q.h,sayA=h==='≠'?'different 是双侧，Hₐ 用 ≠。':h==='>'?'greater than，Hₐ 用 >。':'less than，Hₐ 用 <。';
+ const bad=[[hyp(L,'=',flip[h],v),'Hₐ 方向错了。'+sayA],[hyp(L,'=',flip[h],v),'Hₐ 方向错了。'+sayA],[hyp(SM[q.s],'=',h,v),'假设写的是总体参数，不能写样本统计量（带 ^ 或横线的）。'],[hyp(L,h,'=',v),'H₀ 和 Hₐ 写反了。等号永远在 H₀。']];
+ if(q.sv&&q.sv!==v)bad.push([hyp(L,'=',h,q.sv),`假设里用的是题目声称的值 ${v}，不是样本算出来的 ${q.sv}。`]);
+ const ok=hyp(L,'=',h,v),b=pick(bad),f=w[0];q.c2=[[1,1],[1,0],[0,1],[0,0]];q.o2=[ok+M(g),ok+M(f[0]),b[0]+M(g),b[0]+M(f[0])];q.w2=['',f[1],b[1],b[1]+f[1]]}
+/* ===== explanations ===== */
+const ex=q=>{const a={p1:`数据是「${q.zh}」，yes/no → 比例。只有一个样本。`,p2:`数据是「${q.zh}」，yes/no → 比例。两个独立样本。`,mz:`数据是「${q.zh}」，测量值 → 均值。一个样本，总体 σ 已知 → z。`,mt:`数据是「${q.zh}」，测量值 → 均值。一个样本，总体 σ 未知 → t。`,dz:`数据是「${q.zh}」，测量值 → 均值。两个独立样本，两个总体 σ 都已知 → z。`,dt:`数据是「${q.zh}」，测量值 → 均值。两个独立样本，总体 σ 未知 → t。`,pd:`数据是「${q.zh}」，测量值 → 均值。同一个对象测两次 → 配对，先求差。`}[q.s];return a+(q.k==='i'?'题目说 construct an interval → 区间。':'题目说 convincing evidence → 检验。')};
+const wrongWhy=(q,s,k)=>{const r=[],pr=x=>x[0]==='p'&&x!=='pd',two=x=>['p2','dz','dt'].includes(x);
+ if(s!==q.s){if(pr(s)!==pr(q.s))r.push(pr(q.s)?'这里数的是人数或个数，是比例，不是均值。':'这里量的是数值，是均值，不是比例。');
+  if(q.s==='pd')r.push('两行数据来自同一批对象，是配对，不是两个独立样本。');else if(s==='pd')r.push(two(q.s)?'两组是不同的对象，没有一一对应。人数相同也不等于配对。':'这里每个对象只测了一次，没有配对。');
+  else if(two(s)!==two(q.s))r.push(two(q.s)?'题目有两个样本，不是一个。':'题目只有一个样本，不是两个。');
+  if(!pr(s)&&!pr(q.s)&&s!=='pd'&&q.s!=='pd'&&lead[s].slice(-1)!==lead[q.s].slice(-1))r.push(lead[q.s].slice(-1)==='z'?'题目给了 known population standard deviation，σ 已知，用 z。':'题目没有给总体的 σ，只有样本的 s，用 t。')}
+ if(k!==q.k)r.push(q.k==='i'?'题目要你估计范围，是区间，不是检验。':'题目问有没有证据，是检验，不是区间。');return r.join('')};
+/* ===== state ===== */
+const KEY='mg-inference-v1',$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const fresh=(run=1)=>({run,streak:0,best:0,total:0,right:0,m:0,ff:0,by:{},mix:{},ms:0,done:null,start:null,bag:[],cur:null});
+let st={name:'',cls:'',hw:fresh(),pr:{bag:[],cur:null,n:0}},mode='start';
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.hw)st=s}catch(e){}
+const hot=window.claude&&window.claude.hot;if(hot&&hot.data&&hot.data.hw)st=hot.data;if(hot&&hot.snapshot)hot.snapshot(()=>st);
+for(const b of[st.hw,st.pr])if(b.cur&&!b.cur.o2)b.cur=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const box=()=>mode==='hw'?st.hw:st.pr;
+function draw(b){if(!b.bag.length)b.bag=shuf(KS.flatMap(s=>[[s,'i'],[s,'t']]));const [s,k]=b.bag.shift(),q=make(s,k),o=pick(near[s]);
+ q.mo=shuf([[s,'i'],[s,'t'],[o,'i'],[o,'t']]);q.fo=shuf([0,1,2,3]);step2(q);q.a1=null;q.a2=null;b.cur=q;b.n=(b.n||0)+1}
+let t0=0;const tick=()=>{if(mode==='hw'&&!st.hw.done&&t0){st.hw.ms+=Math.min(Date.now()-t0,180000)}t0=Date.now()};
+/* ===== views ===== */
+function top_(){const h=st.hw,n=h.done?TARGET:h.streak;$('track').innerHTML=Array.from({length:TARGET},(_,i)=>`<b class="${i<n?'on':''}">${i+1}</b>`).join('');
+ $('tl').innerHTML=mode==='practice'?'<span>练习模式，不计入作业</span>':h.done?'<span>作业已完成</span>':`<span>连对 ${h.streak} 题，还差 ${TARGET-h.streak} 题</span><span>${h.total?`已做 ${h.total} 题`:''}</span>`}
+function go(m){if(mode==='hw')tick();if(m==='hw'&&st.hw.done)m='report';mode=m;t0=Date.now();for(const x of['start','report'])$(x).hidden=x!==m;$('play').hidden=!(m==='hw'||m==='practice');$('nav').hidden=m==='start';
+ for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.go===m);if(m==='report')report();if(m==='hw'||m==='practice'){if(m==='hw'&&!st.hw.start)st.hw.start=Date.now();if(!box().cur)draw(box());show()}top_();save();scrollTo(0,0)}
+function show(){const q=box().cur,pr=mode==='practice';$('qn').textContent=(pr?'练习第 ':'第 ')+box().n+' 题';$('stem').textContent=q.stem;
+ $('tb').innerHTML=q.tab?'<table>'+q.tab.map(r=>`<tr><th>${r[0]}</th>${r[1].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</table>':'';
+ $('hint').innerHTML=pr&&q.a1===null?'<details><summary>提示：按顺序问自己 4 个问题</summary><ul><li>数据是 yes/no，还是测量出来的数值？yes/no → 比例 p。数值 → 均值 μ。</li><li>几组？一个样本，两个独立样本，还是同一对象测两次（配对）？</li><li>是均值的话，总体标准差 σ 已知吗？已知 → z。未知 → t。比例一律用 z。</li><li>题目说 construct an interval → 区间。说 convincing evidence → 检验。</li></ul></details>':'';
+ $('sheet').hidden=!pr;opts();}
+function btns(el,arr,ans,good){el.innerHTML=arr.map((h,i)=>`<button type="button" data-i="${i}" ${ans!==null?'disabled':''} class="${ans===null?'':i===good?'y':i===ans?'n':'dim'}"><b>${i+1}</b><span>${h}</span></button>`).join('')}
+function opts(){const q=box().cur,g1=q.mo.findIndex(x=>x[0]===q.s&&x[1]===q.k),g2=q.fo.indexOf(0);
+ btns($('o1'),q.mo.map(x=>nameOf(...x)),q.a1,g1);
+ if(q.a1!==null){const ok=q.a1===g1;$('f1').innerHTML=`<div class="fb ${ok?'':'bad'}"><strong>${ok?'方法对了':'方法不对，应选 '+nameOf(q.s,q.k)}</strong>${ok?'':`<p>${wrongWhy(q,...q.mo[q.a1])}</p>`}<p>${ex(q)}</p></div>`}else $('f1').innerHTML='';
+ $('s2').hidden=q.a1===null;$('h2').textContent=q.k==='i'?'2. 选公式 Formula':'2. 选假设和公式 Hypotheses and formula';btns($('o2'),q.fo.map(i=>q.o2[i]),q.a2,g2);fit();
+ if(q.a2!==null){const ok=q.a2===g2;$('f2').innerHTML=`<div class="fb ${ok?'':'bad'}"><strong>${ok?(q.k==='i'?'公式对了':'假设和公式都对了'):(c=>!c[0]&&!c[1]?'假设和公式都不对':!c[0]?'假设不对，公式对了':q.k==='i'?'公式不对':'假设对了，公式不对')(q.c2[q.fo[q.a2]])}</strong>${ok?'':`<p>${q.w2[q.fo[q.a2]]}</p>`}<p><b>代入数字：</b></p><div class="sm">${q.sum.map(M).join('')}</div><div class="sc">${q.o[0]}</div><p><b>Answer:</b> ${q.ans}</p><p><b>Calculator:</b> ${esc(q.calc)}</p></div>`}else $('f2').innerHTML='';
+ fit();$('next').hidden=q.a2===null;$('next').textContent=mode==='hw'&&st.hw.done?'查看成绩单':'下一题'}
+function fit(){for(const e of document.querySelectorAll('#f2 .sc')){e.style.fontSize='';const k=e.clientWidth/e.scrollWidth;if(k<1)e.style.fontSize=Math.max(.7,k*.97)+'em'}const o=$('o2');o.style.fontSize='';if($('s2').hidden)return;let k=1;for(const e of o.querySelectorAll('button>span'))k=Math.min(k,e.clientWidth/e.scrollWidth);if(k<1)o.style.fontSize=Math.max(.66,k*.97)+'em'}
+addEventListener('resize',()=>{if(!$('play').hidden)fit()});
+function answer(step,i){const b=box(),q=b.cur,h=st.hw,hw=mode==='hw';if(!q||(hw&&h.done))return;
+ if(step===1){if(q.a1!==null)return;q.a1=i;const [s,k]=q.mo[i],ok=s===q.s&&k===q.k;q.ok1=ok;if(hw){h.total++;const y=h.by[q.s]=h.by[q.s]||[0,0];y[1]++;if(ok)h.m++;else{h.streak=0;const z=plain(q.s,q.k)+' → '+plain(s,k);h.mix[z]=(h.mix[z]||0)+1}}if(!ok)b.bag.splice(2,0,[q.s,q.k])}
+ else{if(q.a1===null||q.a2!==null)return;q.a2=i;const ok=q.fo[i]===0;if(hw){const c=q.c2[q.fo[i]];h.fp=h.fp||[0,0];h.hy=h.hy||[0,0];h.fp[1]++;h.fp[0]+=c[1];if(q.k==='t'){h.hy[1]++;h.hy[0]+=c[0]}if(ok)h.ff++;if(ok&&q.ok1){h.right++;h.by[q.s][0]++;h.streak++;h.best=Math.max(h.best,h.streak)}else h.streak=0}if(!ok&&q.ok1)b.bag.splice(2,0,[q.s,q.k]);
+  if(hw){tick();if(h.streak>=TARGET)h.done=Date.now()}}
+ opts();top_();save();const e=step===1?$('s2'):$('f2');e.scrollIntoView({block:step===1?'nearest':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(step===2)$('next').focus({preventScroll:true})}
+$('o1').onclick=e=>{const b=e.target.closest('button');if(b)answer(1,+b.dataset.i)};$('o2').onclick=e=>{const b=e.target.closest('button');if(b)answer(2,+b.dataset.i)};
+$('next').onclick=()=>{if(mode==='hw'&&st.hw.done)return go('report');draw(box());t0=Date.now();show();save();scrollTo(0,0)};
+addEventListener('keydown',e=>{if($('play').hidden||e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;const n='1234'.indexOf(e.key);if(n>=0&&e.key){answer(box().cur.a1===null?1:2,n)}});
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)};
+/* ===== report ===== */
+const pc=(a,b)=>b?Math.round(100*a/b):0,norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+function hash(s){let a=0x811c9dc5,b=0x1234567;for(const c of s){const x=c.codePointAt(0);a=Math.imul(a^x,16777619);b=Math.imul(b^a,2246822519)^(b>>>13)}return((a>>>0).toString(36)+(b>>>0).toString(36)).toUpperCase().slice(-6).padStart(6,'0')}
+const dt=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const sig=(n,c,body)=>hash([SALT,norm(n),norm(c),body].join('|'));
+function code(){const h=st.hw,b=`R${h.right}-T${h.total}-M${Math.max(1,Math.round(h.ms/60000))}-D${dt(h.done).slice(2,10).replace(/-/g,'')}`;return b+'-'+sig(st.name,st.cls,b)}
+const bar=(l,a,b)=>`<div class="br"><span>${l}</span><i><u style="width:${pc(a,b)}%"></u></i><em>${b?a+'/'+b:'未做'}</em></div>`;
+function report(){const h=st.hw,min=Math.max(h.total?1:0,Math.round(h.ms/60000));$('rh').textContent=h.done?'作业完成':'还没完成';$('rw').textContent=`${st.name}　${st.cls}　`+(h.done?`完成时间 ${dt(h.done)}`:`现在连对 ${h.streak} 题，要连对 ${TARGET} 题`)+(h.run>1?`　第 ${h.run} 次开始`:'');
+ $('big').innerHTML=[[pc(h.right,h.total)+' 分','得分（一次做对的比例）'],[`${h.right}/${h.total}`,'做对 / 总题数'],[h.best,'最长连对'],[min,'分钟']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('code').innerHTML=h.done?`<div class="code"><small>完成码，导出 PDF、截图或复制发给老师</small>${code()}</div>`:'';
+ $('bars').innerHTML=KS.map(s=>bar(zhs[s],...(h.by[s]||[0,0]))).join('');$('bars2').innerHTML=bar('选方法',h.m,h.total)+bar('H₀ 和 Hₐ',...(h.hy||[0,0]))+bar('选公式',...(h.fp||[0,0]));
+ const mx=Object.entries(h.mix).sort((a,b)=>b[1]-a[1]).slice(0,3);$('mix').innerHTML=mx.length?'<h3>最常选错的方法</h3><ul>'+mx.map(([k,n])=>{const [a,b]=k.split(' → ');return`<li>${a}，选成了 ${b}（${n} 次）</li>`}).join('')+'</ul>':'';
+ $('pbox').hidden=true;$('pvw').setAttribute('aria-expanded',false);$('cf').hidden=true;$('again').textContent='重新开始作业';armed=0}
+$('copy').onclick=async()=>{const h=st.hw,t=[`AP Statistics: Which inference procedure?`,`${st.name} ${st.cls}`,h.done?`作业完成 ${dt(h.done)}`:'未完成',`得分 ${pc(h.right,h.total)}，做对 ${h.right}/${h.total}，最长连对 ${h.best}`,...KS.map(s=>`${zhs[s]} ${(h.by[s]||[0,0]).join('/')}`),h.done?`完成码 ${code()}`:''].join('\n');let ok=1;
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){ok=0}a.remove()}$('cf').hidden=false;$('cf').textContent=ok?'已复制，可以粘贴发给老师。':'复制不了，请直接截图。'};
+/* ===== one-page A4 report: drawn on a canvas, shown as the preview, then wrapped in a PDF ===== */
+function sheet(){const h=st.hw,c=document.createElement('canvas');c.width=1654;c.height=2339;const g=c.getContext('2d'),L=130,Rr=1524,wd=Rr-L,ff='"Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Arial,sans-serif';
+ const tx=(t,x,y,z,col='#1E2A4A',w=400,al='left',mx)=>{g.font=`${w} ${z}px ${ff}`;g.fillStyle=col;g.textAlign=al;g.textBaseline='alphabetic';if(mx)while(g.measureText(t).width>mx&&z>18)g.font=`${w} ${--z}px ${ff}`;g.fillText(t,x,y)},bx=(x,y,w,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,w,hh)};
+ bx(0,0,1654,2339,'#fff');bx(0,0,1654,300,'#1E2A4A');tx('AP Statistics',L,112,34,'#F4C3D0',600);tx('Which inference procedure?',L,186,62,'#fff',700);tx('推断方法选择  作业成绩单',L,248,36,'#fff');
+ bx(Rr-250,100,250,100,h.done?'#F2C46B':'#F4C3D0');tx(h.done?'已完成':'未完成',Rr-125,166,44,'#1E2A4A',700,'center');
+ tx('姓名',L,380,28,'#5d6584');tx(st.name,L,430,42,'#1E2A4A',700,'left',560);tx('班级',L+620,380,28,'#5d6584');tx(st.cls,L+620,430,42,'#1E2A4A',700,'left',300);tx(h.done?'完成时间':'导出时间',Rr,380,28,'#5d6584',400,'right');tx(dt(h.done||Date.now()),Rr,430,36,'#1E2A4A',600,'right');
+ const q=(wd-60)/4;[[pc(h.right,h.total)+' 分','得分（一次做对的比例）'],[`${h.right}/${h.total}`,'做对 / 总题数'],[h.best,'最长连对'],[Math.max(h.total?1:0,Math.round(h.ms/60000)),'用时（分钟）']].forEach((a,i)=>{const x=L+i*(q+20);bx(x,480,q,190,i?'#FBE3EA':'#1E2A4A');tx(String(a[0]),x+24,575,64,i?'#1E2A4A':'#fff',700,'left',q-48);tx(a[1],x+24,634,26,i?'#1E2A4A':'#fff',400,'left',q-40)});
+ let y=760;const head=t=>{tx(t,L,y,38,'#1E2A4A',700);y+=20},bars=a=>{for(const [l,m,n] of a){y+=58;tx(l,L,y,30);bx(L+380,y-27,780,32,'#FBE3EA');if(n)bx(L+380,y-27,780*m/n,32,'#1E2A4A');tx(n?`${m}/${n}  ${pc(m,n)}%`:'未做',Rr,y,30,'#1E2A4A',600,'right')}y+=92};
+ head('每种情况的正确率');bars(KS.map(k=>[zhs[k],...(h.by[k]||[0,0])]));head('每一步的正确率');bars([['选方法',h.m,h.total],['H₀ 和 Hₐ',...(h.hy||[0,0])],['选公式',...(h.fp||[0,0])]]);
+ head('最常选错的方法');const mx=Object.entries(h.mix).sort((a,b)=>b[1]-a[1]).slice(0,3);if(!mx.length){y+=54;tx('没有选错过方法',L,y,30)}for(const [k,n] of mx){const [a,b]=k.split(' → ');y+=54;tx(`${a}，选成了 ${b}（${n} 次）`,L,y,30,'#1E2A4A',400,'left',wd)}
+ if(h.done){bx(L,2010,wd,150,'#FBE3EA');tx('完成码（老师可在成绩单页核对）',L+30,2062,28);g.font='700 46px Menlo,Consolas,monospace';g.fillStyle='#1E2A4A';g.textAlign='left';g.fillText(code(),L+30,2126)}
+ tx(`规则：每题先选方法，再选公式，检验题还要选对假设。连对 ${TARGET} 题算完成。${h.run>1?`这是第 ${h.run} 次开始。`:''}`,L,2240,26,'#5d6584',400,'left',wd);return c}
+function pdfOf(jpg,w,h){const en=new TextEncoder(),out=[],off=[];let n=0;const p=x=>{const b=typeof x==='string'?en.encode(x):x;out.push(b);n+=b.length},ob=(i,x)=>{off[i]=n;p(`${i} 0 obj\n${x}\nendobj\n`)};
+ p('%PDF-1.4\n');ob(1,'<< /Type /Catalog /Pages 2 0 R >>');ob(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');ob(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>');
+ off[4]=n;p(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);p(jpg);p('\nendstream\nendobj\n');const t='q 595.28 0 0 841.89 0 0 cm /I Do Q';ob(5,`<< /Length ${t.length} >>\nstream\n${t}\nendstream`);
+ const x=n;p('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
+let shot=null;$('pvw').onclick=()=>{const c=sheet(),u=c.toDataURL('image/jpeg',.92),b=atob(u.split(',')[1]);shot=pdfOf(Uint8Array.from(b,x=>x.charCodeAt(0)),c.width,c.height);$('pimg').src=u;$('pbox').hidden=false;$('pvw').setAttribute('aria-expanded',true);$('pbox').scrollIntoView({block:'start'})};
+$('pcl').onclick=()=>{$('pbox').hidden=true;$('pvw').setAttribute('aria-expanded',false);$('pvw').focus()};
+$('pdf').onclick=async()=>{const fn=`AP统计作业成绩单_${st.name}_${st.cls}_${dt(st.hw.done||Date.now()).slice(0,10)}.pdf`.replace(/[\\/:*?"<>|\s]+/g,'-'),say=t=>$('pmsg').textContent=t;
+ try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(!d)return say('这里不能下载，请长按或右键保存图片。');await d.save({filename:fn,data:shot});return say('已导出 PDF。')}
+ const a=document.createElement('a'),u=URL.createObjectURL(shot);a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('已开始下载。没有反应的话，长按图片保存，或换手机浏览器打开本页。')}catch(e){say('没有导出成功，请再试一次，或长按图片保存。')}};
+let armed=0;$('again').onclick=()=>{if(!armed){armed=1;$('again').textContent='确定清空，重新开始';$('cf').hidden=false;$('cf').textContent='现在的成绩和完成码会清空。';return}st.hw=fresh(st.hw.run+1);armed=0;go('hw')};
+$('vf').onsubmit=e=>{e.preventDefault();const k=$('vk').value.normalize('NFKC').toUpperCase().replace(/\s/g,''),x=k.match(/^(R(\d+)-T(\d+)-M(\d+)-D(\d{6}))-([0-9A-Z]{6})$/),ok=x&&sig($('vn').value,$('vc').value,x[1])===x[6];$('vr').textContent=ok?`有效。得分 ${pc(+x[2],+x[3])}，做对 ${x[2]}/${x[3]}，用时 ${x[4]} 分钟，20${x[5].replace(/(..)(..)(..)/,'$1-$2-$3')} 完成。`:'对不上。检查姓名、班级和完成码是否和成绩单一致。'};
+/* ===== boot ===== */
+const who=()=>{const n=$('nm').value.trim(),c=$('cl').value.trim();if(!n||!c){$('fe').hidden=false;(n?$('cl'):$('nm')).focus();return 0}st.name=n;st.cls=c;return 1};
+$('f').onsubmit=e=>{e.preventDefault();if(who())go('hw')};$('bP').onclick=()=>{if(who())go('practice')};
+$('nm').value=st.name;$('cl').value=st.cls;
+$('fs').innerHTML=KS.map(s=>`<div><p>${zhs[s]}</p>${M(G[s].i)}${M(G[s].t)}</div>`).join('');
+if(st.name&&(st.hw.total||st.hw.done)){$('nm').readOnly=$('cl').readOnly=true;$('bH').textContent=st.hw.done?'查看成绩单':`继续作业（连对 ${st.hw.streak} 题）`}
+top_();
+</script></body></html>
