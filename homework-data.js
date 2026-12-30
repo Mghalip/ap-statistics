@@ -21,7 +21,7 @@
  */
 
 window.MG_AP_HOMEWORK = {
-  updatedAt: "2026-12-29",
+  updatedAt: "2026-12-30",
 
   units: [
     { id: "unit-3", title: "Unit 3", sub: "抽样分布与比例推断" },
@@ -33,11 +33,41 @@ window.MG_AP_HOMEWORK = {
     // Unit 3 · 抽样分布与比例推断
     {
       unit: "unit-3",
+      date: "12/30",
+      kind: "ap",
+      titleEn: "1230 U3-4 New Year Homework",
+      titleZh: "Unit 3–4 元旦作业",
+      desc: "25 道选择题 · 请于 1 月 3 日 23:55 前将答卷上传至 ManageBac",
+      updated: true,
+      updatedLabel: "新作业 · 12/30",
+      files: [
+        { label: "作业", href: "materials/homework/1230-u3-4-new-year-homework.pdf", download: "1230 U3-4 New Year Homework.pdf" }
+      ]
+    },
+    {
+      unit: "unit-3",
+      date: "12/30",
+      kind: "quiz",
+      titleEn: "Quiz 4 Part 1",
+      titleZh: "Unit 3–4 第四次小测 · 在线部分",
+      desc: "按老师通知输入姓名和班级码。点击「进入考试」后立即开始计时。",
+      updated: true,
+      updatedLabel: "在线小测 · 12/30",
+      files: [],
+      sim: {
+        label: "在线小测",
+        primary: { text: "打开小测", href: "extras/ap-quiz.html" }
+      }
+    },
+    {
+      unit: "unit-3",
       date: "12/29",
       kind: "extra",
       titleEn: "Which Inference Procedure? Online Practice",
       titleZh: "Unit 3–4 推断方法选择 · 在线作业",
-      desc: "先选方法，再选假设和公式 · 连对 10 题完成 · 导出成绩单 PDF 交给老师",
+      desc: "输入姓名和班级码，连续答对 10 题即完成。成绩会自动上传，上传失败时可导出 PDF 交给老师。",
+      updated: true,
+      updatedLabel: "在线作业 · 12/29",
       files: [],
       sim: {
         label: "在线练习",
