@@ -41,7 +41,7 @@ window.MG_AP_HOMEWORK = {
       updated: true,
       updatedLabel: "新作业 · 12/30",
       files: [
-        { label: "作业", href: "materials/homework/1230-u3-4-new-year-homework.pdf", download: "1230 U3-4 New Year Homework.pdf" }
+        { label: "作业", href: "materials/homework/1230-u3-4-new-year-homework.pdf?v=a7c57ca13caf", download: "1230 U3-4 New Year Homework.pdf" }
       ]
     },
     {
